@@ -7837,5 +7837,50 @@
     "lon": 35.07835,
     "wikiTitle": "Kapenguria Museum",
     "region": "africa"
+  },
+  {
+    "id": "w-en/70206626",
+    "name": "Atronsa Maryam",
+    "category": "church",
+    "lat": 10.756266,
+    "lon": 39.275634,
+    "wikiTitle": "Atronsa Maryam",
+    "region": "africa"
+  },
+  {
+    "id": "w-en/50279679",
+    "name": "Sacred Heart Cathedral, Bamako",
+    "category": "church",
+    "lat": 12.6435,
+    "lon": -7.9996,
+    "wikiTitle": "Sacred Heart Cathedral, Bamako",
+    "region": "africa"
+  },
+  {
+    "id": "w-en/16850272",
+    "name": "Grand Mosque of Bamako",
+    "category": "mosque",
+    "lat": 12.646944,
+    "lon": -7.993056,
+    "wikiTitle": "Grand Mosque of Bamako",
+    "region": "africa"
+  },
+  {
+    "id": "w-en/1606463",
+    "name": "Îles de la Madeleine (Senegal)",
+    "category": "archaeological_site",
+    "lat": 14.65,
+    "lon": -17.47,
+    "wikiTitle": "Îles de la Madeleine (Senegal)",
+    "region": "africa"
+  },
+  {
+    "id": "w-en/50491663",
+    "name": "Our Lady of Victories Cathedral, Dakar",
+    "category": "church",
+    "lat": 14.6653,
+    "lon": -17.4378,
+    "wikiTitle": "Our Lady of Victories Cathedral, Dakar",
+    "region": "africa"
   }
 ]
