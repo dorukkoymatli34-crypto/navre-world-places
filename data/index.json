@@ -1,5 +1,5 @@
 {
-  "total": 869,
+  "total": 870,
   "chunkSize": 250,
   "chunks": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "file": "places-004.json",
-      "count": 119
+      "count": 120
     }
   ]
 }
