@@ -1033,5 +1033,32 @@
     "lon": 19.330856,
     "wikiTitle": "ǁKhauxaǃnas",
     "region": "africa"
+  },
+  {
+    "id": "w-en/25904077",
+    "name": "St Michael and All Angels Church, Blantyre",
+    "category": "church",
+    "lat": -15.784086,
+    "lon": 35.020706,
+    "wikiTitle": "St Michael and All Angels Church, Blantyre",
+    "region": "africa"
+  },
+  {
+    "id": "w-en/17407307",
+    "name": "Chichiri Museum",
+    "category": "museum",
+    "lat": -15.803333,
+    "lon": 35.038333,
+    "wikiTitle": "Chichiri Museum",
+    "region": "africa"
+  },
+  {
+    "id": "w-en/50346133",
+    "name": "Our Lady of Wisdom Cathedral, Blantyre",
+    "category": "church",
+    "lat": -15.8025,
+    "lon": 35.0721,
+    "wikiTitle": "Our Lady of Wisdom Cathedral, Blantyre",
+    "region": "africa"
   }
 ]
