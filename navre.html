@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>NAVRE — Tarihi Keşif Haritası</title>
+  <title>NAVRE — Historic Discovery Map</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -437,7 +437,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      max-height: 82%;
+      height: 86%;
+      max-height: 88%;
       z-index: 800;
       border-radius: 28px 28px 0 0;
       background: var(--bg-surface-solid);
@@ -456,7 +457,7 @@
 
     .detail-hero {
       position: relative;
-      height: 176px;
+      height: 148px;
       background: linear-gradient(135deg, rgba(229, 169, 60, 0.20), rgba(30, 58, 95, 0.36));
       display: flex;
       align-items: center;
@@ -527,16 +528,11 @@
       z-index: 10;
     }
 
-    .detail-body {
-      padding: 0 20px calc(24px + var(--safe-bottom));
-      overflow-y: auto;
-    }
-
     .detail-badges {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
@@ -551,29 +547,255 @@
 
     .detail-title {
       font-family: 'Playfair Display', serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       line-height: 1.25;
-      margin-bottom: 12px;
+      margin-bottom: 0;
+    }
+
+    .detail-header-fixed {
+      position: relative;
+      z-index: 10;
+      background: var(--bg-surface-solid);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 18px;
+      flex-shrink: 0;
+    }
+
+    .detail-header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-header-fixed .detail-badges {
+      margin-bottom: 2px;
+    }
+
+    .detail-header-fixed .detail-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .audio-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-luxury);
+      flex-shrink: 0;
+    }
+
+    .audio-btn:hover,
+    .audio-btn:focus-visible {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.96);
+    }
+
+    .audio-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .audio-btn.playing {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tts-lang-wrap {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0 10px;
+      height: 34px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    html[dir="rtl"] .tts-lang-wrap {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .tts-lang-select {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      padding-right: 2px;
+    }
+
+    .tts-lang-select option {
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+    }
+
+    .detail-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-content-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 18px calc(24px + var(--safe-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .detail-content-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .detail-content-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .detail-content-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 3px;
+    }
+
+    .detail-content-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
     }
 
     .detail-summary {
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.65;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      user-select: text;
     }
 
-    .stage2-banner {
-      padding: 14px;
-      border-radius: 16px;
+    .detail-audio-script {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-primary);
       background: var(--bg-card);
-      border: 1px dashed var(--border-accent);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 8px;
+      animation: fadeIn 0.3s var(--ease-luxury);
+      user-select: text;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .guide-script-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 12.5px;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .detail-audio-script .script-paragraph {
+      margin-bottom: 12px;
+    }
+
+    .detail-audio-script .script-paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-status-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 20px 12px;
       color: var(--text-secondary);
+    }
+
+    .guide-spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      animation: spinGuide 0.85s linear infinite;
+    }
+
+    @keyframes spinGuide {
+      to { transform: rotate(360deg); }
+    }
+
+    .guide-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .guide-retry-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .guide-retry-btn.secondary {
+      border-color: var(--border-subtle);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
     }
 
     .page-container {
@@ -729,6 +951,248 @@
       color: var(--accent);
     }
 
+    .ai-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: calc(var(--safe-top) + 16px) 16px calc(80px + var(--safe-bottom));
+      overflow: hidden;
+    }
+
+    .ai-header {
+      flex-shrink: 0;
+      margin-bottom: 10px;
+    }
+
+    .ai-header .page-title {
+      font-size: 23px;
+      margin-bottom: 4px;
+    }
+
+    .ai-header .page-subtitle {
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .ai-context-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .ai-context-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ai-context-label strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .ai-context-clear {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .ai-context-clear:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .ai-messages {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px 2px 12px;
+      user-select: text;
+    }
+
+    .ai-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .ai-messages::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 3px;
+    }
+
+    .ai-msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .ai-msg.assistant {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-bottom-left-radius: 6px;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-bottom-right-radius: 6px;
+      font-weight: 500;
+    }
+
+    .ai-msg.error {
+      align-self: flex-start;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--text-primary);
+    }
+
+    .ai-suggestions {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 8px;
+      flex-shrink: 0;
+    }
+
+    .ai-suggestions::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .ai-chip {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-luxury);
+    }
+
+    .ai-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ai-composer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ai-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 8px 12px;
+      outline: none;
+      user-select: text;
+    }
+
+    .ai-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .ai-send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--ease-luxury), opacity 0.18s;
+    }
+
+    .ai-send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .settings-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .settings-input,
+    .settings-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      user-select: text;
+    }
+
+    .settings-input:focus,
+    .settings-select:focus {
+      border-color: var(--accent);
+    }
+
+    .settings-save-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .settings-save-status {
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+
     html[dir="rtl"] .historic-pin {
       transform: rotate(45deg) scale(1);
     }
@@ -780,15 +1244,26 @@
     </section>
 
     <section id="screen-ai" class="screen">
-      <div class="page-container">
-        <h1 id="ai-page-title" class="page-title">NAVRE AI Rehber</h1>
-        <p id="ai-page-sub" class="page-subtitle">Tarih, mimari ve kültürel miras asistanı 2. Aşamada bu ekrana bağlanacak.</p>
-        <div class="settings-card">
-          <div class="settings-label" id="ai-ready-title">Altyapı Hazır</div>
-          <div class="settings-desc" id="ai-ready-desc">
-            Keşfet sekmesinde herhangi bir tarihi esere dokunduğunda mekân bağlamı bu asistana otomatik aktarılacak şekilde yapılandırıldı.
+      <div class="ai-shell">
+        <div class="ai-header">
+          <h1 id="ai-page-title" class="page-title">NAVRE AI Guide</h1>
+          <p id="ai-page-sub" class="page-subtitle">Ask about history, architecture, archaeology, art history, and cultural landmarks anywhere.</p>
+          <div class="ai-context-bar" id="ai-context-bar">
+            <div class="ai-context-label" id="ai-context-label">No landmark selected — Global cultural mode</div>
+            <button type="button" class="ai-context-clear" id="ai-context-clear" style="display:none;">Clear</button>
           </div>
         </div>
+        <div id="ai-messages" class="ai-messages" aria-live="polite"></div>
+        <div id="ai-suggestions" class="ai-suggestions"></div>
+        <form id="ai-chat-form" class="ai-composer">
+          <input id="ai-chat-input" class="ai-input" type="text" autocomplete="off" placeholder="Ask about a monument, era, or architecture..." />
+          <button id="ai-send-btn" class="ai-send-btn" type="submit" aria-label="Send">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
       </div>
     </section>
 
@@ -840,9 +1315,53 @@
         </div>
 
         <div class="settings-card">
-          <div id="lbl-lang" class="settings-label">Uygulama Dili & Seslendirmen</div>
-          <div id="desc-lang" class="settings-desc">Arayüz, AI metin üretimi ve sinirsel seslendirmen dilini seçin.</div>
+          <div id="lbl-lang" class="settings-label">App Language</div>
+          <div id="desc-lang" class="settings-desc">Select the interface display language.</div>
           <div id="lang-chips" class="chip-grid"></div>
+        </div>
+
+        <div class="settings-card">
+          <div id="lbl-ai-config" class="settings-label">AI Service Settings</div>
+          <div id="desc-ai-config" class="settings-desc">Configure your AI provider and API key (stored locally in your browser) for 2-minute guide generation and AI Assistant.</div>
+          <div class="settings-field-group">
+            <select id="ai-provider-select" class="settings-select" aria-label="AI Provider">
+              <option value="groq">Groq (Llama / GPT-OSS)</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="openai">OpenAI</option>
+              <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+            </select>
+            <input id="ai-endpoint-input" class="settings-input" type="url" placeholder="https://api.example.com/v1/chat/completions" style="display:none;" />
+            <input id="ai-model-input" class="settings-input" type="text" placeholder="Model (optional, uses default)" />
+            <input id="ai-apikey-input" class="settings-input" type="password" autocomplete="off" placeholder="API Key (stored locally)" />
+            <div class="settings-save-row">
+              <span id="ai-config-status" class="settings-save-status"></span>
+              <button id="btn-save-ai-config" type="button" class="guide-retry-btn">Save AI Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cache Management -->
+        <div class="settings-card">
+          <div id="lbl-cache" class="settings-label">Önbellek Yönetimi</div>
+          <div id="desc-cache" class="settings-desc">Sesli rehber metinleri cihazınızda saklanır. Önbelleği görüntüleyin veya temizleyin.</div>
+          <div class="settings-field-group" style="gap: 12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <line x1="21" y1="21" x2="15" y2="15"></line>
+                </svg>
+                <div>
+                  <div id="cache-count-label" style="font-weight:600;font-size:14px;">0 Cached guides</div>
+                  <div id="cache-count-sublabel" style="font-size:12px;color:var(--text-secondary);">Local storage</div>
+                </div>
+              </div>
+              <button id="btn-clear-cache" type="button" class="guide-retry-btn secondary">Önbelleği Temizle</button>
+            </div>
+            <div id="cache-cleared-toast" style="display:none;font-size:12px;color:var(--accent);margin-top:4px;">Önbellek temizlendi</div>
+          </div>
         </div>
       </div>
     </section>
@@ -863,21 +1382,70 @@
           </svg>
         </button>
       </div>
-      <div class="detail-body">
-        <div class="detail-badges">
-          <span id="detail-cat-badge" class="badge">Tarihi Yapı</span>
-          <span id="detail-dist-badge" class="badge">0 m</span>
-          <span id="detail-voice-badge" class="badge">Emel Neural</span>
+      
+      <!-- Fixed Header: Name, Category, Playback Controls, TTS Language Selector, Speech Rate, Shortcuts -->
+      <div class="detail-header-fixed">
+        <div class="detail-header-main">
+          <div class="detail-badges">
+            <span id="detail-cat-badge" class="badge">Historic Landmark</span>
+            <span id="detail-dist-badge" class="badge">0 m</span>
+            <span id="detail-voice-badge" class="badge">Jenny Neural</span>
+          </div>
+          <h2 id="detail-title" class="detail-title">Landmark Name</h2>
         </div>
-        <h2 id="detail-title" class="detail-title">Mekân Adı</h2>
-        <p id="detail-summary" class="detail-summary">Tarihi bilgiler yükleniyor...</p>
-        <div class="stage2-banner">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <span id="stage2-note">2. Aşamada: İlk açılışta blurlu üretim animasyonu, 2 dakikalık AI belgesel anlatımı ve sinirsel ses oynatıcı buraya eklenecek.</span>
+        <div class="audio-controls" id="audio-controls">
+          <button class="audio-btn" id="audio-play" type="button" aria-label="Listen">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span id="lbl-audio-play">Listen</span>
+          </button>
+          <button class="audio-btn" id="audio-pause" type="button" aria-label="Pause" style="display:none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <span id="lbl-audio-pause">Pause</span>
+          </button>
+          <button class="audio-btn" id="audio-reset" type="button" aria-label="Reset">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span id="lbl-audio-reset">Reset</span>
+          </button>
+          <!-- Speech Rate Selector -->
+          <label class="tts-lang-wrap" for="tts-rate-select" id="tts-rate-wrap" title="Playback Speed">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <select id="tts-rate-select" class="tts-lang-select" aria-label="Playback Speed"></select>
+          </label>
+          <label class="tts-lang-wrap" for="tts-lang-select" id="tts-lang-wrap" title="Narration Language">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <select id="tts-lang-select" class="tts-lang-select" aria-label="Narration Language"></select>
+          </label>
+        </div>
+        <!-- Shortcut Actions: Focus Map / Ask AI -->
+        <div class="audio-controls" id="detail-shortcuts" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle);">
+          <button class="audio-btn" id="btn-focus-map" type="button" aria-label="Focus on Map">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+            <span id="lbl-focus-map">Haritada Odaklan</span>
+          </button>
+          <button class="audio-btn" id="btn-ask-ai" type="button" aria-label="Ask AI about this landmark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span id="lbl-ask-ai">Bu yapıyı anlat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Content Area -->
+      <div class="detail-body">
+        <div id="detail-content-scroll" class="detail-content-scroll">
+          <p id="detail-summary" class="detail-summary">Fetching historical archives...</p>
+          <div id="detail-audio-script" class="detail-audio-script"></div>
         </div>
       </div>
     </aside>
@@ -913,14 +1481,236 @@
   <script src="./places.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    // ============================================================
+    // VOICE CONFIGURATION (TTS Language Selection - Popup Only)
+    // UI Language is separate (Settings only, defaults to 'en')
+    // ============================================================
     const VOICE_CONFIG = {
-      tr: { label: 'Türkçe', neural: 'tr-TR-EmelNeural', shortVoice: 'Emel Neural', langCode: 'tr-TR' },
-      en: { label: 'English', neural: 'en-US-AndrewMultilingualNeural', shortVoice: 'Andrew Neural', langCode: 'en-US' },
-      de: { label: 'Deutsch', neural: 'de-DE-KatjaNeural', shortVoice: 'Katja Neural', langCode: 'de-DE' },
-      fr: { label: 'Français', neural: 'fr-FR-DeniseNeural', shortVoice: 'Denise Neural', langCode: 'fr-FR' },
-      es: { label: 'Español', neural: 'es-ES-ElviraNeural', shortVoice: 'Elvira Neural', langCode: 'es-ES' },
-      ar: { label: 'العربية', neural: 'ar-SA-ZariyahNeural', shortVoice: 'Zariyah Neural', langCode: 'ar-SA' }
+      tr: { 
+        label: 'Türkçe', 
+        neural: 'tr-TR-EmelNeural', 
+        fallback: ['tr-TR-EmelNeural', 'tr-TR-AhmetNeural', 'tr-TR-BurcuNeural'],
+        shortVoice: 'Emel Neural', 
+        langCode: 'tr-TR' 
+      },
+      en: { 
+        label: 'English', 
+        neural: 'en-US-JennyNeural', 
+        fallback: ['en-US-JennyNeural', 'en-US-AriaNeural', 'en-US-GuyNeural', 'en-US-AndrewMultilingualNeural'],
+        shortVoice: 'Jenny Neural', 
+        langCode: 'en-US' 
+      },
+      de: { 
+        label: 'Deutsch', 
+        neural: 'de-DE-KatjaNeural', 
+        fallback: ['de-DE-KatjaNeural', 'de-DE-ConradNeural', 'de-DE-FlorianMultilingualNeural'],
+        shortVoice: 'Katja Neural', 
+        langCode: 'de-DE' 
+      },
+      fr: { 
+        label: 'Français', 
+        neural: 'fr-FR-DeniseNeural', 
+        fallback: ['fr-FR-DeniseNeural', 'fr-FR-HenriNeural', 'fr-FR-RemiMultilingualNeural'],
+        shortVoice: 'Denise Neural', 
+        langCode: 'fr-FR' 
+      },
+      es: { 
+        label: 'Español', 
+        neural: 'es-ES-ElviraNeural', 
+        fallback: ['es-ES-ElviraNeural', 'es-ES-AlvaroNeural', 'es-ES-ArnauNeural'],
+        shortVoice: 'Elvira Neural', 
+        langCode: 'es-ES' 
+      },
+      ar: { 
+        label: 'العربية', 
+        neural: 'ar-SA-ZariyahNeural', 
+        fallback: ['ar-SA-ZariyahNeural', 'ar-SA-HamedNeural', 'ar-AE-FatimaNeural'],
+        shortVoice: 'Zariyah Neural', 
+        langCode: 'ar-SA' 
+      },
+      it: { 
+        label: 'Italiano', 
+        neural: 'it-IT-ElsaNeural', 
+        fallback: ['it-IT-ElsaNeural', 'it-IT-DiegoNeural', 'it-IT-GiuseppeMultilingualNeural'],
+        shortVoice: 'Elsa Neural', 
+        langCode: 'it-IT' 
+      },
+      pt: { 
+        label: 'Português', 
+        neural: 'pt-PT-RaquelNeural', 
+        fallback: ['pt-PT-RaquelNeural', 'pt-PT-FernandoNeural', 'pt-BR-FranciscaNeural'],
+        shortVoice: 'Raquel Neural', 
+        langCode: 'pt-PT' 
+      },
+      ru: { 
+        label: 'Русский', 
+        neural: 'ru-RU-SvetlanaNeural', 
+        fallback: ['ru-RU-SvetlanaNeural', 'ru-RU-DmitryNeural', 'ru-RU-DariyaNeural'],
+        shortVoice: 'Svetlana Neural', 
+        langCode: 'ru-RU' 
+      },
+      ja: { 
+        label: '日本語', 
+        neural: 'ja-JP-NanamiNeural', 
+        fallback: ['ja-JP-NanamiNeural', 'ja-JP-KeitaNeural', 'ja-JP-AoiNeural'],
+        shortVoice: 'Nanami Neural', 
+        langCode: 'ja-JP' 
+      },
+      zh: { 
+        label: '中文', 
+        neural: 'zh-CN-XiaoxiaoNeural', 
+        fallback: ['zh-CN-XiaoxiaoNeural', 'zh-CN-YunxiNeural', 'zh-CN-YunjianNeural'],
+        shortVoice: 'Xiaoxiao Neural', 
+        langCode: 'zh-CN' 
+      },
+      ko: { 
+        label: '한국어', 
+        neural: 'ko-KR-SunHiNeural', 
+        fallback: ['ko-KR-SunHiNeural', 'ko-KR-InJoonNeural', 'ko-KR-BongJinNeural'],
+        shortVoice: 'SunHi Neural', 
+        langCode: 'ko-KR' 
+      }
     };
+
+    // ============================================================
+    // AI AUDIO SCRIPT CACHE (localStorage)
+    // Key: place.id or place.wikiTitle
+    // Value: { script: string, generatedAt: timestamp, lang: string }
+    // ============================================================
+    const AUDIO_SCRIPT_CACHE_KEY = 'navre_audio_scripts_v1';
+    let audioScriptCache = new Map();
+
+    function loadAudioScriptCache() {
+      try {
+        const stored = localStorage.getItem(AUDIO_SCRIPT_CACHE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          audioScriptCache = new Map(Object.entries(parsed));
+        }
+      } catch (e) {
+        console.warn('Failed to load audio script cache:', e);
+        audioScriptCache = new Map();
+      }
+    }
+
+    function saveAudioScriptCache() {
+      try {
+        const obj = Object.fromEntries(audioScriptCache);
+        localStorage.setItem(AUDIO_SCRIPT_CACHE_KEY, JSON.stringify(obj));
+      } catch (e) {
+        console.warn('Failed to save audio script cache:', e);
+      }
+    }
+
+    function getCacheKey(place) {
+      // Use ID if available, otherwise wikiTitle, otherwise name
+      return place.id || place.wikiTitle || place.name;
+    }
+
+    function getCachedAudioScript(place, lang) {
+      const key = getCacheKey(place);
+      const cached = audioScriptCache.get(key);
+      if (cached && cached.lang === lang && cached.script) {
+        return cached.script;
+      }
+      return null;
+    }
+
+    function setCachedAudioScript(place, lang, script) {
+      const key = getCacheKey(place);
+      audioScriptCache.set(key, {
+        script: script,
+        generatedAt: Date.now(),
+        lang: lang
+      });
+      saveAudioScriptCache();
+      updateCacheCountDisplay();
+    }
+
+    function updateCacheCountDisplay() {
+      const countLabel = document.getElementById('cache-count-label');
+      const subLabel = document.getElementById('cache-count-sublabel');
+      if (countLabel) {
+        const count = audioScriptCache.size;
+        countLabel.textContent = `${count} ${t('cacheLabel')}`;
+      }
+      if (subLabel) {
+        subLabel.textContent = t('cacheStorageLabel') || 'Local storage';
+      }
+    }
+
+    function clearAudioScriptCache() {
+      audioScriptCache.clear();
+      saveAudioScriptCache();
+      updateCacheCountDisplay();
+      
+      // Show toast notification
+      const toast = document.getElementById('cache-cleared-toast');
+      if (toast) {
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, 2000);
+      }
+      
+      // If popup is open, refresh the script display
+      if (state.selectedPlace) {
+        updateAudioScriptDisplay(state.selectedPlace);
+      }
+    }
+
+    // ============================================================
+    // AI CONFIGURATION (for 2-minute guide generation)
+    // ============================================================
+    const AI_SYSTEM_PROMPT_GUIDE = `You are NAVRE, an expert cultural heritage guide specializing in history, architecture, archaeology, and art history.
+Generate a rich, immersive 2-minute audio guide script (approximately 250-300 words) for the given historic landmark.
+The script will be read aloud by a neural TTS voice, so write in a natural, flowing, conversational style — as if guiding a visitor standing before the monument.
+Include: historical context, architectural significance, era/dynasty, cultural importance, and vivid sensory details.
+Do NOT use bullet points, lists, or markdown. Write as continuous, paragraph-form narration suitable for listening.
+Language: {{LANG}}.
+Landmark: {{NAME}}.
+Category: {{CATEGORY}}.
+Location: {{LAT}}, {{LON}}.
+Wikipedia summary (if available): {{WIKI_EXTRACT}}.
+Additional context: {{ADDITIONAL_CONTEXT}}.`;
+
+    const AI_SYSTEM_PROMPT_ASSISTANT = `You are NAVRE AI, a specialized cultural heritage assistant for history, architecture, archaeology, art history, and cultural travel.
+You ONLY answer questions about:
+- Greetings and polite conversation ("hello", "hi", "merhaba", "selam", "nasılsın", "how are you")
+- Historic landmarks, monuments, and sites on the NAVRE map
+- History, architecture, archaeology, art history, cultural heritage
+- Cultural travel guidance and historical context
+
+You DO NOT answer questions about:
+- Cooking/recipes, food
+- Sports, football, games
+- Programming, coding, software, technical troubleshooting
+- Daily gossip, celebrities, entertainment news
+- Medical, legal, financial advice
+- General knowledge outside cultural heritage
+
+If asked about restricted topics, politely decline and redirect: "I'm specialized in cultural heritage, history, architecture, and archaeology. I can't help with [topic], but I'd be happy to tell you about historic sites, architectural styles, or historical periods. What would you like to explore?"
+
+Keep responses concise, engaging, and informative. Use the language the user writes in.`;
+
+    // ============================================================
+    // UI LANGUAGE CONFIG (Settings only, defaults to 'en')
+    // Separate from TTS Language (Popup only)
+    // ============================================================
+    const UI_LANGUAGES = [
+      { code: 'en', label: 'English' },
+      { code: 'tr', label: 'Türkçe' },
+      { code: 'de', label: 'Deutsch' },
+      { code: 'fr', label: 'Français' },
+      { code: 'es', label: 'Español' },
+      { code: 'ar', label: 'العربية' },
+      { code: 'it', label: 'Italiano' },
+      { code: 'pt', label: 'Português' },
+      { code: 'ru', label: 'Русский' },
+      { code: 'ja', label: '日本語' },
+      { code: 'zh', label: '中文' },
+      { code: 'ko', label: '한국어' }
+    ];
 
     const I18N = {
       tr: {
@@ -932,12 +1722,29 @@
         lblTheme: 'Açık Mod (Light Mode)', descTheme: 'Harita karolarını ve arayüzü gündüz görünümüne geçirir.',
         lblBattery: 'Pil Sağlığı Modu', descBattery: 'GPS sıklığını optimize eder ve sürekli arka plan döngü animasyonlarını sadeleştirir.',
         lblDemo: 'Demo / Sunum Güvenlik Modu', descDemo: 'Ağ yavaşlarsa önbellek verileriyle kesintisiz çalışır.',
-        lblLang: 'Uygulama Dili & Seslendirmen', descLang: 'Arayüz, AI metin üretimi ve sinirsel seslendirmen dilini seçin.',
-        aiTitle: 'NAVRE AI Rehber', aiSub: 'Tarih, mimari ve kültürel miras asistanı 2. Aşamada bu ekrana bağlanacak.',
-        aiReadyTitle: 'Altyapı Hazır', aiReadyDesc: 'Keşfet sekmesinde herhangi bir tarihi esere dokunduğunda mekân bağlamı bu asistana otomatik aktarılacak şekilde yapılandırıldı.',
-        loadingWiki: 'Tarihi kayıtlar ve görsel taranıyor...',
-        noWikiFallback: 'Bu yapı kayıtlı veride "{type}" kategorisinde yer alıyor.',
-        stage2Note: '2. Aşamada: İlk açılışta blurlu üretim animasyonu, 2 dakikalık AI belgesel anlatımı ve sinirsel ses oynatıcı buraya eklenecek.',
+        lblLang: 'Uygulama Dili', descLang: 'Arayüz görüntüleme dilini seçin. Dil seçimi tüm yerlerde anında uygulanır.',
+        aiTitle: 'NAVRE AI Rehberi', aiSub: 'Tarih, mimari, arkeoloji ve sanat tarihi konularında kültürel asistanınız.',
+        loadingWiki: 'Tarihi veriler yükleniyor...',
+        noWikiFallback: 'Yakındaki "{type}" kategorisindeki en yakın tarihi eser.',
+        retry: 'Tekrar Dene',
+        aiGlobalMode: 'Genel kültür modu — bir yer seçilmedi',
+        cacheFromStorage: 'Önbellekten yüklendi',
+        cacheLabel: 'Kayıtlı rehber',
+        clearCache: 'Önbelleği Temizle',
+        cacheCleared: 'Önbellek temizlendi',
+        speechRate: 'Dinleme Hızı',
+        focusMap: 'Haritada Odaklan',
+        askAboutThis: 'Bu yapıyı anlat',
+        guidePreparing: '2 dakikalık rehber hazırlanıyor...',
+        guideError: 'Rehber oluşturulamadı. Lütfen tekrar deneyin.',
+        guideGenerated: 'Rehber hazır',
+        lblAiConfig: 'AI Servis Ayarları', descAiConfig: '2 dakikalık rehber ve AI Asistan için AI sağlayıcı ve API anahtarınızı yapılandırın (tarayıcınızda yerel olarak saklanır).',
+        btnSaveAiConfig: 'AI Ayarlarını Kaydet',
+        lblCache: 'Önbellek Yönetimi', descCache: 'Sesli rehber metinleri cihazınızda saklanır. Önbelleği görüntüleyin veya temizleyin.',
+        btnClearCache: 'Önbelleği Temizle',
+        lblAudioPlay: 'Dinle', lblAudioPause: 'Duraklat', lblAudioReset: 'Sıfırla',
+        lblFocusMap: 'Haritada Odaklan', lblAskAi: 'Bu yapıyı anlat',
+        aiChatInputPlaceholder: 'Bir anıt, dönem veya mimari hakkında sorun...',
         categories: {
           mosque: 'Tarihi Cami', castle: 'Kale / Sur', monument: 'Anıt', memorial: 'Anıt / Kitabe',
           ruins: 'Antik Kalıntı', museum: 'Müze', fountain: 'Tarihi Çeşme', palace: 'Saray / Kasır',
@@ -953,12 +1760,30 @@
         lblTheme: 'Light Mode', descTheme: 'Switches map tiles and interface to daylight styling.',
         lblBattery: 'Battery Health Mode', descBattery: 'Optimizes GPS polling frequency and simplifies ambient animations.',
         lblDemo: 'Demo Safety Mode', descDemo: 'Ensures uninterrupted presentation using fallback cache if network slows.',
-        lblLang: 'App Language & Narrator', descLang: 'Selects interface language, AI script generation, and neural voice.',
-        aiTitle: 'NAVRE AI Guide', aiSub: 'History, architecture, and cultural heritage assistant connects here in Stage 2.',
-        aiReadyTitle: 'Context Pipeline Ready', aiReadyDesc: 'Tapping any landmark in Explore automatically passes its historical context into this assistant.',
+        lblLang: 'App Language', descLang: 'Selects the interface display language. Narration language is set per-landmark in the popup.',
+        aiTitle: 'NAVRE AI Guide', aiSub: 'History, architecture, archaeology, art history, and cultural landmarks assistant.',
         loadingWiki: 'Fetching historical archives and imagery...',
         noWikiFallback: 'Recorded under "{type}" in loaded landmarks.',
-        stage2Note: 'Stage 2: Blurred generation overlay, 2-minute documentary narration, and neural TTS audio player will mount here.',
+        retry: 'Retry',
+        aiGlobalMode: 'Global cultural mode — no landmark selected',
+        cacheFromStorage: 'Loaded from cache',
+        cacheLabel: 'Cached guides',
+        clearCache: 'Clear Cache',
+        cacheCleared: 'Cache cleared',
+        speechRate: 'Playback Speed',
+        focusMap: 'Focus on Map',
+        askAboutThis: 'Tell me about this',
+        guidePreparing: 'Preparing 2-minute guide...',
+        guideError: 'Failed to generate guide. Please try again.',
+        guideGenerated: 'Guide ready',
+        lblAiConfig: 'AI Service Settings', descAiConfig: 'Configure your AI provider and API key (stored locally in your browser) for 2-minute guide generation and AI Assistant.',
+        btnSaveAiConfig: 'Save AI Settings',
+        lblCache: 'Cache Management', descCache: 'Voice guide texts are stored on your device. View or clear the cache.',
+        btnClearCache: 'Clear Cache',
+        lblAudioPlay: 'Listen', lblAudioPause: 'Pause', lblAudioReset: 'Reset',
+        lblFocusMap: 'Focus on Map', lblAskAi: 'Tell me about this',
+        aiChatInputPlaceholder: 'Ask about a monument, era, or architecture...',
+        cacheStorageLabel: 'Local storage',
         categories: {
           mosque: 'Historic Mosque', castle: 'Castle / Fortress', monument: 'Monument', memorial: 'Memorial',
           ruins: 'Ancient Ruins', museum: 'Museum', fountain: 'Historic Fountain', palace: 'Palace',
@@ -974,12 +1799,30 @@
         lblTheme: 'Heller Modus', descTheme: 'Wechselt Kartenkacheln und Oberfläche in das helle Design.',
         lblBattery: 'Batterieschonmodus', descBattery: 'Optimiert GPS-Intervalle und reduziert Hintergrundanimationen.',
         lblDemo: 'Demo-Sicherheitsmodus', descDemo: 'Garantiert unterbrechungsfreie Präsentation bei langsamer Verbindung.',
-        lblLang: 'Sprache & Sprecher', descLang: 'Wählt Sprache, KI-Textgenerierung und neuronale Stimme.',
-        aiTitle: 'NAVRE KI-Führer', aiSub: 'Geschichts- und Architekturassistent folgt in Phase 2.',
-        aiReadyTitle: 'Kontext bereit', aiReadyDesc: 'Jeder ausgewählte Ort wird automatisch an diesen Assistenten übergeben.',
+        lblLang: 'App-Sprache', descLang: 'Wählt die Anzeigesprache der Oberfläche. Die Erzählsprache wird pro Denkmal im Popup festgelegt.',
+        aiTitle: 'NAVRE KI-Führer', aiSub: 'Geschichte, Architektur, Archäologie, Kunstgeschichte und Kulturdenkmäler Assistent.',
         loadingWiki: 'Historische Archive werden geladen...',
         noWikiFallback: 'Als "{type}" in den geladenen Orten verzeichnet.',
-        stage2Note: 'Phase 2: Verschwommene Ladeanimation, 2-Minuten-Audioguide und neuronaler TTS-Player folgen hier.',
+        retry: 'Erneut versuchen',
+        aiGlobalMode: 'Globaler Kulturmodus — kein Denkmal ausgewählt',
+        cacheFromStorage: 'Aus Cache geladen',
+        cacheLabel: 'Gespeicherte Guides',
+        clearCache: 'Cache leeren',
+        cacheCleared: 'Cache geleert',
+        speechRate: 'Wiedergabegeschwindigkeit',
+        focusMap: 'Auf Karte fokussieren',
+        askAboutThis: 'Erzähl mir davon',
+        guidePreparing: '2-Minuten-Guide wird vorbereitet...',
+        guideError: 'Guide konnte nicht erstellt werden. Bitte erneut versuchen.',
+        guideGenerated: 'Guide bereit',
+        lblAiConfig: 'KI-Dienst Einstellungen', descAiConfig: 'Konfigurieren Sie Ihren KI-Anbieter und API-Schlüssel (lokal im Browser gespeichert) für 2-Minuten-Guide-Generierung und KI-Assistent.',
+        btnSaveAiConfig: 'KI-Einstellungen speichern',
+        lblCache: 'Cache-Verwaltung', descCache: 'Sprachführer-Texte werden auf Ihrem Gerät gespeichert. Cache anzeigen oder leeren.',
+        btnClearCache: 'Cache leeren',
+        lblAudioPlay: 'Hören', lblAudioPause: 'Pause', lblAudioReset: 'Zurücksetzen',
+        lblFocusMap: 'Auf Karte fokussieren', lblAskAi: 'Erzähl mir davon',
+        aiChatInputPlaceholder: 'Fragen Sie nach einem Denkmal, einer Epoche oder Architektur...',
+        cacheStorageLabel: 'Lokaler Speicher',
         categories: {
           mosque: 'Historische Moschee', castle: 'Burg / Festung', monument: 'Denkmal', memorial: 'Gedenkstätte',
           ruins: 'Ruinen', museum: 'Museum', fountain: 'Historischer Brunnen', palace: 'Palast',
@@ -995,17 +1838,37 @@
         lblTheme: 'Mode Clair', descTheme: 'Passe la carte et l’interface en thème lumineux.',
         lblBattery: 'Mode Santé Batterie', descBattery: 'Optimise le GPS et allège les animations continues.',
         lblDemo: 'Mode Sécurité Démo', descDemo: 'Assure une présentation fluide même en cas de réseau lent.',
-        lblLang: 'Langue & Narrateur', descLang: 'Choisissez la langue de l’interface, de l’IA et de la voix.',
+        lblLang: 'Langue de l\'application', descLang: 'Choisissez la langue de l’interface, de l’IA et de la voix.',
         aiTitle: 'Guide IA NAVRE', aiSub: 'Assistant historique connecté à l’étape 2.',
         aiReadyTitle: 'Pipeline prêt', aiReadyDesc: 'Chaque lieu sélectionné transmettra son contexte historique à cet assistant.',
         loadingWiki: 'Recherche dans les archives...',
         noWikiFallback: 'Répertorié sous "{type}" dans les lieux chargés.',
         stage2Note: 'Étape 2 : Écran flouté de génération, récit de 2 minutes et lecteur vocal neuronal.',
+        retry: 'Réessayer',
+        aiGlobalMode: 'Mode culturel global — aucun monument sélectionné',
         categories: {
           mosque: 'Mosquée historique', castle: 'Château / Forteresse', monument: 'Monument', memorial: 'Mémorial',
           ruins: 'Ruines antiques', museum: 'Musée', fountain: 'Fontaine historique', palace: 'Palais',
           church: 'Église historique', archaeological_site: 'Site archéologique', tower: 'Tour historique', default: 'Lieu historique'
-        }
+        },
+        cacheFromStorage: 'Chargé depuis le cache',
+        cacheLabel: 'Guides en cache',
+        clearCache: 'Vider le cache',
+        cacheCleared: 'Cache vidé',
+        speechRate: 'Vitesse de lecture',
+        focusMap: 'Se concentrer sur la carte',
+        askAboutThis: 'Parlez-moi de ceci',
+        guidePreparing: 'Préparation du guide de 2 minutes...',
+        guideError: 'Échec de la génération du guide. Veuillez réessayer.',
+        guideGenerated: 'Guide prêt',
+        lblAiConfig: 'Paramètres du service IA', descAiConfig: 'Configurez votre fournisseur IA et votre clé API (stockée localement dans votre navigateur) pour la génération de guide de 2 minutes et l\'Assistant IA.',
+        btnSaveAiConfig: 'Enregistrer les paramètres IA',
+        lblCache: 'Gestion du cache', descCache: 'Les textes des guides vocaux sont stockés sur votre appareil. Affichez ou videz le cache.',
+        btnClearCache: 'Vider le cache',
+        lblAudioPlay: 'Écouter', lblAudioPause: 'Pause', lblAudioReset: 'Réinitialiser',
+        lblFocusMap: 'Se concentrer sur la carte', lblAskAi: 'Parlez-moi de ceci',
+        aiChatInputPlaceholder: 'Demandez à propos d\'un monument, d\'une époque ou d\'une architecture...',
+        cacheStorageLabel: 'Stockage local',
       },
       es: {
         navExplore: 'Explorar', navAi: 'Asistente', navSettings: 'Ajustes',
@@ -1016,17 +1879,37 @@
         lblTheme: 'Modo Claro', descTheme: 'Cambia el mapa y la interfaz a estilo diurno.',
         lblBattery: 'Modo Salud de Batería', descBattery: 'Optimiza el GPS y suaviza las animaciones continuas.',
         lblDemo: 'Modo Seguro Demo', descDemo: 'Garantiza fluidez en presentaciones si la red es lenta.',
-        lblLang: 'Idioma y Narrador', descLang: 'Selecciona el idioma de la interfaz, la IA y la voz neuronal.',
+        lblLang: 'Idioma de la app', descLang: 'Selecciona el idioma de la interfaz. El idioma de narración se elige por monumento en el popup.',
         aiTitle: 'Guía IA NAVRE', aiSub: 'Asistente histórico disponible en la Fase 2.',
         aiReadyTitle: 'Contexto listo', aiReadyDesc: 'Al tocar cualquier monumento, su contexto se enviará automáticamente aquí.',
         loadingWiki: 'Consultando archivos históricos...',
         noWikiFallback: 'Registrado como "{type}" en los lugares cargados.',
         stage2Note: 'Fase 2: Animación desenfocada de creación, narración de 2 minutos y reproductor neuronal.',
+        retry: 'Reintentar',
+        aiGlobalMode: 'Modo cultural global — ningún monumento seleccionado',
         categories: {
           mosque: 'Mezquita histórica', castle: 'Castillo / Fortaleza', monument: 'Monumento', memorial: 'Memorial',
           ruins: 'Ruinas antiguas', museum: 'Museo', fountain: 'Fuente histórica', palace: 'Palacio',
           church: 'Iglesia histórica', archaeological_site: 'Sitio arqueológico', tower: 'Torre histórica', default: 'Sitio histórico'
-        }
+        },
+        cacheFromStorage: 'Cargado desde caché',
+        cacheLabel: 'Guías en caché',
+        clearCache: 'Limpiar caché',
+        cacheCleared: 'Caché limpiado',
+        speechRate: 'Velocidad de reproducción',
+        focusMap: 'Enfocar en mapa',
+        askAboutThis: 'Cuéntame sobre esto',
+        guidePreparing: 'Preparando guía de 2 minutos...',
+        guideError: 'Error al generar la guía. Intenta de nuevo.',
+        guideGenerated: 'Guía lista',
+        lblAiConfig: 'Ajustes del servicio IA', descAiConfig: 'Configura tu proveedor IA y clave API (guardada localmente en tu navegador) para generación de guías de 2 minutos y Asistente IA.',
+        btnSaveAiConfig: 'Guardar ajustes IA',
+        lblCache: 'Gestión de caché', descCache: 'Los textos de las guías de voz se guardan en tu dispositivo. Ver o limpiar caché.',
+        btnClearCache: 'Limpiar caché',
+        lblAudioPlay: 'Escuchar', lblAudioPause: 'Pausar', lblAudioReset: 'Reiniciar',
+        lblFocusMap: 'Enfocar en mapa', lblAskAi: 'Cuéntame sobre esto',
+        aiChatInputPlaceholder: 'Pregunta sobre un monumento, época o arquitectura...',
+        cacheStorageLabel: 'Almacenamiento local',
       },
       ar: {
         navExplore: 'استكشف', navAi: 'المساعد', navSettings: 'الإعدادات',
@@ -1035,19 +1918,271 @@
         settingsTitle: 'الإعدادات', settingsSub: 'تخصيص نطاق البحث والمظهر وحفظ البطارية.',
         lblRadius: 'نطاق المعالم القريبة', descRadius: 'المسافة القصوى للمعالم المعروضة في القائمة.',
         lblTheme: 'الوضع النهاري', descTheme: 'تغيير الخريطة والواجهة إلى المظهر الفاتح.',
-        lblBattery: 'وضع صحة البطارية', descBattery: 'تحسين تحديثات GPS وتبسيط الرسوم المتحركة.',
-        lblDemo: 'وضع أمان العرض التقديمي', descDemo: 'يضمن عمل التطبيق بسلاسة عبر الذاكرة المؤقتة.',
-        lblLang: 'اللغة والمعلق الصوتي', descLang: 'اختر لغة الواجهة والذكاء الاصطناعي والصوت العصبي.',
-        aiTitle: 'مرشد NAVRE الذكي', aiSub: 'مساعد التاريخ والعمارة في المرحلة الثانية.',
-        aiReadyTitle: 'البنية جاهزة', aiReadyDesc: 'عند النقر على أي معلم، سيتم نقل سياقه التاريخي تلقائياً إلى المساعد.',
-        loadingWiki: 'جارٍ جلب السجلات التاريخية...',
-        noWikiFallback: 'مسجل تحت فئة "{type}" في المعالم المحملة.',
-        stage2Note: 'المرحلة الثانية: شاشة التوليد الضبابية، السرد الوثائقي لمدة دقيقتين ومشغل الصوت العصبي.',
+        lblBattery: 'وضع صحة البطارية', descBattery: '改善T GPS更新并简化动画。',
+        lblDemo: 'وضع أمان العرض التقديمي', descDemo: '确保在网络缓慢时通过缓存无缝演示。',
+        lblLang: '应用语言', descLang: '选择界面显示语言。叙述语言在弹出窗口中为每个地标单独设置。',
+        aiTitle: 'NAVRE AI 向导', aiSub: '历史、建筑、考古、艺术史和文化地标助手。',
+        loadingWiki: '正在加载历史档案...',
+        noWikiFallback: '在已加载地标中记录为「{type}」。',
+        retry: '重试',
+        aiGlobalMode: '全球文化模式 — 未选择地标',
+        cacheFromStorage: '从缓存加载',
+        cacheLabel: '已缓存向导',
+        clearCache: '清除缓存',
+        cacheCleared: '缓存已清除',
+        speechRate: '播放速度',
+        focusMap: '地图聚焦',
+        askAboutThis: '讲讲这个',
+        guidePreparing: '正在准备 2 分钟向导...',
+        guideError: '生成向导失败，请重试。',
+        guideGenerated: '向导就绪',
         categories: {
-          mosque: 'مسجد تاريخي', castle: 'قلعة / حصن', monument: 'نصب تذكاري', memorial: 'معلم تذكاري',
-          ruins: 'أطلال أثرية', museum: 'متحف', fountain: 'سبيل تاريخي', palace: 'قصر تاريخي',
+          mosque: 'مسجد تاريخي', castle: 'قلعة / حصن', monument: 'نصب تذكاري', memorial: 'مزار',
+          ruins: 'آثار قديمة', museum: 'متحف', fountain: 'نافورة تاريخية', palace: 'قصر',
           church: 'كنيسة تاريخية', archaeological_site: 'موقع أثري', tower: 'برج تاريخي', default: 'معلم تاريخي'
-        }
+        },
+        lblAiConfig: 'إعدادات خدمة الذكاء الاصطناعي', descAiConfig: 'قم بتكوين مزود الذكاء الاصطناعي ومفتاح API (مخزن محلياً في متصفحك) لتوليد دليل دقيقتين ومساعد الذكاء الاصطناعي.',
+        btnSaveAiConfig: 'حفظ إعدادات الذكاء الاصطناعي',
+        lblCache: 'إدارة التخزين المؤقت', descCache: 'يتم تخزين نصوص الأدلة الصوتية على جهازك. عرض أو مسح التخزين المؤقت.',
+        btnClearCache: 'مسح التخزين المؤقت',
+        lblAudioPlay: 'استمع', lblAudioPause: 'إيقاف مؤقت', lblAudioReset: 'إعادة تعيين',
+        lblFocusMap: 'التركيز على الخريطة', lblAskAi: 'أخبرني عن هذا',
+        aiChatInputPlaceholder: 'اسأل عن معلم، حقبة أو عمارة...',
+        cacheStorageLabel: 'التخزين المحلي',
+      },
+      it: {
+        navExplore: 'Esplora', navAi: 'Assistente', navSettings: 'Impostazioni',
+        nearbyTitle: 'Nelle vicinanze', placesFound: '{n} luoghi',
+        emptyNearby: 'Nessun luogo storico trovato in questo raggio. Aumenta il raggio nelle Impostazioni o sposta la mappa.',
+        settingsTitle: 'Impostazioni', settingsSub: 'Personalizza raggio di scoperta, tema e risparmio batteria.',
+        lblRadius: 'Raggio vicinanze', descRadius: 'Distanza massima per i luoghi elencati nel pannello.',
+        lblTheme: 'Modalità Chiara', descTheme: 'Passa mappa e interfaccia a stile diurno.',
+        lblBattery: 'Modalità Salva Batteria', descBattery: 'Ottimizza frequenza GPS e semplifica animazioni continue.',
+        lblDemo: 'Modalità Sicurezza Demo', descDemo: 'Garantisce presentazione fluida usando cache se la rete rallenta.',
+        lblLang: 'Lingua App', descLang: 'Seleziona la lingua di visualizzazione dell\'interfaccia.',
+        aiTitle: 'Guida IA NAVRE', aiSub: 'Assistente per storia, architettura, archeologia, storia dell\'arte e luoghi culturali.',
+        loadingWiki: 'Caricamento archivi storici...',
+        noWikiFallback: 'Registrato come \"{type}\" nei luoghi caricati.',
+        retry: 'Riprova',
+        aiGlobalMode: 'Modalità culturale globale — nessun luogo selezionato',
+        cacheFromStorage: 'Caricato da cache',
+        cacheLabel: 'Guide in cache',
+        clearCache: 'Svuota Cache',
+        cacheCleared: 'Cache svuotata',
+        speechRate: 'Velocità riproduzione',
+        focusMap: 'Focus su Mappa',
+        askAboutThis: 'Parlami di questo',
+        guidePreparing: 'Preparazione guida 2 minuti...',
+        guideError: 'Impossibile generare la guida. Riprova.',
+        guideGenerated: 'Guida pronta',
+        categories: {
+          mosque: 'Moschea storica', castle: 'Castello / Fortezza', monument: 'Monumento', memorial: 'Memoriale',
+          ruins: 'Rovine antiche', museum: 'Museo', fountain: 'Fontana storica', palace: 'Palazzo',
+          church: 'Chiesa storica', archaeological_site: 'Sito archeologico', tower: 'Torre storica', default: 'Luogo storico'
+        },
+        lblAiConfig: 'Impostazioni Servizio IA', descAiConfig: 'Configura il tuo fornitore IA e chiave API (memorizzata localmente nel browser) per la generazione di guide da 2 minuti e Assistente IA.',
+        btnSaveAiConfig: 'Salva Impostazioni IA',
+        lblCache: 'Gestione Cache', descCache: 'I testi delle guide vocali sono memorizzati sul tuo dispositivo. Visualizza o svuota la cache.',
+        btnClearCache: 'Svuota Cache',
+        lblAudioPlay: 'Ascolta', lblAudioPause: 'Pausa', lblAudioReset: 'Ripristina',
+        lblFocusMap: 'Focus su Mappa', lblAskAi: 'Parlami di questo',
+        aiChatInputPlaceholder: 'Chiedi su un monumento, epoca o architettura...',
+        cacheStorageLabel: 'Archiviazione locale',
+      },
+      pt: {
+        navExplore: 'Explorar', navAi: 'Assistente', navSettings: 'Configurações',
+        nearbyTitle: 'Perto de mim', placesFound: '{n} lugares',
+        emptyNearby: 'Nenhum marco histórico encontrado neste raio. Aumente o raio nas Configurações ou mova o mapa.',
+        settingsTitle: 'Configurações', settingsSub: 'Personalize raio de descoberta, tema e economia de bateria.',
+        lblRadius: 'Raio de proximidade', descRadius: 'Distância máxima para marcos listados no painel.',
+        lblTheme: 'Modo Claro', descTheme: 'Alterna mapa e interface para estilo diurno.',
+        lblBattery: 'Modo Economia de Bateria', descBattery: 'Otimiza frequência do GPS e simplifica animações contínuas.',
+        lblDemo: 'Modo Seguro Demo', descDemo: 'Garante apresentação ininterrupta usando cache se a rede ficar lenta.',
+        lblLang: 'Idioma do App', descLang: 'Seleciona o idioma de exibição da interface.',
+        aiTitle: 'Guia IA NAVRE', aiSub: 'Assistente de história, arquitetura, arqueologia, história da arte e marcos culturais.',
+        loadingWiki: 'Carregando arquivos históricos...',
+        noWikiFallback: 'Registrado como \"{type}\" nos marcos carregados.',
+        retry: 'Tentar novamente',
+        aiGlobalMode: 'Modo cultural global — nenhum marco selecionado',
+        cacheFromStorage: 'Carregado do cache',
+        cacheLabel: 'Guias em cache',
+        clearCache: 'Limpar Cache',
+        cacheCleared: 'Cache limpo',
+        speechRate: 'Velocidade de reprodução',
+        focusMap: 'Focar no Mapa',
+        askAboutThis: 'Fale sobre este',
+        guidePreparing: 'Preparando guia de 2 minutos...',
+        guideError: 'Falha ao gerar guia. Tente novamente.',
+        guideGenerated: 'Guia pronto',
+        categories: {
+          mosque: 'Mesquita histórica', castle: 'Castelo / Fortaleza', monument: 'Monumento', memorial: 'Memorial',
+          ruins: 'Ruínas antigas', museum: 'Museu', fountain: 'Fonte histórica', palace: 'Palácio',
+          church: 'Igreja histórica', archaeological_site: 'Sítio arqueológico', tower: 'Torre histórica', default: 'Marco histórico'
+        },
+        lblAiConfig: 'Configurações do Serviço IA', descAiConfig: 'Configure seu provedor IA e chave API (armazenada localmente no navegador) para geração de guia de 2 minutos e Assistente IA.',
+        btnSaveAiConfig: 'Salvar Configurações IA',
+        lblCache: 'Gerenciamento de Cache', descCache: 'Textos dos guias de voz são armazenados no seu dispositivo. Visualize ou limpe o cache.',
+        btnClearCache: 'Limpar Cache',
+        lblAudioPlay: 'Ouvir', lblAudioPause: 'Pausar', lblAudioReset: 'Redefinir',
+        lblFocusMap: 'Focar no Mapa', lblAskAi: 'Fale sobre este',
+        aiChatInputPlaceholder: 'Pergunte sobre um marco, época ou arquitetura...',
+        cacheStorageLabel: 'Armazenamento local',
+      },
+      ru: {
+        navExplore: 'Исследовать', navAi: 'Ассистент', navSettings: 'Настройки',
+        nearbyTitle: 'Рядом', placesFound: '{n} мест',
+        emptyNearby: 'Исторические места в этом радиусе не найдены. Увеличьте радиус в Настройках или переместите карту.',
+        settingsTitle: 'Настройки', settingsSub: 'Настройте радиус поиска, тему и экономию батареи.',
+        lblRadius: 'Радиус поиска', descRadius: 'Максимальное расстояние для мест в списке.',
+        lblTheme: 'Светлый режим', descTheme: 'Переключает карту и интерфейс в дневной стиль.',
+        lblBattery: 'Режим экономии батареи', descBattery: 'Оптимизирует частоту GPS и упрощает фоновые анимации.',
+        lblDemo: 'Режим безопасности демо', descDemo: 'Обеспечивает бесперебойную демонстрацию с кэшем при медленной сети.',
+        lblLang: 'Язык приложения', descLang: 'Выберите язык интерфейса.',
+        aiTitle: 'Навигатор ИИ NAVRE', aiSub: 'Помощник по истории, архитектуре, археологии, истории искусства и культурным достопримечательностям.',
+        loadingWiki: 'Загрузка исторических архивов...',
+        noWikiFallback: 'Зарегистрировано как \"{type}\" в загруженных местах.',
+        retry: 'Повторить',
+        aiGlobalMode: 'Глобальный культурный режим — место не выбрано',
+        cacheFromStorage: 'Загружено из кэша',
+        cacheLabel: 'Кэшированные гиды',
+        clearCache: 'Очистить кэш',
+        cacheCleared: 'Кэш очищен',
+        speechRate: 'Скорость воспроизведения',
+        focusMap: 'Сфокусировать на карте',
+        askAboutThis: 'Расскажи об этом',
+        guidePreparing: 'Подготовка 2-минутного гида...',
+        guideError: 'Не удалось создать гид. Попробуйте снова.',
+        guideGenerated: 'Гид готов',
+        categories: {
+          mosque: 'Историческая мечеть', castle: 'Замок / Крепость', monument: 'Памятник', memorial: 'Мемориал',
+          ruins: 'Древние руины', museum: 'Музей', fountain: 'Исторический фонтан', palace: 'Дворец',
+          church: 'Историческая церковь', archaeological_site: 'Археологический памятник', tower: 'Историческая башня', default: 'Историческое место'
+        },
+        lblAiConfig: 'Настройки ИИ сервиса', descAiConfig: 'Настройте своего провайдера ИИ и API ключ (хранится локально в браузере) для генерации 2-минутного гида и ИИ-ассистента.',
+        btnSaveAiConfig: 'Сохранить настройки ИИ',
+        lblCache: 'Управление кэшем', descCache: 'Тексты голосовых гидов хранятся на вашем устройстве. Просмотрите или очистите кэш.',
+        btnClearCache: 'Очистить кэш',
+        lblAudioPlay: 'Слушать', lblAudioPause: 'Пауза', lblAudioReset: 'Сброс',
+        lblFocusMap: 'Сфокусировать на карте', lblAskAi: 'Расскажи об этом',
+        aiChatInputPlaceholder: 'Спросите о памятнике, эпохе или архитектуре...',
+        cacheStorageLabel: 'Локальное хранилище',
+      },
+      ja: {
+        navExplore: '探索', navAi: 'アシスタント', navSettings: '設定',
+        nearbyTitle: '近くの場所', placesFound: '{n} 件',
+        emptyNearby: 'この半径内に史跡が見つかりません。設定で半径を広げるか、地図を動かしてください。',
+        settingsTitle: '設定', settingsSub: '検索半径、テーマ、バッテリー節約をカスタマイズ。',
+        lblRadius: '検索半径', descRadius: 'リストに表示される場所の最大距離。',
+        lblTheme: 'ライトモード', descTheme: '地図とインターフェースを昼間スタイルに切り替え。',
+        lblBattery: 'バッテリー節約モード', descBattery: 'GPS頻度を最適化し、継続的なアニメーションを簡素化。',
+        lblDemo: 'デモ安全モード', descDemo: 'ネットワークが遅い場合でもキャッシュで途切れないプレゼンテーションを保証。',
+        lblLang: 'アプリ言語', descLang: 'インターフェースの表示言語を選択。',
+        aiTitle: 'NAVRE AI ガイド', aiSub: '歴史、建築、考古学、美術史、文化遺産のアシスタント。',
+        loadingWiki: '史料を読み込み中...',
+        noWikiFallback: '読み込まれた場所で「{type}」として記録。',
+        retry: '再試行',
+        aiGlobalMode: 'グローバル文化モード — 場所が選択されていません',
+        cacheFromStorage: 'キャッシュから読み込み',
+        cacheLabel: 'キャッシュ済みガイド',
+        clearCache: 'キャッシュをクリア',
+        cacheCleared: 'キャッシュをクリアしました',
+        speechRate: '再生速度',
+        focusMap: '地図でフォーカス',
+        askAboutThis: 'これについて教えて',
+        guidePreparing: '2分ガイドを準備中...',
+        guideError: 'ガイドの生成に失敗しました。再試行してください。',
+        guideGenerated: 'ガイド完成',
+        categories: {
+          mosque: '歴史的モスク', castle: '城 / 要塞', monument: '記念碑', memorial: '慰霊碑',
+          ruins: '古代遺跡', museum: '博物館', fountain: '歴史的噴水', palace: '宮殿',
+          church: '歴史的教会', archaeological_site: '考古遺跡', tower: '歴史的塔', default: '史跡'
+        },
+        lblAiConfig: 'AI サービス設定', descAiConfig: 'AI プロバイダーと API キーを設定（ブラウザにローカル保存）して 2 分ガイド生成と AI アシスタントを有効にします。',
+        btnSaveAiConfig: 'AI 設定を保存',
+        lblCache: 'キャッシュ管理', descCache: '音声ガイドのテキストがデバイスに保存されます。キャッシュを表示またはクリアします。',
+        btnClearCache: 'キャッシュをクリア',
+        lblAudioPlay: '再生', lblAudioPause: '一時停止', lblAudioReset: 'リセット',
+        lblFocusMap: '地図でフォーカス', lblAskAi: 'これについて教えて',
+        aiChatInputPlaceholder: '記念碑、時代、建築について質問...',
+        cacheStorageLabel: 'ローカル ストレージ',
+      },
+      zh: {
+        navExplore: '探索', navAi: '助手', navSettings: '设置',
+        nearbyTitle: '附近', placesFound: '{n} 处',
+        emptyNearby: '此半径内未找到历史地标。可在设置中扩大半径或移动地图。',
+        settingsTitle: '设置', settingsSub: '自定义发现半径、主题和省电模式。',
+        lblRadius: '附近半径', descRadius: '列表中显示地标的最大距离。',
+        lblTheme: '浅色模式', descTheme: '将地图和界面切换为白昼风格。',
+        lblBattery: '电池健康模式', descBattery: '优化 GPS 频率并简化持续动画。',
+        lblDemo: '演示安全模式', descDemo: '网络缓慢时使用缓存确保演示不中断。',
+        lblLang: '应用语言', descLang: '选择界面显示语言。',
+        aiTitle: 'NAVRE AI 向导', aiSub: '历史、建筑、考古、艺术史和文化地标助手。',
+        loadingWiki: '正在加载历史档案...',
+        noWikiFallback: '在已加载地标中记录为「{type}」。',
+        retry: '重试',
+        aiGlobalMode: '全球文化模式 — 未选择地标',
+        cacheFromStorage: '从缓存加载',
+        cacheLabel: '已缓存向导',
+        clearCache: '清除缓存',
+        cacheCleared: '缓存已清除',
+        speechRate: '播放速度',
+        focusMap: '地图聚焦',
+        askAboutThis: '讲讲这个',
+        guidePreparing: '正在准备 2 分钟向导...',
+        guideError: '生成向导失败，请重试。',
+        guideGenerated: '向导就绪',
+        categories: {
+          mosque: '历史清真寺', castle: '城堡 / 要塞', monument: '纪念碑', memorial: '纪念馆',
+          ruins: '古代遗址', museum: '博物馆', fountain: '历史喷泉', palace: '宫殿',
+          church: '历史教堂', archaeological_site: '考古遗址', tower: '历史塔楼', default: '历史遗迹'
+        },
+        lblAiConfig: 'AI 服务设置', descAiConfig: '配置您的 AI 提供商和 API 密钥（本地存储在浏览器中），用于 2 分钟向导生成和 AI 助手。',
+        btnSaveAiConfig: '保存 AI 设置',
+        lblCache: '缓存管理', descCache: '语音向导文本存储在您的设备上。查看或清除缓存。',
+        btnClearCache: '清除缓存',
+        lblAudioPlay: '播放', lblAudioPause: '暂停', lblAudioReset: '重置',
+        lblFocusMap: '地图聚焦', lblAskAi: '讲讲这个',
+        aiChatInputPlaceholder: '询问关于纪念碑、时代或建筑...',
+        cacheStorageLabel: '本地存储',
+      },
+      ko: {
+        navExplore: '탐색', navAi: '어시스턴트', navSettings: '설정',
+        nearbyTitle: '주변 장소', placesFound: '{n} 개',
+        emptyNearby: '이 반경 내에 역사적 장소가 없습니다. 설정에서 반경을 늘리거나 지도를 이동하세요.',
+        settingsTitle: '설정', settingsSub: '탐색 반경, 테마, 배터리 절약을 커스터마이즈.',
+        lblRadius: '주변 반경', descRadius: '목록에 표시될 장소의 최대 거리.',
+        lblTheme: '라이트 모드', descTheme: '지도와 인터페이스를 주간 스타일로 전환.',
+        lblBattery: '배터리 절약 모드', descBattery: 'GPS 주기 최적화 및 지속적인 애니메이션 단순화.',
+        lblDemo: '데모 안전 모드', descDemo: '네트워크가 느려도 캐시로 끊김 없는 프레젠테이션 보장.',
+        lblLang: '앱 언어', descLang: '인터페이스 표시 언어 선택.',
+        aiTitle: 'NAVRE AI 가이드', aiSub: '역사, 건축, 고고학, 미술사, 문화유산 어시스턴트.',
+        loadingWiki: '역사 기록 로드 중...',
+        noWikiFallback: '로드된 장소에서 \"{type}\"로 기록됨.',
+        retry: '다시 시도',
+        aiGlobalMode: '글로벌 문화 모드 — 장소가 선택되지 않음',
+        cacheFromStorage: '캐시에서 로드됨',
+        cacheLabel: '캐시된 가이드',
+        clearCache: '캐시 지우기',
+        cacheCleared: '캐시가 지워짐',
+        speechRate: '재생 속도',
+        focusMap: '지도에서 포커스',
+        askAboutThis: '이곳에 대해 말해줘',
+        guidePreparing: '2분 가이드 준비 중...',
+        guideError: '가이드 생성 실패. 다시 시도하세요.',
+        guideGenerated: '가이드 준비 완료',
+        categories: {
+          mosque: '역사적 모스크', castle: '성 / 요새', monument: '기념비', memorial: '기념관',
+          ruins: '고대 유적', museum: '박물관', fountain: '역사적 분수', palace: '궁전',
+          church: '역사적 교회', archaeological_site: '고고학 유적', tower: '역사적 탑', default: '역사적 장소'
+        },
+        lblAiConfig: 'AI 서비스 설정', descAiConfig: '2분 가이드 생성과 AI 어시스턴트를 위해 AI 제공업체와 API 키(브라우저에 로컬 저장)를 구성하세요.',
+        btnSaveAiConfig: 'AI 설정 저장',
+        lblCache: '캐시 관리', descCache: '음성 가이드 텍스트가 기기에 저장됩니다. 캐시를 보거나 지우세요.',
+        btnClearCache: '캐시 지우기',
+        lblAudioPlay: '듣기', lblAudioPause: '일시정지', lblAudioReset: '초기화',
+        lblFocusMap: '지도에서 포커스', lblAskAi: '이곳에 대해 말해줘',
+        aiChatInputPlaceholder: '기념물, 시대 또는 건축에 대해 질문하세요...',
+        cacheStorageLabel: '로컬 스토리지',
       }
     };
 
@@ -1064,7 +2199,12 @@
       : { lat: 41.0082, lon: 28.9784 };
 
     const state = {
-      lang: 'tr',
+      // UI Language (Settings only) - defaults to 'en'
+      uiLang: 'en',
+      // TTS Language (Popup only) - defaults to 'en'
+      ttsLang: 'en',
+      // TTS Speech Rate (Popup only) - defaults to 1.0
+      ttsRate: 1.0,
       radiusKm: 2,
       lightMode: false,
       batterySaver: false,
@@ -1073,7 +2213,11 @@
       places: initialPlaces,
       selectedPlaceId: null,
       selectedPlace: null,
-      drawerSnap: 'half'
+      drawerSnap: 'half',
+      // AI Assistant: no location requirement (always accessible)
+      aiContextPlace: null,
+      // Current speech synthesis utterance for control
+      currentUtterance: null
     };
 
     function haversineMeters(lat1, lon1, lat2, lon2) {
@@ -1092,7 +2236,7 @@
     }
 
     function t(key, vars = {}) {
-      let str = (I18N[state.lang] && I18N[state.lang][key]) || I18N.tr[key] || key;
+      let str = (I18N[state.uiLang] && I18N[state.uiLang][key]) || I18N.en[key] || key;
       Object.entries(vars).forEach(([k, v]) => {
         str = str.replace(`{${k}}`, v);
       });
@@ -1100,7 +2244,7 @@
     }
 
     function getCategoryLabel(cat) {
-      const map = (I18N[state.lang] && I18N[state.lang].categories) || I18N.tr.categories;
+      const map = (I18N[state.uiLang] && I18N[state.uiLang].categories) || I18N.en.categories;
       return map[cat] || map.default;
     }
 
@@ -1227,10 +2371,11 @@
     async function fetchWikiOnDemand(place) {
       const title = (place.wikiTitle || place.name || '').trim();
       if (!title) return null;
-      const cacheKey = `${state.lang}:${title.toLowerCase()}`;
+      // Use TTS language for Wikipedia content
+      const cacheKey = `${state.ttsLang}:${title.toLowerCase()}`;
       if (wikiCache.has(cacheKey)) return wikiCache.get(cacheKey);
 
-      const langsToTry = state.lang === 'en' ? ['en'] : [state.lang, 'en'];
+      const langsToTry = state.ttsLang === 'en' ? ['en'] : [state.ttsLang, 'en'];
       for (const lng of langsToTry) {
         try {
           const url = `https://${lng}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
@@ -1256,13 +2401,13 @@
       const place = state.selectedPlace;
       const catLabel = getCategoryLabel(place.category);
       const dist = haversineMeters(state.userLocation.lat, state.userLocation.lon, place.lat, place.lon);
-      const voiceMeta = VOICE_CONFIG[state.lang] || VOICE_CONFIG.tr;
+      const voiceMeta = VOICE_CONFIG[state.ttsLang] || VOICE_CONFIG.en;
 
       document.getElementById('detail-cat-badge').textContent = catLabel;
       document.getElementById('detail-dist-badge').textContent = formatDistance(dist);
       document.getElementById('detail-voice-badge').textContent = voiceMeta.shortVoice;
       document.getElementById('detail-fallback-label').textContent = catLabel;
-      document.getElementById('stage2-note').textContent = t('stage2Note');
+      document.getElementById('detail-title').textContent = place.name;
 
       const wikiData = await fetchWikiOnDemand(place);
       if (state.selectedPlaceId !== place.id) return;
@@ -1271,11 +2416,225 @@
       } else {
         document.getElementById('detail-summary').textContent = t('noWikiFallback', { type: catLabel });
       }
+
+      // Update audio script display (handles on-demand generation)
+      await updateAudioScriptDisplay(place);
+    }
+
+    // ============================================================
+    // ON-DEMAND AI GUIDE GENERATION WITH CACHE
+    // ============================================================
+    let guideGenerationInProgress = new Set(); // Track places currently generating
+
+    async function generateTwoMinuteGuide(place, lang) {
+      const cacheKey = getCacheKey(place);
+      if (guideGenerationInProgress.has(cacheKey)) {
+        // Wait for existing generation to complete
+        while (guideGenerationInProgress.has(cacheKey)) {
+          await new Promise(r => setTimeout(r, 200));
+        }
+        return getCachedAudioScript(place, lang);
+      }
+
+      // Check cache first
+      const cached = getCachedAudioScript(place, lang);
+      if (cached) return cached;
+
+      guideGenerationInProgress.add(cacheKey);
+      showGuideGeneratingState(true);
+
+      try {
+        // Get AI config
+        const aiConfig = getAIConfig();
+        if (!aiConfig || !aiConfig.apiKey) {
+          throw new Error('AI service not configured. Please add API key in Settings.');
+        }
+
+        // Prepare prompt
+        const wikiData = await fetchWikiOnDemand(place);
+        const wikiExtract = wikiData?.extract || 'No Wikipedia summary available.';
+        const catLabel = getCategoryLabel(place.category);
+        
+        const langNames = {
+          tr: 'Turkish', en: 'English', de: 'German', fr: 'French',
+          es: 'Spanish', ar: 'Arabic', it: 'Italian', pt: 'Portuguese',
+          ru: 'Russian', ja: 'Japanese', zh: 'Chinese', ko: 'Korean'
+        };
+        const targetLang = langNames[lang] || 'English';
+
+        const prompt = AI_SYSTEM_PROMPT_GUIDE
+          .replace('{{LANG}}', targetLang)
+          .replace('{{NAME}}', place.name)
+          .replace('{{CATEGORY}}', catLabel)
+          .replace('{{LAT}}', place.lat)
+          .replace('{{LON}}', place.lon)
+          .replace('{{WIKI_EXTRACT}}', wikiExtract)
+          .replace('{{ADDITIONAL_CONTEXT}}', `This is a ${catLabel.toLowerCase()} located at coordinates ${place.lat}, ${place.lon}.`);
+
+        const response = await callAIAPI(aiConfig, prompt, targetLang);
+        
+        if (!response || !response.trim()) {
+          throw new Error('Empty response from AI');
+        }
+
+        // Cache the generated script
+        setCachedAudioScript(place, lang, response.trim());
+        return response.trim();
+      } catch (error) {
+        console.error('Guide generation failed:', error);
+        showGuideErrorState(error.message || 'Failed to generate guide. Please try again.');
+        return null;
+      } finally {
+        guideGenerationInProgress.delete(cacheKey);
+      }
+    }
+
+    async function updateAudioScriptDisplay(place) {
+      const scriptEl = document.getElementById('detail-audio-script');
+      if (!scriptEl) return;
+
+      const lang = state.ttsLang;
+      
+      // Check localStorage cache first (instant)
+      const cached = getCachedAudioScript(place, lang);
+      if (cached) {
+        renderScript(scriptEl, cached, true); // fromCache = true
+        return;
+      }
+
+      // Check if place has static audioScript field (legacy)
+      const staticScript = place.audioScript || place.audioScriptTr || place.audioScriptEn;
+      if (staticScript) {
+        renderScript(scriptEl, staticScript);
+        // Also cache it for future
+        setCachedAudioScript(place, lang, staticScript);
+        return;
+      }
+
+      // No script available - show generating state and trigger generation
+      showGuideGeneratingState(true);
+      
+      // Generate on-demand
+      const script = await generateTwoMinuteGuide(place, lang);
+      
+      if (state.selectedPlaceId !== place.id) return; // User closed popup
+      
+      if (script) {
+        renderScript(scriptEl, script);
+      } else {
+        // Error already shown by generateTwoMinuteGuide
+        showGuideErrorState('Could not generate guide. Tap retry or check AI settings.');
+      }
+    }
+
+    function renderScript(scriptEl, script, fromCache = false) {
+      scriptEl.style.display = 'block';
+      scriptEl.classList.remove('placeholder');
+      const paragraphs = script.split('\n\n').filter(p => p.trim());
+      scriptEl.innerHTML = paragraphs.map(p => `<div class="script-paragraph">${p.trim()}</div>`).join('');
+      
+      // Add cache indicator badge if loaded from cache
+      if (fromCache) {
+        const cacheBadge = document.createElement('div');
+        cacheBadge.className = 'cache-indicator-badge';
+        cacheBadge.style.cssText = 'display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:8px;border:1px solid var(--border-accent);';
+        cacheBadge.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><line x1="21" y1="21" x2="15" y2="15"></line></svg> ${t('cacheFromStorage')}`;
+        scriptEl.insertBefore(cacheBadge, scriptEl.firstChild);
+      }
+    }
+
+    function showGuideGeneratingState(show) {
+      const scriptEl = document.getElementById('detail-audio-script');
+      if (!scriptEl) return;
+      
+      if (show) {
+        scriptEl.style.display = 'block';
+        scriptEl.classList.add('placeholder');
+        scriptEl.innerHTML = `
+          <div class="guide-status-box">
+            <div class="guide-spinner" aria-hidden="true"></div>
+            <div style="font-weight:600; color:var(--text-primary);">${t('guidePreparing')}</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">${t('guidePreparing')}</div>
+          </div>
+        `;
+      }
+    }
+
+    function showGuideErrorState(message) {
+      const scriptEl = document.getElementById('detail-audio-script');
+      if (!scriptEl) return;
+      
+      scriptEl.style.display = 'block';
+      scriptEl.classList.add('placeholder');
+      scriptEl.innerHTML = `
+        <div class="guide-status-box">
+          <div style="font-weight:600; color:var(--text-primary); margin-bottom:8px;">${t('guideError')}</div>
+          <div style="font-size:13px; line-height:1.6; color:var(--text-secondary); margin-bottom:16px;">${message}</div>
+          <div class="guide-action-row">
+            <button class="guide-retry-btn" onclick="retryGuideGeneration()">${t('retry')}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Exposed for retry button
+    window.retryGuideGeneration = async function() {
+      if (state.selectedPlace) {
+        await updateAudioScriptDisplay(state.selectedPlace);
+      }
+    };
+
+    // Populate TTS language selector in popup
+    function populateTTSLanguageSelector() {
+      const select = document.getElementById('tts-lang-select');
+      if (!select) return;
+      
+      select.innerHTML = Object.entries(VOICE_CONFIG).map(([code, meta]) => `
+        <option value="${code}" ${state.ttsLang === code ? 'selected' : ''}>${meta.label} (${meta.shortVoice})</option>
+      `).join('');
+      
+      select.onchange = () => {
+        state.ttsLang = select.value;
+        // Refresh the voice badge and regenerate guide if needed
+        if (state.selectedPlace) {
+          const voiceMeta = VOICE_CONFIG[state.ttsLang] || VOICE_CONFIG.en;
+          document.getElementById('detail-voice-badge').textContent = voiceMeta.shortVoice;
+          // Re-generate guide for new language (will use cache if available)
+          updateAudioScriptDisplay(state.selectedPlace);
+        }
+      };
+
+      // Populate speech rate selector
+      const rateSelect = document.getElementById('tts-rate-select');
+      if (rateSelect) {
+        const rates = [
+          { value: 0.85, label: '0.85x' },
+          { value: 1.0, label: '1.0x' },
+          { value: 1.15, label: '1.15x' }
+        ];
+        rateSelect.innerHTML = rates.map(r => `
+          <option value="${r.value}" ${state.ttsRate === r.value ? 'selected' : ''}>${r.label}</option>
+        `).join('');
+        rateSelect.onchange = () => {
+          state.ttsRate = parseFloat(rateSelect.value);
+          // If currently playing, restart with new rate
+          if (state.currentUtterance && speechSynthesis.speaking) {
+            const text = state.currentUtterance.text;
+            stopSpeech();
+            speakText(text);
+          }
+        };
+      }
     }
 
     async function openPlaceDetail(place) {
+      // Stop any ongoing speech from previous place
+      stopSpeech();
+      
       state.selectedPlaceId = place.id;
       state.selectedPlace = place;
+      // Set AI context to this place (no location requirement)
+      state.aiContextPlace = place;
       renderVisiblePins();
 
       map.flyTo([place.lat - 0.0022, place.lon], Math.max(map.getZoom(), 16), {
@@ -1285,14 +2644,13 @@
 
       const dist = haversineMeters(state.userLocation.lat, state.userLocation.lon, place.lat, place.lon);
       const catLabel = getCategoryLabel(place.category);
-      const voiceMeta = VOICE_CONFIG[state.lang] || VOICE_CONFIG.tr;
+      const voiceMeta = VOICE_CONFIG[state.ttsLang] || VOICE_CONFIG.en;
 
       document.getElementById('detail-cat-badge').textContent = catLabel;
       document.getElementById('detail-dist-badge').textContent = formatDistance(dist);
       document.getElementById('detail-voice-badge').textContent = voiceMeta.shortVoice;
       document.getElementById('detail-title').textContent = place.name;
       document.getElementById('detail-summary').textContent = t('loadingWiki');
-      document.getElementById('stage2-note').textContent = t('stage2Note');
 
       document.getElementById('detail-fallback-icon').innerHTML = getCategorySvg(place.category, 32);
       document.getElementById('detail-fallback-label').textContent = catLabel;
@@ -1301,8 +2659,19 @@
       imgEl.classList.remove('loaded');
       imgEl.removeAttribute('src');
 
+      // Reset audio controls
+      const playBtn = document.getElementById('audio-play');
+      const pauseBtn = document.getElementById('audio-pause');
+      playBtn.style.display = 'flex';
+      pauseBtn.style.display = 'none';
+      playBtn.classList.remove('playing');
+      pauseBtn.classList.remove('playing');
+
       detailBackdrop.classList.add('open');
       detailSheet.classList.add('open');
+
+      // Populate TTS language selector
+      populateTTSLanguageSelector();
 
       const wikiData = await fetchWikiOnDemand(place);
       if (state.selectedPlaceId !== place.id) return;
@@ -1317,9 +2686,131 @@
       } else {
         document.getElementById('detail-summary').textContent = t('noWikiFallback', { type: catLabel });
       }
+
+      // Update audio script display
+      updateAudioScriptDisplay(place);
+    }
+
+    // Speech Synthesis Functions
+    function getBestVoice(lang) {
+      const voiceConfig = VOICE_CONFIG[lang] || VOICE_CONFIG.en;
+      const voices = speechSynthesis.getVoices();
+      
+      // For Turkish, prioritize Emel
+      if (lang === 'tr') {
+        const emelVoice = voices.find(v => 
+          v.name.includes('Emel') || v.voiceURI.includes('Emel') || v.lang === 'tr-TR'
+        );
+        if (emelVoice) return emelVoice;
+      }
+      
+      // Try neural voice first
+      const neuralVoice = voices.find(v => 
+        v.name === voiceConfig.neural || v.voiceURI === voiceConfig.neural
+      );
+      if (neuralVoice) return neuralVoice;
+      
+      // Try fallback voices
+      for (const fallback of voiceConfig.fallback) {
+        const fbVoice = voices.find(v => v.name === fallback || v.voiceURI === fallback);
+        if (fbVoice) return fbVoice;
+      }
+      
+      // Fallback to any voice matching the language
+      const langVoice = voices.find(v => v.lang.startsWith(voiceConfig.langCode.split('-')[0]));
+      if (langVoice) return langVoice;
+      
+      return voices[0] || null;
+    }
+
+    function speakText(text) {
+      if (!text || !text.trim()) return;
+      
+      // Cancel any ongoing speech
+      stopSpeech();
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = VOICE_CONFIG[state.ttsLang]?.langCode || 'en-US';
+      utterance.rate = state.ttsRate;
+      utterance.volume = 1.0;
+      utterance.pitch = 1.0;
+      
+      const voice = getBestVoice(state.ttsLang);
+      if (voice) {
+        utterance.voice = voice;
+      }
+      
+      utterance.onstart = () => {
+        const playBtn = document.getElementById('audio-play');
+        const pauseBtn = document.getElementById('audio-pause');
+        if (playBtn && pauseBtn) {
+          playBtn.style.display = 'none';
+          pauseBtn.style.display = 'flex';
+          playBtn.classList.remove('playing');
+          pauseBtn.classList.add('playing');
+        }
+      };
+      
+      utterance.onend = () => {
+        const playBtn = document.getElementById('audio-play');
+        const pauseBtn = document.getElementById('audio-pause');
+        if (playBtn && pauseBtn) {
+          playBtn.style.display = 'flex';
+          pauseBtn.style.display = 'none';
+          playBtn.classList.remove('playing');
+          pauseBtn.classList.remove('playing');
+        }
+        state.currentUtterance = null;
+      };
+      
+      utterance.onerror = (e) => {
+        console.error('Speech synthesis error:', e);
+        const playBtn = document.getElementById('audio-play');
+        const pauseBtn = document.getElementById('audio-pause');
+        if (playBtn && pauseBtn) {
+          playBtn.style.display = 'flex';
+          pauseBtn.style.display = 'none';
+          playBtn.classList.remove('playing');
+          pauseBtn.classList.remove('playing');
+        }
+        state.currentUtterance = null;
+      };
+      
+      state.currentUtterance = utterance;
+      speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      speechSynthesis.cancel();
+      state.currentUtterance = null;
+      const playBtn = document.getElementById('audio-play');
+      const pauseBtn = document.getElementById('audio-pause');
+      if (playBtn && pauseBtn) {
+        playBtn.style.display = 'flex';
+        pauseBtn.style.display = 'none';
+        playBtn.classList.remove('playing');
+        pauseBtn.classList.remove('playing');
+      }
+    }
+
+    function pauseSpeech() {
+      if (speechSynthesis.speaking && !speechSynthesis.paused) {
+        speechSynthesis.pause();
+        const playBtn = document.getElementById('audio-play');
+        const pauseBtn = document.getElementById('audio-pause');
+        if (playBtn && pauseBtn) {
+          playBtn.style.display = 'flex';
+          pauseBtn.style.display = 'none';
+          playBtn.classList.remove('playing');
+          pauseBtn.classList.remove('playing');
+        }
+      }
     }
 
     function closePlaceDetail() {
+      // Stop any ongoing speech when closing popup
+      stopSpeech();
+      
       detailSheet.classList.remove('open');
       detailBackdrop.classList.remove('open');
       state.selectedPlaceId = null;
@@ -1329,6 +2820,74 @@
 
     document.getElementById('btn-close-detail').addEventListener('click', closePlaceDetail);
     detailBackdrop.addEventListener('click', closePlaceDetail);
+
+    // Close popup on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && detailSheet.classList.contains('open')) {
+        closePlaceDetail();
+      }
+    });
+
+    // Audio control event listeners
+    document.getElementById('audio-play').addEventListener('click', () => {
+      // If paused, resume instead of restarting
+      if (speechSynthesis.paused) {
+        speechSynthesis.resume();
+        const playBtn = document.getElementById('audio-play');
+        const pauseBtn = document.getElementById('audio-pause');
+        if (playBtn && pauseBtn) {
+          playBtn.style.display = 'none';
+          pauseBtn.style.display = 'flex';
+          playBtn.classList.remove('playing');
+          pauseBtn.classList.add('playing');
+        }
+        return;
+      }
+      const scriptEl = document.getElementById('detail-audio-script');
+      if (scriptEl) {
+        // Only read script paragraphs, not cache badge
+        const paragraphs = scriptEl.querySelectorAll('.script-paragraph');
+        const text = Array.from(paragraphs).map(p => p.textContent.trim()).join(' ');
+        if (text) speakText(text);
+      }
+    });
+
+    document.getElementById('audio-pause').addEventListener('click', () => {
+      pauseSpeech();
+    });
+
+    document.getElementById('audio-reset').addEventListener('click', () => {
+      stopSpeech();
+    });
+
+    // Shortcut: Focus on Map
+    document.getElementById('btn-focus-map').addEventListener('click', () => {
+      if (state.selectedPlace) {
+        map.flyTo([state.selectedPlace.lat, state.selectedPlace.lon], 16, { duration: 0.5 });
+      }
+    });
+
+    // Shortcut: Ask AI about this landmark
+    document.getElementById('btn-ask-ai').addEventListener('click', () => {
+      if (state.selectedPlace) {
+        // Switch to AI tab
+        const aiNavItem = document.querySelector('.nav-item[data-screen="screen-ai"]');
+        if (aiNavItem) aiNavItem.click();
+        
+        // Set context and send question
+        setTimeout(() => {
+          const aiInput = document.getElementById('ai-chat-input');
+          if (aiInput) {
+            aiInput.value = t('askAboutThis') + ': ' + state.selectedPlace.name;
+            const form = document.getElementById('ai-chat-form');
+            if (form) {
+              const event = new Event('submit', { cancelable: true });
+              form.dispatchEvent(event);
+            }
+          }
+        }, 300);
+      }
+    });
 
     const drawer = document.getElementById('nearby-drawer');
     const drawerHandle = document.getElementById('drawer-handle');
@@ -1430,9 +2989,23 @@
       document.getElementById('desc-lang').textContent = t('descLang');
       document.getElementById('ai-page-title').textContent = t('aiTitle');
       document.getElementById('ai-page-sub').textContent = t('aiSub');
-      document.getElementById('ai-ready-title').textContent = t('aiReadyTitle');
-      document.getElementById('ai-ready-desc').textContent = t('aiReadyDesc');
-      document.getElementById('stage2-note').textContent = t('stage2Note');
+      // AI Config
+      document.getElementById('lbl-ai-config').textContent = t('lblAiConfig');
+      document.getElementById('desc-ai-config').textContent = t('descAiConfig');
+      document.getElementById('btn-save-ai-config').textContent = t('btnSaveAiConfig');
+      // Cache Management
+      document.getElementById('lbl-cache').textContent = t('lblCache');
+      document.getElementById('desc-cache').textContent = t('descCache');
+      document.getElementById('btn-clear-cache').textContent = t('btnClearCache');
+      // Audio Controls
+      document.getElementById('lbl-audio-play').textContent = t('lblAudioPlay');
+      document.getElementById('lbl-audio-pause').textContent = t('lblAudioPause');
+      document.getElementById('lbl-audio-reset').textContent = t('lblAudioReset');
+      // Detail Header Buttons
+      document.getElementById('lbl-focus-map').textContent = t('lblFocusMap');
+      document.getElementById('lbl-ask-ai').textContent = t('lblAskAi');
+      // AI Chat Input Placeholder
+      document.getElementById('ai-chat-input').placeholder = t('aiChatInputPlaceholder');
     }
 
     function renderSettingsChips() {
@@ -1451,22 +3024,305 @@
         });
       });
 
+      // UI Language chips (Settings only) - using UI_LANGUAGES
       const langGrid = document.getElementById('lang-chips');
-      langGrid.innerHTML = Object.entries(VOICE_CONFIG).map(([code, meta]) => `
-        <button class="chip-btn ${state.lang === code ? 'active' : ''}" data-lang="${code}">${meta.label}</button>
+      langGrid.innerHTML = UI_LANGUAGES.map(({ code, label }) => `
+        <button class="chip-btn ${state.uiLang === code ? 'active' : ''}" data-uilang="${code}">${label}</button>
       `).join('');
 
       langGrid.querySelectorAll('.chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.lang = btn.getAttribute('data-lang');
-          document.documentElement.lang = state.lang;
-          document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+          state.uiLang = btn.getAttribute('data-uilang');
+          document.documentElement.lang = state.uiLang;
+          document.documentElement.dir = state.uiLang === 'ar' ? 'rtl' : 'ltr';
           applyTranslations();
           renderSettingsChips();
           renderNearbyList();
           refreshOpenDetailLanguage();
         });
       });
+    }
+
+    // ============================================================
+    // AI CONFIG (localStorage) - for Guide Generation & AI Assistant
+    // ============================================================
+    const AI_CONFIG_KEY = 'navre_ai_config_v1';
+
+    function loadAIConfig() {
+      try {
+        const stored = localStorage.getItem(AI_CONFIG_KEY);
+        if (stored) return JSON.parse(stored);
+      } catch (e) {
+        console.warn('Failed to load AI config:', e);
+      }
+      return null;
+    }
+
+    function saveAIConfig(config) {
+      try {
+        localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(config));
+      } catch (e) {
+        console.warn('Failed to save AI config:', e);
+      }
+    }
+
+    function getAIConfig() {
+      return loadAIConfig();
+    }
+
+    // Default models per provider
+    const DEFAULT_MODELS = {
+      groq: 'openai/gpt-oss-120b',
+      gemini: 'gemini-2.5-flash',
+      openrouter: 'google/gemma-4-31b-it:free',
+      openai: 'gpt-4o-mini',
+      custom: ''
+    };
+
+    const DEFAULT_ENDPOINTS = {
+      groq: 'https://api.groq.com/openai/v1/chat/completions',
+      gemini: '', // Uses special Gemini API
+      openrouter: 'https://openrouter.ai/api/v1/chat/completions',
+      openai: 'https://api.openai.com/v1/chat/completions',
+      custom: ''
+    };
+
+    async function callAIAPI(aiConfig, prompt, targetLang) {
+      const provider = aiConfig.provider || 'groq';
+      const apiKey = aiConfig.apiKey;
+      const model = aiConfig.model || DEFAULT_MODELS[provider];
+      const endpoint = aiConfig.endpoint || DEFAULT_ENDPOINTS[provider];
+
+      if (!apiKey) throw new Error('No API key configured');
+
+      const systemPrompt = AI_SYSTEM_PROMPT_GUIDE; // Already formatted with placeholders
+      const userPrompt = prompt;
+
+      if (provider === 'gemini') {
+        // Google Gemini API
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const payload = {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const err = await res.text();
+          throw new Error(`Gemini API error: ${res.status} ${err}`);
+        }
+        const data = await res.json();
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      } else {
+        // OpenAI-compatible (Groq, OpenRouter, OpenAI, Custom)
+        const url = endpoint;
+        const headers = {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`
+        };
+        if (provider === 'openrouter') {
+          headers['HTTP-Referer'] = 'https://navre.app';
+          headers['X-Title'] = 'NAVRE Cultural Guide';
+        }
+        const payload = {
+          model: model,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt }
+          ],
+          temperature: 0.7,
+          max_tokens: 800
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const err = await res.text();
+          throw new Error(`${provider} API error: ${res.status} ${err}`);
+        }
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || '';
+      }
+    }
+
+    // Initialize AI config UI
+    function initAIConfigUI() {
+      // Update cache count display
+      updateCacheCountDisplay();
+      
+      // Clear cache button handler
+      const clearCacheBtn = document.getElementById('btn-clear-cache');
+      if (clearCacheBtn) {
+        clearCacheBtn.addEventListener('click', () => {
+          clearAudioScriptCache();
+        });
+      }
+
+      const providerSelect = document.getElementById('ai-provider-select');
+      const endpointInput = document.getElementById('ai-endpoint-input');
+      const modelInput = document.getElementById('ai-model-input');
+      const apiKeyInput = document.getElementById('ai-apikey-input');
+      const saveBtn = document.getElementById('btn-save-ai-config');
+      const statusEl = document.getElementById('ai-config-status');
+
+      // Load saved config
+      const saved = loadAIConfig();
+      if (saved) {
+        providerSelect.value = saved.provider || 'groq';
+        endpointInput.value = saved.endpoint || '';
+        modelInput.value = saved.model || '';
+        apiKeyInput.value = saved.apiKey || '';
+      }
+
+      // Show/hide custom endpoint
+      providerSelect.addEventListener('change', () => {
+        const isCustom = providerSelect.value === 'custom';
+        endpointInput.style.display = isCustom ? 'block' : 'none';
+        if (!isCustom) {
+          endpointInput.value = '';
+        }
+      });
+
+      // Save handler
+      saveBtn.addEventListener('click', () => {
+        const config = {
+          provider: providerSelect.value,
+          endpoint: endpointInput.value.trim(),
+          model: modelInput.value.trim(),
+          apiKey: apiKeyInput.value.trim()
+        };
+        saveAIConfig(config);
+        statusEl.textContent = 'Saved!';
+        setTimeout(() => statusEl.textContent = '', 2000);
+      });
+    }
+
+    // ============================================================
+    // AI ASSISTANT CHAT (No location requirement)
+    // ============================================================
+    let aiChatHistory = []; // [{role: 'user'|'assistant', content: string}]
+    const MAX_HISTORY = 10; // Keep last 10 exchanges
+
+    function addAIMessage(role, content) {
+      const messagesEl = document.getElementById('ai-messages');
+      if (!messagesEl) return;
+      
+      const div = document.createElement('div');
+      div.className = `ai-msg ${role === 'user' ? 'user' : 'assistant'}`;
+      div.textContent = content;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showAIError(message) {
+      const messagesEl = document.getElementById('ai-messages');
+      if (!messagesEl) return;
+      
+      const div = document.createElement('div');
+      div.className = 'ai-msg error';
+      div.textContent = message;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function sendAIMessage(userMessage) {
+      const aiConfig = getAIConfig();
+      if (!aiConfig || !aiConfig.apiKey) {
+        showAIError('AI service not configured. Please add API key in Settings → AI Service Settings.');
+        return;
+      }
+
+      addAIMessage('user', userMessage);
+      aiChatHistory.push({ role: 'user', content: userMessage });
+
+      let contextInfo = '';
+      if (state.aiContextPlace) {
+        const p = state.aiContextPlace;
+        const catLabel = getCategoryLabel(p.category);
+        contextInfo = `\n\n[Current landmark context: ${p.name} (${catLabel}) at ${p.lat}, ${p.lon}. Wikipedia: ${p.wikiTitle || 'N/A'}]`;
+      } else {
+        contextInfo = '\n\n[No specific landmark selected. User is in global cultural mode.]';
+      }
+
+      const messages = [
+        { role: 'system', content: AI_SYSTEM_PROMPT_ASSISTANT + contextInfo },
+        ...aiChatHistory.slice(-MAX_HISTORY * 2)
+      ];
+
+      try {
+        const provider = aiConfig.provider || 'groq';
+        const apiKey = aiConfig.apiKey;
+        const model = aiConfig.model || DEFAULT_MODELS[provider];
+        const endpoint = aiConfig.endpoint || DEFAULT_ENDPOINTS[provider];
+
+        let responseText = '';
+
+        if (provider === 'gemini') {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const payload = {
+            systemInstruction: { parts: [{ text: AI_SYSTEM_PROMPT_ASSISTANT + contextInfo }] },
+            contents: aiChatHistory.slice(-MAX_HISTORY * 2).map(m => ({
+              role: m.role === 'assistant' ? 'model' : 'user',
+              parts: [{ text: m.content }]
+            })),
+            generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
+          };
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            const err = await res.text();
+            throw new Error(`Gemini API error: ${res.status} ${err}`);
+          }
+          const data = await res.json();
+          responseText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        } else {
+          const url = endpoint;
+          const headers = {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiKey}`
+          };
+          if (provider === 'openrouter') {
+            headers['HTTP-Referer'] = 'https://navre.app';
+            headers['X-Title'] = 'NAVRE AI Assistant';
+          }
+          const payload = {
+            model: model,
+            messages: messages,
+            temperature: 0.7,
+            max_tokens: 800
+          };
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            const err = await res.text();
+            throw new Error(`${provider} API error: ${res.status} ${err}`);
+          }
+          const data = await res.json();
+          responseText = data.choices?.[0]?.message?.content || '';
+        }
+
+        if (responseText) {
+          addAIMessage('assistant', responseText);
+          aiChatHistory.push({ role: 'assistant', content: responseText });
+        } else {
+          showAIError('Empty response from AI. Please try again.');
+        }
+      } catch (error) {
+        console.error('AI Assistant error:', error);
+        showAIError(`Error: ${error.message}. Please check your AI settings and try again.`);
+      }
     }
 
     const toggleTheme = document.getElementById('toggle-theme');
@@ -1512,7 +3368,7 @@
         const targetScreen = item.getAttribute('data-screen');
         navItems.forEach(n => n.classList.remove('active'));
         item.classList.add('active');
-        const dirSign = state.lang === 'ar' ? -1 : 1;
+        const dirSign = state.uiLang === 'ar' ? -1 : 1;
         navPill.style.transform = `translateX(${dirSign * idx * 100}%)`;
         screens.forEach(s => s.classList.toggle('active', s.id === targetScreen));
         if (targetScreen === 'screen-explore') {
@@ -1520,6 +3376,83 @@
         }
       });
     });
+
+    // Initialize AI Chat
+    function initAIChat() {
+      const form = document.getElementById('ai-chat-form');
+      const input = document.getElementById('ai-chat-input');
+      const sendBtn = document.getElementById('ai-send-btn');
+      const suggestionsEl = document.getElementById('ai-suggestions');
+      const contextLabel = document.getElementById('ai-context-label');
+      const contextClear = document.getElementById('ai-context-clear');
+
+      if (!form || !input) return;
+
+      function updateAIContextBar() {
+        if (state.aiContextPlace) {
+          const p = state.aiContextPlace;
+          const catLabel = getCategoryLabel(p.category);
+          contextLabel.innerHTML = `<strong>${p.name}</strong> · ${catLabel}`;
+          contextClear.style.display = 'inline-flex';
+        } else {
+          contextLabel.textContent = 'Global cultural mode — no landmark selected';
+          contextClear.style.display = 'none';
+        }
+      }
+
+      if (contextClear) {
+        contextClear.addEventListener('click', () => {
+          state.aiContextPlace = null;
+          updateAIContextBar();
+        });
+      }
+
+      const suggestions = [
+        'Tell me about this landmark',
+        'What architectural style is this?',
+        'Historical significance?',
+        'Nearby historic sites?',
+        'Compare with similar monuments',
+        'Best time to visit?'
+      ];
+
+      function renderSuggestions() {
+        if (!suggestionsEl) return;
+        suggestionsEl.innerHTML = suggestions.map(s => 
+          `<button class="ai-chip" data-suggestion="${s}">${s}</button>`
+        ).join('');
+        
+        suggestionsEl.querySelectorAll('.ai-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            input.value = chip.getAttribute('data-suggestion');
+            input.focus();
+          });
+        });
+      }
+
+      renderSuggestions();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = input.value.trim();
+        if (!message) return;
+        
+        input.value = '';
+        sendBtn.disabled = true;
+        
+        await sendAIMessage(message);
+        
+        sendBtn.disabled = false;
+        input.focus();
+      });
+
+      updateAIContextBar();
+    }
+
+    // Load caches and initialize UI
+    loadAudioScriptCache();
+    initAIConfigUI();
+    initAIChat();
 
     syncZoomClass();
     renderSettingsChips();
