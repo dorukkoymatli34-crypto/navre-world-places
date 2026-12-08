@@ -2452,6 +2452,12 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       ? { lat: initialPlaces[0].lat, lon: initialPlaces[0].lon }
       : { lat: 41.0082, lon: 28.9784 };
 
+    // Visit verification constants
+    const VISIT_DISTANCE_THRESHOLD = 120; // meters
+    const VISIT_DWELL_TIME = 20000; // 20 seconds in ms
+    const VISIT_COOLDOWN = 300000; // 5 minutes cooldown per place
+    const XP_PER_VISIT = 10;
+
     const state = {
       // UI Language (Settings only) - defaults to 'en'
       uiLang: 'en',
@@ -2471,7 +2477,13 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       // AI Assistant: no location requirement (always accessible)
       aiContextPlace: null,
       // Current speech synthesis utterance for control
-      currentUtterance: null
+      currentUtterance: null,
+      // Visit verification
+      visitedPlaces: new Map(), // placeId -> { timestamp, xpAwarded }
+      xp: 0,
+      detailOpenTime: null,
+      dwellTimer: null,
+      visitCheckInterval: null
     };
 
     function haversineMeters(lat1, lon1, lat2, lon2) {
@@ -2929,6 +2941,14 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       // Populate TTS language selector
       populateTTSLanguageSelector();
 
+      // Start dwell timer for visit verification
+      startDwellTimer(place);
+      
+      // Demo mode: instant visit registration
+      if (state.demoSafety) {
+        registerVisit(place.id, 'demo');
+      }
+
       const wikiData = await fetchWikiOnDemand(place);
       if (state.selectedPlaceId !== place.id) return;
 
@@ -3043,6 +3063,11 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       
       // Cancel any ongoing speech
       stopSpeech();
+      
+      // Register visit on audio guide start
+      if (state.selectedPlace) {
+        registerVisit(state.selectedPlace.id, 'audio');
+      }
       
       const ttsConfig = getTTSConfig();
       const useOpenAI = ttsConfig.provider === 'openai' && ttsConfig.apiKey;
@@ -3178,6 +3203,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     function closePlaceDetail() {
       // Stop any ongoing speech when closing popup
       stopSpeech();
+      clearDwellTimer();
       
       detailSheet.classList.remove('open');
       detailBackdrop.classList.remove('open');
@@ -3422,6 +3448,153 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     // ============================================================
     const PREFS_KEY = 'navre_prefs_v1';
 
+    // ============================================================
+    // VISIT VERIFICATION & XP SYSTEM
+    // ============================================================
+    const VISIT_PREFS_KEY = 'navre_visits_v1';
+
+    function loadVisits() {
+      try {
+        const stored = localStorage.getItem(VISIT_PREFS_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          state.visitedPlaces = new Map(Object.entries(parsed.visitedPlaces || {}));
+          state.xp = parsed.xp || 0;
+        }
+      } catch (e) {
+        console.warn('Failed to load visits:', e);
+        state.visitedPlaces = new Map();
+        state.xp = 0;
+      }
+    }
+
+    function saveVisits() {
+      try {
+        const obj = {
+          visitedPlaces: Object.fromEntries(state.visitedPlaces),
+          xp: state.xp
+        };
+        localStorage.setItem(VISIT_PREFS_KEY, JSON.stringify(obj));
+      } catch (e) {
+        console.warn('Failed to save visits:', e);
+      }
+    }
+
+    function isVisitOnCooldown(placeId) {
+      const visit = state.visitedPlaces.get(String(placeId));
+      if (!visit) return false;
+      return Date.now() - visit.timestamp < VISIT_COOLDOWN;
+    }
+
+    function registerVisit(placeId, reason) {
+      const pid = String(placeId);
+      if (state.visitedPlaces.has(pid)) return false; // Already visited (permanent)
+      if (isVisitOnCooldown(pid)) return false; // On cooldown
+
+      state.visitedPlaces.set(pid, { timestamp: Date.now(), xpAwarded: XP_PER_VISIT });
+      state.xp += XP_PER_VISIT;
+      saveVisits();
+      showVisitNotification(reason);
+      return true;
+    }
+
+    function showVisitNotification(reason) {
+      // Create or reuse notification element
+      let notif = document.getElementById('visit-notification');
+      if (!notif) {
+        notif = document.createElement('div');
+        notif.id = 'visit-notification';
+        notif.style.cssText = `
+          position: fixed;
+          bottom: 100px;
+          left: 50%;
+          transform: translateX(-50%) translateY(100px);
+          background: var(--bg-surface);
+          border: 1px solid var(--border-accent);
+          border-radius: 14px;
+          padding: 12px 20px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          box-shadow: var(--shadow-elevated);
+          z-index: 2000;
+          opacity: 0;
+          transition: transform 0.3s var(--ease-luxury), opacity 0.3s var(--ease-luxury);
+          pointer-events: none;
+        `;
+        notif.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="visit-notif-text" style="font-weight:600;color:var(--text-primary);"></span>
+          <span id="visit-xp-text" style="font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;"></span>
+        `;
+        document.getElementById('app-shell').appendChild(notif);
+      }
+
+      const reasonText = {
+        proximity: 'Yakınlık ziyareti',
+        dwell: 'Detay inceleme',
+        audio: 'Sesli rehber',
+        demo: 'Demo modu'
+      }[reason] || 'Ziyaret kaydedildi';
+
+      document.getElementById('visit-notif-text').textContent = reasonText;
+      document.getElementById('visit-xp-text').textContent = `+${XP_PER_VISIT} XP`;
+
+      // Animate in
+      requestAnimationFrame(() => {
+        notif.style.opacity = '1';
+        notif.style.transform = 'translateX(-50%) translateY(0)';
+      });
+
+      // Animate out after 3 seconds
+      setTimeout(() => {
+        notif.style.opacity = '0';
+        notif.style.transform = 'translateX(-50%) translateY(100px)';
+      }, 3000);
+    }
+
+    function checkProximityVisits() {
+      if (!state.userLocation) return;
+      state.places.forEach(place => {
+        const dist = haversineMeters(state.userLocation.lat, state.userLocation.lon, place.lat, place.lon);
+        if (dist <= VISIT_DISTANCE_THRESHOLD) {
+          registerVisit(place.id, 'proximity');
+        }
+      });
+    }
+
+    function startDwellTimer(place) {
+      clearDwellTimer();
+      state.detailOpenTime = Date.now();
+      state.dwellTimer = setTimeout(() => {
+        if (state.selectedPlaceId === place.id) {
+          registerVisit(place.id, 'dwell');
+        }
+      }, VISIT_DWELL_TIME);
+    }
+
+    function clearDwellTimer() {
+      if (state.dwellTimer) {
+        clearTimeout(state.dwellTimer);
+        state.dwellTimer = null;
+      }
+      state.detailOpenTime = null;
+    }
+
+    function startVisitCheckInterval() {
+      if (state.visitCheckInterval) return;
+      state.visitCheckInterval = setInterval(checkProximityVisits, 5000); // Check every 5 seconds
+    }
+
+    function stopVisitCheckInterval() {
+      if (state.visitCheckInterval) {
+        clearInterval(state.visitCheckInterval);
+        state.visitCheckInterval = null;
+      }
+    }
+
     function persistPrefs() {
       const prefs = {
         uiLang: state.uiLang,
@@ -3456,6 +3629,17 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         console.warn('Failed to load preferences:', e);
       }
     }
+
+    // ============================================================
+    // VISIT VERIFICATION & XP SYSTEM (continued - I18N additions)
+    // ============================================================
+    // Add visit notification translations to I18N
+    Object.keys(I18N).forEach(lang => {
+      if (!I18N[lang].visitProximity) I18N[lang].visitProximity = 'Yakınlık ziyareti';
+      if (!I18N[lang].visitDwell) I18N[lang].visitDwell = 'Detay inceleme';
+      if (!I18N[lang].visitAudio) I18N[lang].visitAudio = 'Sesli rehber';
+      if (!I18N[lang].visitDemo) I18N[lang].visitDemo = 'Demo modu';
+    });
 
     // ============================================================
     // AI CONFIG (localStorage) - for Guide Generation & AI Assistant
@@ -3947,6 +4131,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
 
     // Load preferences first, then initialize UI
     loadPrefs();
+    loadVisits();
     loadAudioScriptCache();
     initAIConfigUI();
     initAIChat();
@@ -3958,6 +4143,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     renderVisiblePins();
     renderNearbyList();
     startLocationTracking();
+    startVisitCheckInterval();
   </script>
 </body>
 </html>
