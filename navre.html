@@ -1373,6 +1373,22 @@
           </div>
         </div>
 
+        <div class="settings-card">
+          <div id="lbl-tts-provider" class="settings-label">TTS Provider</div>
+          <div id="desc-tts-provider" class="settings-desc">Choose the text-to-speech engine for audio guides.</div>
+          <div class="settings-field-group">
+            <select id="tts-provider-select" class="settings-select" aria-label="TTS Provider">
+              <option value="browser">Browser Neural (Web Speech API)</option>
+              <option value="openai">OpenAI TTS (tts-1-hd)</option>
+            </select>
+            <input id="tts-openai-apikey-input" class="settings-input" type="password" autocomplete="off" placeholder="OpenAI API Key (for TTS, stored locally)" style="display:none;" />
+            <div class="settings-save-row">
+              <span id="tts-config-status" class="settings-save-status"></span>
+              <button id="btn-save-tts-config" type="button" class="guide-retry-btn">Save TTS Settings</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Cache Management -->
         <div class="settings-card">
           <div id="lbl-cache" class="settings-label">Önbellek Yönetimi</div>
@@ -1692,6 +1708,18 @@
     }
 
     // ============================================================
+    // TTS CONFIGURATION
+    // ============================================================
+    const TTS_CONFIG_KEY = 'navre_tts_config_v1';
+    const OPENAI_TTS_ENDPOINT = 'https://api.openai.com/v1/audio/speech';
+    const OPENAI_TTS_MODEL = 'tts-1-hd';
+    const OPENAI_TTS_VOICES = {
+      tr: 'nova', en: 'nova', de: 'nova', fr: 'nova',
+      es: 'nova', ar: 'nova', it: 'nova', pt: 'nova',
+      ru: 'nova', ja: 'nova', zh: 'nova', ko: 'nova'
+    };
+
+    // ============================================================
     // AI CONFIGURATION (for 2-minute guide generation)
     // ============================================================
     const AI_SYSTEM_PROMPT_GUIDE = `You are NAVRE, an expert cultural heritage guide specializing in history, architecture, archaeology, and art history.
@@ -1699,6 +1727,11 @@ Generate a rich, immersive 2-minute audio guide script (approximately 250-300 wo
 The script will be read aloud by a neural TTS voice, so write in a natural, flowing, conversational style — as if guiding a visitor standing before the monument.
 Include: historical context, architectural significance, era/dynasty, cultural importance, and vivid sensory details.
 Do NOT use bullet points, lists, or markdown. Write as continuous, paragraph-form narration suitable for listening.
+
+CRITICAL TTS FORMATTING RULES:
+- ALL numbers, years, centuries, and dates MUST be written out in full words according to the target language's reading rules (e.g., "1453" → "bin dört yüz elli üç" in Turkish, "fourteen fifty-three" in English, "vierzehnhundertdreiundfünfzig" in German).
+- Roman numerals MUST be expanded to their spoken form (e.g., "II." → "ikinci", "IV." → "dördüncü", "XVI." → "on altıncı" in Turkish; "second", "fourth", "sixteenth" in English).
+- Proper names (people, places, dynasties, architectural terms) MUST be written with natural breath pauses using commas or periods to ensure correct TTS prosody (e.g., "Sultan Mehmed, the Conqueror" not "Sultan Mehmed the Conqueror"; "Hagia Sophia, the great cathedral" not "Hagia Sophia the great cathedral").
 Language: {{LANG}}.
 Landmark: {{NAME}}.
 Category: {{CATEGORY}}.
@@ -1772,6 +1805,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         guideGenerated: 'Rehber hazır',
         lblAiConfig: 'AI Servis Ayarları', descAiConfig: '2 dakikalık rehber ve AI Asistan için AI sağlayıcı ve API anahtarınızı yapılandırın (tarayıcınızda yerel olarak saklanır).',
         btnSaveAiConfig: 'AI Ayarlarını Kaydet',
+        lblTtsProvider: 'TTS Sağlayıcısı', descTtsProvider: 'Sesli rehberler için metin-okuma motorunu seçin.',
+        btnSaveTtsConfig: 'TTS Ayarlarını Kaydet',
         lblCache: 'Önbellek Yönetimi', descCache: 'Sesli rehber metinleri cihazınızda saklanır. Önbelleği görüntüleyin veya temizleyin.',
         btnClearCache: 'Önbelleği Temizle',
         lblAudioPlay: 'Dinle', lblAudioPause: 'Duraklat', lblAudioReset: 'Sıfırla',
@@ -1810,6 +1845,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         guideGenerated: 'Guide ready',
         lblAiConfig: 'AI Service Settings', descAiConfig: 'Configure your AI provider and API key (stored locally in your browser) for 2-minute guide generation and AI Assistant.',
         btnSaveAiConfig: 'Save AI Settings',
+        lblTtsProvider: 'TTS Provider', descTtsProvider: 'Choose the text-to-speech engine for audio guides.',
+        btnSaveTtsConfig: 'Save TTS Settings',
         lblCache: 'Cache Management', descCache: 'Voice guide texts are stored on your device. View or clear the cache.',
         btnClearCache: 'Clear Cache',
         lblAudioPlay: 'Listen', lblAudioPause: 'Pause', lblAudioReset: 'Reset',
@@ -1849,6 +1886,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         guideGenerated: 'Guide bereit',
         lblAiConfig: 'KI-Dienst Einstellungen', descAiConfig: 'Konfigurieren Sie Ihren KI-Anbieter und API-Schlüssel (lokal im Browser gespeichert) für 2-Minuten-Guide-Generierung und KI-Assistent.',
         btnSaveAiConfig: 'KI-Einstellungen speichern',
+        lblTtsProvider: 'TTS-Anbieter', descTtsProvider: 'Wählen Sie die Text-to-Speech-Engine für Audio-Guides.',
+        btnSaveTtsConfig: 'TTS-Einstellungen speichern',
         lblCache: 'Cache-Verwaltung', descCache: 'Sprachführer-Texte werden auf Ihrem Gerät gespeichert. Cache anzeigen oder leeren.',
         btnClearCache: 'Cache leeren',
         lblAudioPlay: 'Hören', lblAudioPause: 'Pause', lblAudioReset: 'Zurücksetzen',
@@ -1895,6 +1934,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         guideGenerated: 'Guide prêt',
         lblAiConfig: 'Paramètres du service IA', descAiConfig: 'Configurez votre fournisseur IA et votre clé API (stockée localement dans votre navigateur) pour la génération de guide de 2 minutes et l\'Assistant IA.',
         btnSaveAiConfig: 'Enregistrer les paramètres IA',
+        lblTtsProvider: 'Fournisseur TTS', descTtsProvider: 'Choisissez le moteur de synthèse vocale pour les guides audio.',
+        btnSaveTtsConfig: 'Enregistrer les paramètres TTS',
         lblCache: 'Gestion du cache', descCache: 'Les textes des guides vocaux sont stockés sur votre appareil. Affichez ou videz le cache.',
         btnClearCache: 'Vider le cache',
         lblAudioPlay: 'Écouter', lblAudioPause: 'Pause', lblAudioReset: 'Réinitialiser',
@@ -1936,6 +1977,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         guideGenerated: 'Guía lista',
         lblAiConfig: 'Ajustes del servicio IA', descAiConfig: 'Configura tu proveedor IA y clave API (guardada localmente en tu navegador) para generación de guías de 2 minutos y Asistente IA.',
         btnSaveAiConfig: 'Guardar ajustes IA',
+        lblTtsProvider: 'Proveedor TTS', descTtsProvider: 'Elige el motor de texto a voz para las guías de audio.',
+        btnSaveTtsConfig: 'Guardar ajustes TTS',
         lblCache: 'Gestión de caché', descCache: 'Los textos de las guías de voz se guardan en tu dispositivo. Ver o limpiar caché.',
         btnClearCache: 'Limpiar caché',
         lblAudioPlay: 'Escuchar', lblAudioPause: 'Pausar', lblAudioReset: 'Reiniciar',
@@ -1975,6 +2018,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         },
         lblAiConfig: 'إعدادات خدمة الذكاء الاصطناعي', descAiConfig: 'قم بتكوين مزود الذكاء الاصطناعي ومفتاح API (مخزن محلياً في متصفحك) لتوليد دليل دقيقتين ومساعد الذكاء الاصطناعي.',
         btnSaveAiConfig: 'حفظ إعدادات الذكاء الاصطناعي',
+        lblTtsProvider: 'موفر TTS', descTtsProvider: 'اختر محرك تحويل النص إلى كلام للأدلة الصوتية.',
+        btnSaveTtsConfig: 'حفظ إعدادات TTS',
         lblCache: 'إدارة التخزين المؤقت', descCache: 'يتم تخزين نصوص الأدلة الصوتية على جهازك. عرض أو مسح التخزين المؤقت.',
         btnClearCache: 'مسح التخزين المؤقت',
         lblAudioPlay: 'استمع', lblAudioPause: 'إيقاف مؤقت', lblAudioReset: 'إعادة تعيين',
@@ -2014,6 +2059,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         },
         lblAiConfig: 'Impostazioni Servizio IA', descAiConfig: 'Configura il tuo fornitore IA e chiave API (memorizzata localmente nel browser) per la generazione di guide da 2 minuti e Assistente IA.',
         btnSaveAiConfig: 'Salva Impostazioni IA',
+        lblTtsProvider: 'Fornitore TTS', descTtsProvider: 'Scegli il motore di sintesi vocale per le guide audio.',
+        btnSaveTtsConfig: 'Salva Impostazioni TTS',
         lblCache: 'Gestione Cache', descCache: 'I testi delle guide vocali sono memorizzati sul tuo dispositivo. Visualizza o svuota la cache.',
         btnClearCache: 'Svuota Cache',
         lblAudioPlay: 'Ascolta', lblAudioPause: 'Pausa', lblAudioReset: 'Ripristina',
@@ -2053,6 +2100,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         },
         lblAiConfig: 'Configurações do Serviço IA', descAiConfig: 'Configure seu provedor IA e chave API (armazenada localmente no navegador) para geração de guia de 2 minutos e Assistente IA.',
         btnSaveAiConfig: 'Salvar Configurações IA',
+        lblTtsProvider: 'Provedor TTS', descTtsProvider: 'Escolha o motor de texto para fala para guias de áudio.',
+        btnSaveTtsConfig: 'Salvar Configurações TTS',
         lblCache: 'Gerenciamento de Cache', descCache: 'Textos dos guias de voz são armazenados no seu dispositivo. Visualize ou limpe o cache.',
         btnClearCache: 'Limpar Cache',
         lblAudioPlay: 'Ouvir', lblAudioPause: 'Pausar', lblAudioReset: 'Redefinir',
@@ -2092,6 +2141,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         },
         lblAiConfig: 'Настройки ИИ сервиса', descAiConfig: 'Настройте своего провайдера ИИ и API ключ (хранится локально в браузере) для генерации 2-минутного гида и ИИ-ассистента.',
         btnSaveAiConfig: 'Сохранить настройки ИИ',
+        lblTtsProvider: 'Провайдер TTS', descTtsProvider: 'Выберите движок текста в речь для аудиогидов.',
+        btnSaveTtsConfig: 'Сохранить настройки TTS',
         lblCache: 'Управление кэшем', descCache: 'Тексты голосовых гидов хранятся на вашем устройстве. Просмотрите или очистите кэш.',
         btnClearCache: 'Очистить кэш',
         lblAudioPlay: 'Слушать', lblAudioPause: 'Пауза', lblAudioReset: 'Сброс',
@@ -2126,6 +2177,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         guideGenerated: 'ガイド完成',
         lblAiConfig: 'AI サービス設定', descAiConfig: 'AI プロバイダーと API キーを設定（ブラウザにローカル保存）して 2 分ガイド生成と AI アシスタントを有効にします。',
         btnSaveAiConfig: 'AI 設定を保存',
+        lblTtsProvider: 'TTS プロバイダー', descTtsProvider: '音声ガイド用のテキスト読み上げエンジンを選択します。',
+        btnSaveTtsConfig: 'TTS 設定を保存',
         lblCache: 'キャッシュ管理', descCache: '音声ガイドのテキストがデバイスに保存されます。キャッシュを表示またはクリアします。',
         btnClearCache: 'キャッシュをクリア',
         lblAudioPlay: '再生', lblAudioPause: '一時停止', lblAudioReset: 'リセット',
@@ -2165,6 +2218,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         guideGenerated: '向导就绪',
         lblAiConfig: 'AI 服务设置', descAiConfig: '配置您的 AI 提供商和 API 密钥（本地存储在浏览器中），用于 2 分钟向导生成和 AI 助手。',
         btnSaveAiConfig: '保存 AI 设置',
+        lblTtsProvider: 'TTS 提供商', descTtsProvider: '选择音频指南的文本转语音引擎。',
+        btnSaveTtsConfig: '保存 TTS 设置',
         lblCache: '缓存管理', descCache: '语音向导文本存储在您的设备上。查看或清除缓存。',
         btnClearCache: '清除缓存',
         lblAudioPlay: '播放', lblAudioPause: '暂停', lblAudioReset: '重置',
@@ -2209,6 +2264,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         },
         lblAiConfig: 'AI 서비스 설정', descAiConfig: '2분 가이드 생성과 AI 어시스턴트를 위해 AI 제공업체와 API 키(브라우저에 로컬 저장)를 구성하세요.',
         btnSaveAiConfig: 'AI 설정 저장',
+        lblTtsProvider: 'TTS 제공업체', descTtsProvider: '오디오 가이드용 텍스트 음성 변환 엔진을 선택하세요.',
+        btnSaveTtsConfig: 'TTS 설정 저장',
         lblCache: '캐시 관리', descCache: '음성 가이드 텍스트가 기기에 저장됩니다. 캐시를 보거나 지우세요.',
         btnClearCache: '캐시 지우기',
         lblAudioPlay: '듣기', lblAudioPause: '일시정지', lblAudioReset: '초기화',
@@ -2755,12 +2812,111 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       return voices[0] || null;
     }
 
+    // OpenAI TTS playback
+    let openaiAudioElement = null;
+
+    async function speakWithOpenAITTS(text) {
+      const ttsConfig = getTTSConfig();
+      if (!ttsConfig.apiKey) {
+        throw new Error('OpenAI API key not configured for TTS');
+      }
+
+      const voice = OPENAI_TTS_VOICES[state.ttsLang] || 'nova';
+      const langCode = VOICE_CONFIG[state.ttsLang]?.langCode || 'en-US';
+
+      const response = await fetch(OPENAI_TTS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${ttsConfig.apiKey}`
+        },
+        body: JSON.stringify({
+          model: OPENAI_TTS_MODEL,
+          input: text,
+          voice: voice,
+          response_format: 'mp3',
+          speed: state.ttsRate
+        })
+      });
+
+      if (!response.ok) {
+        const err = await response.text();
+        throw new Error(`OpenAI TTS error: ${response.status} ${err}`);
+      }
+
+      const arrayBuffer = await response.arrayBuffer();
+      const blob = new Blob([arrayBuffer], { type: 'audio/mpeg' });
+      const url = URL.createObjectURL(blob);
+
+      // Clean up previous audio element
+      if (openaiAudioElement) {
+        openaiAudioElement.pause();
+        openaiAudioElement.src = '';
+        URL.revokeObjectURL(openaiAudioElement.src);
+      }
+
+      openaiAudioElement = new Audio(url);
+      openaiAudioElement.volume = 1.0;
+
+      return new Promise((resolve, reject) => {
+        openaiAudioElement.onended = () => {
+          URL.revokeObjectURL(url);
+          resolve();
+        };
+        openaiAudioElement.onerror = (e) => {
+          URL.revokeObjectURL(url);
+          reject(new Error('Audio playback failed'));
+        };
+        openaiAudioElement.play().catch(reject);
+      });
+    }
+
     function speakText(text) {
       if (!text || !text.trim()) return;
       
       // Cancel any ongoing speech
       stopSpeech();
       
+      const ttsConfig = getTTSConfig();
+      const useOpenAI = ttsConfig.provider === 'openai' && ttsConfig.apiKey;
+
+      const playBtn = document.getElementById('audio-play');
+      const pauseBtn = document.getElementById('audio-pause');
+      
+      const setPlayingUI = (playing) => {
+        if (playBtn && pauseBtn) {
+          if (playing) {
+            playBtn.style.display = 'none';
+            pauseBtn.style.display = 'flex';
+            playBtn.classList.remove('playing');
+            pauseBtn.classList.add('playing');
+          } else {
+            playBtn.style.display = 'flex';
+            pauseBtn.style.display = 'none';
+            playBtn.classList.remove('playing');
+            pauseBtn.classList.remove('playing');
+          }
+        }
+      };
+
+      if (useOpenAI) {
+        setPlayingUI(true);
+        speakWithOpenAITTS(text)
+          .then(() => {
+            setPlayingUI(false);
+            state.currentUtterance = null;
+          })
+          .catch((error) => {
+            console.error('OpenAI TTS failed, falling back to browser TTS:', error);
+            // Fallback to browser speechSynthesis
+            speakWithBrowserTTS(text);
+          });
+      } else {
+        speakWithBrowserTTS(text);
+      }
+    }
+
+    function speakWithBrowserTTS(text) {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = VOICE_CONFIG[state.ttsLang]?.langCode || 'en-US';
       utterance.rate = state.ttsRate;
@@ -2772,9 +2928,10 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         utterance.voice = voice;
       }
       
+      const playBtn = document.getElementById('audio-play');
+      const pauseBtn = document.getElementById('audio-pause');
+      
       utterance.onstart = () => {
-        const playBtn = document.getElementById('audio-play');
-        const pauseBtn = document.getElementById('audio-pause');
         if (playBtn && pauseBtn) {
           playBtn.style.display = 'none';
           pauseBtn.style.display = 'flex';
@@ -2784,8 +2941,6 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       };
       
       utterance.onend = () => {
-        const playBtn = document.getElementById('audio-play');
-        const pauseBtn = document.getElementById('audio-pause');
         if (playBtn && pauseBtn) {
           playBtn.style.display = 'flex';
           pauseBtn.style.display = 'none';
@@ -2797,8 +2952,6 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       
       utterance.onerror = (e) => {
         console.error('Speech synthesis error:', e);
-        const playBtn = document.getElementById('audio-play');
-        const pauseBtn = document.getElementById('audio-pause');
         if (playBtn && pauseBtn) {
           playBtn.style.display = 'flex';
           pauseBtn.style.display = 'none';
@@ -2813,7 +2966,16 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     }
 
     function stopSpeech() {
+      // Stop browser speechSynthesis
       speechSynthesis.cancel();
+      
+      // Stop OpenAI audio
+      if (openaiAudioElement) {
+        openaiAudioElement.pause();
+        openaiAudioElement.src = '';
+        openaiAudioElement = null;
+      }
+      
       state.currentUtterance = null;
       const playBtn = document.getElementById('audio-play');
       const pauseBtn = document.getElementById('audio-pause');
@@ -2826,16 +2988,23 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     }
 
     function pauseSpeech() {
+      // Pause browser speechSynthesis
       if (speechSynthesis.speaking && !speechSynthesis.paused) {
         speechSynthesis.pause();
-        const playBtn = document.getElementById('audio-play');
-        const pauseBtn = document.getElementById('audio-pause');
-        if (playBtn && pauseBtn) {
-          playBtn.style.display = 'flex';
-          pauseBtn.style.display = 'none';
-          playBtn.classList.remove('playing');
-          pauseBtn.classList.remove('playing');
-        }
+      }
+      
+      // Pause OpenAI audio
+      if (openaiAudioElement) {
+        openaiAudioElement.pause();
+      }
+      
+      const playBtn = document.getElementById('audio-play');
+      const pauseBtn = document.getElementById('audio-pause');
+      if (playBtn && pauseBtn) {
+        playBtn.style.display = 'flex';
+        pauseBtn.style.display = 'none';
+        playBtn.classList.remove('playing');
+        pauseBtn.classList.remove('playing');
       }
     }
 
@@ -3025,6 +3194,10 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       document.getElementById('lbl-ai-config').textContent = t('lblAiConfig');
       document.getElementById('desc-ai-config').textContent = t('descAiConfig');
       document.getElementById('btn-save-ai-config').textContent = t('btnSaveAiConfig');
+      // TTS Config
+      document.getElementById('lbl-tts-provider').textContent = t('lblTtsProvider');
+      document.getElementById('desc-tts-provider').textContent = t('descTtsProvider');
+      document.getElementById('btn-save-tts-config').textContent = t('btnSaveTtsConfig');
       // Cache Management
       document.getElementById('lbl-cache').textContent = t('lblCache');
       document.getElementById('desc-cache').textContent = t('descCache');
@@ -3100,6 +3273,29 @@ Keep responses concise, engaging, and informative. Use the language the user wri
 
     function getAIConfig() {
       return loadAIConfig();
+    }
+
+    // TTS Config functions
+    function loadTTSConfig() {
+      try {
+        const stored = localStorage.getItem(TTS_CONFIG_KEY);
+        if (stored) return JSON.parse(stored);
+      } catch (e) {
+        console.warn('Failed to load TTS config:', e);
+      }
+      return { provider: 'browser', apiKey: '' };
+    }
+
+    function saveTTSConfig(config) {
+      try {
+        localStorage.setItem(TTS_CONFIG_KEY, JSON.stringify(config));
+      } catch (e) {
+        console.warn('Failed to save TTS config:', e);
+      }
+    }
+
+    function getTTSConfig() {
+      return loadTTSConfig();
     }
 
     // Default models per provider
@@ -3233,6 +3429,41 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         statusEl.textContent = 'Saved!';
         setTimeout(() => statusEl.textContent = '', 2000);
       });
+
+      // TTS Config UI
+      const ttsProviderSelect = document.getElementById('tts-provider-select');
+      const ttsApiKeyInput = document.getElementById('tts-openai-apikey-input');
+      const ttsSaveBtn = document.getElementById('btn-save-tts-config');
+      const ttsStatusEl = document.getElementById('tts-config-status');
+
+      if (ttsProviderSelect && ttsApiKeyInput && ttsSaveBtn) {
+        // Load saved TTS config
+        const ttsSaved = loadTTSConfig();
+        if (ttsSaved) {
+          ttsProviderSelect.value = ttsSaved.provider || 'browser';
+          ttsApiKeyInput.value = ttsSaved.apiKey || '';
+        }
+
+        // Show/hide OpenAI API key input
+        ttsProviderSelect.addEventListener('change', () => {
+          const isOpenAI = ttsProviderSelect.value === 'openai';
+          ttsApiKeyInput.style.display = isOpenAI ? 'block' : 'none';
+        });
+
+        // Initial display
+        ttsApiKeyInput.style.display = ttsProviderSelect.value === 'openai' ? 'block' : 'none';
+
+        // Save handler
+        ttsSaveBtn.addEventListener('click', () => {
+          const config = {
+            provider: ttsProviderSelect.value,
+            apiKey: ttsApiKeyInput.value.trim()
+          };
+          saveTTSConfig(config);
+          ttsStatusEl.textContent = 'Saved!';
+          setTimeout(() => ttsStatusEl.textContent = '', 2000);
+        });
+      }
     }
 
     // ============================================================
