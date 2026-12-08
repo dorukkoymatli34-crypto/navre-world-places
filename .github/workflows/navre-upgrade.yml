@@ -1,0 +1,82 @@
+name: Navre Overnight Upgrade
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade-navre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Aider
+        run: pip install --upgrade aider-chat
+
+      - name: Backup navre.html
+        run: cp navre.html navre.html.bak
+
+      - name: Configure Git user
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run upgrade steps sequentially
+        env:
+          OPENAI_API_BASE: https://integrate.api.nvidia.com/v1
+          OPENAI_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          AIDER_MODEL: openai/nvidia/nemotron-3-ultra-550b-a55b
+        run: |
+          set -e
+
+          run_step() {
+            local step_no="$1"
+            local prompt_msg="$2"
+            echo "=== STEP $step_no ==="
+            aider --model "$AIDER_MODEL" \
+                  --edit-format diff-fenced \
+                  --yes \
+                  --no-auto-commits \
+                  navre.html \
+                  --message "$prompt_msg"
+
+            if ! git diff --quiet navre.html; then
+              git add navre.html
+              git commit -m "chore(navre): step $step_no"
+              git push
+            else
+              echo "Step $step_no produced no diff on navre.html"
+            fi
+          }
+
+          run_step "01-i18n-12-langs" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. I18N objesine eksik olan it, pt, ru, ja, zh, ko dillerini diger dillerdeki tum anahtarlarla birebir ayni yapida ekle ve applyTranslations() icindeki lbl-ai-config, desc-ai-config, btn-save-ai-config, lbl-cache, desc-cache, btn-clear-cache, lbl-audio-play, lbl-audio-pause, lbl-audio-reset, lbl-focus-map, lbl-ask-ai, ai-chat-input placeholder ve updateCacheCountDisplay() alanlarini guncelle."
+
+          run_step "02-wiki-shimmer" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. fetchWikiOnDemand(place) fonksiyonunu gelistir: REST summary thumbnail dondurmezse Wikipedia Action API'ye (origin=* ile action=query&generator=search&gsrsearch=PLACE_NAME&gsrlimit=1&prop=pageimages|extracts&exintro=1&explaintext=1&pithumbsize=800&format=json) istek atip fotograf ve ozet ceksin; bulamazsa Ingilizce Wikipedia'da denesin. detail-hero icine yukleme sirasinda shimmer ve gelince fade-in ekle."
+
+          run_step "03-phonetic-tts" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. AI_SYSTEM_PROMPT_GUIDE icine sayilarin, yuzyillarin, tarihlerin ve Romen rakamlarinin okunacagi dilin kurallarina gore yazimla ifade edilmesi ve ozel isimlerin dogal nefes duraklariyla kurgulanmasi kuralini ekle. Ayarlar -> AI Service Settings altina Browser Neural ve OpenAI TTS (tts-1-hd) secimi ekle; OpenAI secilirse /v1/audio/speech ile MP3 cal, hata veya anahtar eksikliginde speechSynthesis'e don."
+
+          run_step "04-persist-prefs" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. uiLang, ttsLang, ttsRate, radiusKm, lightMode, batterySaver ve demoSafety tercihlerini navre_prefs_v1 anahtariyla localStorage'a kaydeden ve acilista yukleyen persistPrefs() ve loadPrefs() fonksiyonlarini ekle."
+
+          run_step "05-ai-assistant-ux" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. AI Asistan ekraninda yanit gelene kadar yaziyor/dusunuyor gostergesi ekle, ai-header icine sohbeti temizleme butonu koy ve hatalarda net tekrar deneme uyarisi goster."
+
+          run_step "06-search-bar" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. #screen-explore icinde Google Maps benzeri arama cubugu ekle: state.places icinde ad ve kategoriye gore anlik filtreleyen (en fazla 8 sonuc) acilir liste sunsun, tiklaninca haritayi ucurup pini secip openPlaceDetail(place) acsin, temizleme butonu ve ESC/dis tiklama ile kapanma davranisi eklensin."
+
+          run_step "07-visit-verification" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. Rahatsiz edici onay penceresi acmadan calisan ziyaret dogrulama ekle: 120m icindeyse veya detayda 20 sn kalinirsa/sesli rehber baslatilirsa (veya demo modunda detay acilinca) cooldown/tekil kayit mantigiyla visitedPlaces'e ekleyip kisa bildirim ve XP versin."
+
+          run_step "08-gamification-profile" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. Kullanici ad/takma adi, profil degistirme, XP, seviye, gunluk seri, rozetler ve gorevler iceren profil/kesif alanini navre_profile_v1 ile localStorage tabanli ekle."
+
+          run_step "09-leaderboard" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. Haritayi kalabaliklastirmadan Profil/Kesif alaninda sekmeli olarak En Cok Geziciler liderlik tablosu ekle; aktif kullanicinin XP ve gezilen mekan sayisini diger gezginlerle siralayip kendi satirini vurgulasin."
+
+          run_step "10-refactor-perf-polish" "Sadece navre.html dosyasini duzenle, places.js'e dokunma. Tum ozellikleri (harita, arama, detay, TTS, Wikipedia, AI, ayarlar, gamification, liderlik) elden gecir: cakisan listener'lari ve daginik state guncellemelerini toparla, arama ve harita olaylarina debounce/optimizasyon ekle, <style> icinde cubic-bezier(0.16, 1, 0.3, 1) gecisler, shimmer ve acik/karanlik tema kontrastini kesinlestir."
