@@ -1339,6 +1339,71 @@
       </div>
     </section>
 
+    <section id="screen-profile" class="screen">
+      <div class="page-container">
+        <h1 id="profile-page-title" class="page-title">Profil</h1>
+        <p id="profile-page-sub" class="page-subtitle">Keşif istatistiklerin, rozetlerin ve günlük serin.</p>
+
+        <!-- Profile Header -->
+        <div class="settings-card" style="padding:20px;text-align:center;">
+          <div id="profile-avatar" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-glow));display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px;font-weight:700;color:var(--accent-contrast);"></div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <input id="profile-username" type="text" maxlength="20" style="background:transparent;border:none;color:var(--text-primary);font-family:inherit;font-size:20px;font-weight:700;text-align:center;padding:4px 12px;border-radius:12px;min-width:120px;outline:none;" placeholder="Kullanıcı Adı" />
+            <button id="btn-edit-username" class="icon-btn glass" style="width:36px;height:36px;" aria-label="Kullanıcı adını düzenle" title="Düzenle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:4px;">
+            <div style="text-align:center;">
+              <div id="profile-xp" style="font-size:22px;font-weight:700;color:var(--accent);">0</div>
+              <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;">XP</div>
+            </div>
+            <div style="width:1px;height:32px;background:var(--border-subtle);"></div>
+            <div style="text-align:center;">
+              <div id="profile-level" style="font-size:22px;font-weight:700;color:var(--text-primary);">1</div>
+              <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;">Seviye</div>
+            </div>
+            <div style="width:1px;height:32px;background:var(--border-subtle);"></div>
+            <div style="text-align:center;">
+              <div id="profile-streak" style="font-size:22px;font-weight:700;color:#F59E0B;">0</div>
+              <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;">Seri</div>
+            </div>
+          </div>
+          <!-- XP Progress Bar -->
+          <div style="margin-top:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:6px;">
+              <span id="profile-xp-current">0 XP</span>
+              <span id="profile-xp-next">100 XP</span>
+            </div>
+            <div style="height:6px;background:var(--border-subtle);border-radius:999px;overflow:hidden;">
+              <div id="profile-xp-bar" style="width:0%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-glow));border-radius:999px;transition:width 0.4s var(--ease-luxury);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="settings-card">
+          <div class="settings-label" id="lbl-badges">Rozetler</div>
+          <div class="settings-desc" id="desc-badges">Kazandığın rozetler ve ilerleme durumun.</div>
+          <div id="badges-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;"></div>
+        </div>
+
+        <!-- Quests -->
+        <div class="settings-card">
+          <div class="settings-label" id="lbl-quests">Görevler</div>
+          <div class="settings-desc" id="desc-quests">Günlük ve haftalık görevleri tamamla, XP kazan.</div>
+          <div id="quests-list" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;"></div>
+        </div>
+
+        <!-- Visit History -->
+        <div class="settings-card">
+          <div class="settings-label" id="lbl-visits">Ziyaret Geçmişi</div>
+          <div class="settings-desc" id="desc-visits">Keşfettiğin tarihi yerler.</div>
+          <div id="visits-list" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:200px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="screen-settings" class="screen">
       <div class="page-container">
         <h1 id="settings-page-title" class="page-title">Ayarlar</h1>
@@ -1554,7 +1619,14 @@
           </svg>
           <span id="nav-ai">Asistan</span>
         </div>
-        <div class="nav-item" data-tab="2" data-screen="screen-settings">
+        <div class="nav-item" data-tab="2" data-screen="screen-profile">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="nav-profile">Profil</span>
+        </div>
+        <div class="nav-item" data-tab="3" data-screen="screen-settings">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -1944,7 +2016,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
 
     const I18N = {
       tr: {
-        navExplore: 'Keşfet', navAi: 'Asistan', navSettings: 'Ayarlar',
+        navExplore: 'Keşfet', navAi: 'Asistan', navProfile: 'Profil', navSettings: 'Ayarlar',
         nearbyTitle: 'Yakınımdakiler', placesFound: '{n} yer',
         emptyNearby: 'Seçili yarıçap içinde kayıtlı tarihi yapı bulunamadı. Ayarlardan mesafeyi artırabilir veya haritayı kaydırabilirsin.',
         settingsTitle: 'Ayarlar', settingsSub: 'Keşif yarıçapını, görünümü ve pil korumasını özelleştirin.',
@@ -1981,10 +2053,42 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           mosque: 'Tarihi Cami', castle: 'Kale / Sur', monument: 'Anıt', memorial: 'Anıt / Kitabe',
           ruins: 'Antik Kalıntı', museum: 'Müze', fountain: 'Tarihi Çeşme', palace: 'Saray / Kasır',
           church: 'Tarihi Kilise', archaeological_site: 'Arkeolojik Alan', tower: 'Tarihi Kule', default: 'Tarihi Yapı'
-        }
+        },
+        // Profile
+        profileTitle: 'Profil', profileSub: 'Keşif istatistiklerin, rozetlerin ve günlük serin.',
+        lblBadges: 'Rozetler', descBadges: 'Kazandığın rozetler ve ilerleme durumun.',
+        lblQuests: 'Görevler', descQuests: 'Günlük ve haftalık görevleri tamamla, XP kazan.',
+        lblVisits: 'Ziyaret Geçmişi', descVisits: 'Keşfettiğin tarihi yerler.',
+        badgeExplorer: 'Keşifçi', badgeExplorerDesc: '10 farklı yer keşfet',
+        badgeHistorian: 'Tarihçi', badgeHistorianDesc: '50 farklı yer keşfet',
+        badgeCollector: 'Koleksiyoner', badgeCollectorDesc: 'Tüm kategorilerden en az 1 yer keşfet',
+        badgeStreakMaster: 'Seri Ustası', badgeStreakMasterDesc: '7 gün üst üste giriş yap',
+        badgeListener: 'Dinleyici', badgeListenerDesc: '10 sesli rehber dinle',
+        badgePhotographer: 'Fotoğrafçı', badgePhotographerDesc: '5 yer için fotoğraf görüntüle',
+        badgeNightOwl: 'Gece Kuşu', badgeNightOwlDesc: 'Gece 00:00-06:00 arası yer keşfet',
+        badgeEarlyBird: 'Erken Kuş', badgeEarlyBirdDesc: 'Sabah 06:00-09:00 arası yer keşfet',
+        badgeCenturion: 'Yüzbaşı', badgeCenturionDesc: '100 yer keşfet',
+        questDailyVisit: 'Günlük Ziyaret', questDailyVisitDesc: 'Bugün 1 tarihi yer ziyaret et',
+        questDailyListen: 'Günlük Dinleme', questDailyListenDesc: 'Bugün 1 sesli rehber dinle',
+        questWeeklyExplore: 'Haftalık Keşif', questWeeklyExploreDesc: 'Bu hafta 5 farklı yer keşfet',
+        questWeeklyCategories: 'Kategori Çeşitliliği', questWeeklyCategoriesDesc: 'Bu hafta 3 farklı kategoriden yer keşfet',
+        questStreak: 'Seri Koru', questStreakDesc: '3 gün üst üste giriş yap',
+        xpReward: '{xp} XP',
+        visitToday: 'Bugün', visitYesterday: 'Dün', visitDaysAgo: '{n} gün önce',
+        noVisitsYet: 'Henüz ziyaret geçmişin yok. Haritada yerler keşfetmeye başla!',
+        noQuestsToday: 'Bugün için görev yok. Yarın tekrar kontrol et!',
+        editUsername: 'Kullanıcı adını düzenle',
+        saveUsername: 'Kaydet',
+        cancelEdit: 'İptal',
+        usernamePlaceholder: 'Kullanıcı Adı',
+        usernameTooShort: 'Kullanıcı adı en az 2 karakter olmalı',
+        usernameTaken: 'Bu kullanıcı adı zaten kullanılıyor',
+        levelUp: 'Seviye atladın! Yeni seviye: {level}',
+        streakLost: 'Serin kırıldı! Yeni bir seri başlat.',
+        streakKept: 'Serin devam ediyor! Gün {streak}',
       },
       en: {
-        navExplore: 'Explore', navAi: 'Assistant', navSettings: 'Settings',
+        navExplore: 'Explore', navAi: 'Assistant', navProfile: 'Profile', navSettings: 'Settings',
         nearbyTitle: 'Nearby Places', placesFound: '{n} found',
         emptyNearby: 'No historic landmarks found within this radius. Expand the radius in Settings or pan the map.',
         settingsTitle: 'Settings', settingsSub: 'Customize discovery radius, theme, and battery health.',
@@ -2022,10 +2126,42 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           mosque: 'Historic Mosque', castle: 'Castle / Fortress', monument: 'Monument', memorial: 'Memorial',
           ruins: 'Ancient Ruins', museum: 'Museum', fountain: 'Historic Fountain', palace: 'Palace',
           church: 'Historic Church', archaeological_site: 'Archaeological Site', tower: 'Historic Tower', default: 'Historic Landmark'
-        }
+        },
+        // Profile
+        profileTitle: 'Profile', profileSub: 'Your exploration stats, badges, and daily streak.',
+        lblBadges: 'Badges', descBadges: 'Your earned badges and progress.',
+        lblQuests: 'Quests', descQuests: 'Complete daily and weekly quests to earn XP.',
+        lblVisits: 'Visit History', descVisits: 'Historical places you have discovered.',
+        badgeExplorer: 'Explorer', badgeExplorerDesc: 'Discover 10 different places',
+        badgeHistorian: 'Historian', badgeHistorianDesc: 'Discover 50 different places',
+        badgeCollector: 'Collector', badgeCollectorDesc: 'Discover at least 1 place from all categories',
+        badgeStreakMaster: 'Streak Master', badgeStreakMasterDesc: 'Log in 7 days in a row',
+        badgeListener: 'Listener', badgeListenerDesc: 'Listen to 10 audio guides',
+        badgePhotographer: 'Photographer', badgePhotographerDesc: 'View photos for 5 places',
+        badgeNightOwl: 'Night Owl', badgeNightOwlDesc: 'Discover a place between 00:00-06:00',
+        badgeEarlyBird: 'Early Bird', badgeEarlyBirdDesc: 'Discover a place between 06:00-09:00',
+        badgeCenturion: 'Centurion', badgeCenturionDesc: 'Discover 100 places',
+        questDailyVisit: 'Daily Visit', questDailyVisitDesc: 'Visit 1 historic place today',
+        questDailyListen: 'Daily Listen', questDailyListenDesc: 'Listen to 1 audio guide today',
+        questWeeklyExplore: 'Weekly Explore', questWeeklyExploreDesc: 'Discover 5 different places this week',
+        questWeeklyCategories: 'Category Variety', questWeeklyCategoriesDesc: 'Discover places from 3 different categories this week',
+        questStreak: 'Keep Streak', questStreakDesc: 'Log in 3 days in a row',
+        xpReward: '{xp} XP',
+        visitToday: 'Today', visitYesterday: 'Yesterday', visitDaysAgo: '{n} days ago',
+        noVisitsYet: 'No visit history yet. Start exploring places on the map!',
+        noQuestsToday: 'No quests for today. Check back tomorrow!',
+        editUsername: 'Edit username',
+        saveUsername: 'Save',
+        cancelEdit: 'Cancel',
+        usernamePlaceholder: 'Username',
+        usernameTooShort: 'Username must be at least 2 characters',
+        usernameTaken: 'This username is already taken',
+        levelUp: 'Level up! New level: {level}',
+        streakLost: 'Streak lost! Start a new one.',
+        streakKept: 'Streak continuing! Day {streak}',
       },
       de: {
-        navExplore: 'Entdecken', navAi: 'Assistent', navSettings: 'Einstellungen',
+        navExplore: 'Entdecken', navAi: 'Assistent', navProfile: 'Profil', navSettings: 'Einstellungen',
         nearbyTitle: 'In der Nähe', placesFound: '{n} Orte',
         emptyNearby: 'Keine historischen Orte in diesem Radius gefunden. Erhöhen Sie den Radius oder verschieben Sie die Karte.',
         settingsTitle: 'Einstellungen', settingsSub: 'Suchradius, Design und Batterieschonung anpassen.',
@@ -2063,10 +2199,42 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           mosque: 'Historische Moschee', castle: 'Burg / Festung', monument: 'Denkmal', memorial: 'Gedenkstätte',
           ruins: 'Ruinen', museum: 'Museum', fountain: 'Historischer Brunnen', palace: 'Palast',
           church: 'Historische Kirche', archaeological_site: 'Ausgrabungsstätte', tower: 'Historischer Turm', default: 'Historischer Ort'
-        }
+        },
+        // Profile
+        profileTitle: 'Profil', profileSub: 'Deine Entdeckungsstatistiken, Abzeichen und tägliche Serie.',
+        lblBadges: 'Abzeichen', descBadges: 'Deine verdienten Abzeichen und Fortschritt.',
+        lblQuests: 'Aufgaben', descQuests: 'Schließe tägliche und wöchentliche Aufgaben ab, um XP zu verdienen.',
+        lblVisits: 'Besuchsverlauf', descVisits: 'Historische Orte, die du entdeckt hast.',
+        badgeExplorer: 'Entdecker', badgeExplorerDesc: '10 verschiedene Orte entdecken',
+        badgeHistorian: 'Historiker', badgeHistorianDesc: '50 verschiedene Orte entdecken',
+        badgeCollector: 'Sammler', badgeCollectorDesc: 'Mindestens 1 Ort aus allen Kategorien entdecken',
+        badgeStreakMaster: 'Serienmeister', badgeStreakMasterDesc: '7 Tage hintereinander einloggen',
+        badgeListener: 'Zuhörer', badgeListenerDesc: '10 Audio-Guides anhören',
+        badgePhotographer: 'Fotograf', badgePhotographerDesc: 'Fotos für 5 Orte ansehen',
+        badgeNightOwl: 'Nachteule', badgeNightOwlDesc: 'Einen Ort zwischen 00:00-06:00 entdecken',
+        badgeEarlyBird: 'Frühaufsteher', badgeEarlyBirdDesc: 'Einen Ort zwischen 06:00-09:00 entdecken',
+        badgeCenturion: 'Zenturio', badgeCenturionDesc: '100 Orte entdecken',
+        questDailyVisit: 'Täglicher Besuch', questDailyVisitDesc: 'Heute 1 historischen Ort besuchen',
+        questDailyListen: 'Tägliches Anhören', questDailyListenDesc: 'Heute 1 Audio-Guide anhören',
+        questWeeklyExplore: 'Wöchentliche Entdeckung', questWeeklyExploreDesc: 'Diese Woche 5 verschiedene Orte entdecken',
+        questWeeklyCategories: 'Kategorienvielfalt', questWeeklyCategoriesDesc: 'Diese Woche Orte aus 3 verschiedenen Kategorien entdecken',
+        questStreak: 'Serie halten', questStreakDesc: '3 Tage hintereinander einloggen',
+        xpReward: '{xp} XP',
+        visitToday: 'Heute', visitYesterday: 'Gestern', visitDaysAgo: 'vor {n} Tagen',
+        noVisitsYet: 'Noch kein Besuchsverlauf. Beginne, Orte auf der Karte zu entdecken!',
+        noQuestsToday: 'Heute keine Aufgaben. Morgen wieder prüfen!',
+        editUsername: 'Benutzernamen bearbeiten',
+        saveUsername: 'Speichern',
+        cancelEdit: 'Abbrechen',
+        usernamePlaceholder: 'Benutzername',
+        usernameTooShort: 'Benutzername muss mindestens 2 Zeichen haben',
+        usernameTaken: 'Dieser Benutzername ist bereits vergeben',
+        levelUp: 'Level aufgestiegen! Neues Level: {level}',
+        streakLost: 'Serie verloren! Starte eine neue.',
+        streakKept: 'Serie geht weiter! Tag {streak}',
       },
       fr: {
-        navExplore: 'Explorer', navAi: 'Assistant', navSettings: 'Paramètres',
+        navExplore: 'Explorer', navAi: 'Assistant', navProfile: 'Profil', navSettings: 'Paramètres',
         nearbyTitle: 'À proximité', placesFound: '{n} lieux',
         emptyNearby: 'Aucun monument trouvé dans ce rayon. Augmentez le rayon ou déplacez la carte.',
         settingsTitle: 'Paramètres', settingsSub: 'Personnalisez le rayon, le thème et la batterie.',
@@ -2107,9 +2275,41 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         lblFocusMap: 'Se concentrer sur la carte', lblAskAi: 'Parlez-moi de ceci',
         aiChatInputPlaceholder: 'Demandez à propos d\'un monument, d\'une époque ou d\'une architecture...',
         cacheStorageLabel: 'Stockage local',
+        // Profile
+        profileTitle: 'Profil', profileSub: 'Vos statistiques d\'exploration, badges et série quotidienne.',
+        lblBadges: 'Badges', descBadges: 'Vos badges gagnés et votre progression.',
+        lblQuests: 'Quêtes', descQuests: 'Terminez les quêtes quotidiennes et hebdomadaires pour gagner de l\'XP.',
+        lblVisits: 'Historique des visites', descVisits: 'Lieux historiques que vous avez découverts.',
+        badgeExplorer: 'Explorateur', badgeExplorerDesc: 'Découvrir 10 lieux différents',
+        badgeHistorian: 'Historien', badgeHistorianDesc: 'Découvrir 50 lieux différents',
+        badgeCollector: 'Collectionneur', badgeCollectorDesc: 'Découvrir au moins 1 lieu de toutes les catégories',
+        badgeStreakMaster: 'Maître de série', badgeStreakMasterDesc: 'Se connecter 7 jours de suite',
+        badgeListener: 'Auditeur', badgeListenerDesc: 'Écouter 10 guides audio',
+        badgePhotographer: 'Photographe', badgePhotographerDesc: 'Voir des photos pour 5 lieux',
+        badgeNightOwl: 'Oiseau de nuit', badgeNightOwlDesc: 'Découvrir un lieu entre 00:00-06:00',
+        badgeEarlyBird: 'Lève-tôt', badgeEarlyBirdDesc: 'Découvrir un lieu entre 06:00-09:00',
+        badgeCenturion: 'Centurion', badgeCenturionDesc: 'Découvrir 100 lieux',
+        questDailyVisit: 'Visite quotidienne', questDailyVisitDesc: 'Visiter 1 lieu historique aujourd\'hui',
+        questDailyListen: 'Écoute quotidienne', questDailyListenDesc: 'Écouter 1 guide audio aujourd\'hui',
+        questWeeklyExplore: 'Exploration hebdomadaire', questWeeklyExploreDesc: 'Découvrir 5 lieux différents cette semaine',
+        questWeeklyCategories: 'Variété de catégories', questWeeklyCategoriesDesc: 'Découvrir des lieux de 3 catégories différentes cette semaine',
+        questStreak: 'Garder la série', questStreakDesc: 'Se connecter 3 jours de suite',
+        xpReward: '{xp} XP',
+        visitToday: 'Aujourd\'hui', visitYesterday: 'Hier', visitDaysAgo: 'il y a {n} jours',
+        noVisitsYet: 'Aucun historique de visite pour l\'instant. Commencez à explorer des lieux sur la carte !',
+        noQuestsToday: 'Aucune quête pour aujourd\'hui. Revenez demain !',
+        editUsername: 'Modifier le nom d\'utilisateur',
+        saveUsername: 'Enregistrer',
+        cancelEdit: 'Annuler',
+        usernamePlaceholder: 'Nom d\'utilisateur',
+        usernameTooShort: 'Le nom d\'utilisateur doit contenir au moins 2 caractères',
+        usernameTaken: 'Ce nom d\'utilisateur est déjà pris',
+        levelUp: 'Niveau supérieur ! Nouveau niveau : {level}',
+        streakLost: 'Série perdue ! Recommencez une nouvelle.',
+        streakKept: 'Série en cours ! Jour {streak}',
       },
       es: {
-        navExplore: 'Explorar', navAi: 'Asistente', navSettings: 'Ajustes',
+        navExplore: 'Explorar', navAi: 'Asistente', navProfile: 'Perfil', navSettings: 'Ajustes',
         nearbyTitle: 'Cerca de mí', placesFound: '{n} lugares',
         emptyNearby: 'No hay monumentos en este radio. Amplía el radio en Ajustes o mueve el mapa.',
         settingsTitle: 'Ajustes', settingsSub: 'Personaliza el radio, el tema y el ahorro de batería.',
@@ -2150,6 +2350,38 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         lblFocusMap: 'Enfocar en mapa', lblAskAi: 'Cuéntame sobre esto',
         aiChatInputPlaceholder: 'Pregunta sobre un monumento, época o arquitectura...',
         cacheStorageLabel: 'Almacenamiento local',
+        // Profile
+        profileTitle: 'Perfil', profileSub: 'Tus estadísticas de exploración, insignias y racha diaria.',
+        lblBadges: 'Insignias', descBadges: 'Tus insignias ganadas y progreso.',
+        lblQuests: 'Misiones', descQuests: 'Completa misiones diarias y semanales para ganar XP.',
+        lblVisits: 'Historial de visitas', descVisits: 'Lugares históricos que has descubierto.',
+        badgeExplorer: 'Explorador', badgeExplorerDesc: 'Descubrir 10 lugares diferentes',
+        badgeHistorian: 'Historiador', badgeHistorianDesc: 'Descubrir 50 lugares diferentes',
+        badgeCollector: 'Coleccionista', badgeCollectorDesc: 'Descubrir al menos 1 lugar de todas las categorías',
+        badgeStreakMaster: 'Maestro de racha', badgeStreakMasterDesc: 'Iniciar sesión 7 días seguidos',
+        badgeListener: 'Oyente', badgeListenerDesc: 'Escuchar 10 guías de audio',
+        badgePhotographer: 'Fotógrafo', badgePhotographerDesc: 'Ver fotos de 5 lugares',
+        badgeNightOwl: 'Búho nocturno', badgeNightOwlDesc: 'Descubrir un lugar entre 00:00-06:00',
+        badgeEarlyBird: 'Madrugador', badgeEarlyBirdDesc: 'Descubrir un lugar entre 06:00-09:00',
+        badgeCenturion: 'Centurión', badgeCenturionDesc: 'Descubrir 100 lugares',
+        questDailyVisit: 'Visita diaria', questDailyVisitDesc: 'Visitar 1 lugar histórico hoy',
+        questDailyListen: 'Escucha diaria', questDailyListenDesc: 'Escuchar 1 guía de audio hoy',
+        questWeeklyExplore: 'Exploración semanal', questWeeklyExploreDesc: 'Descubrir 5 lugares diferentes esta semana',
+        questWeeklyCategories: 'Variedad de categorías', questWeeklyCategoriesDesc: 'Descubrir lugares de 3 categorías diferentes esta semana',
+        questStreak: 'Mantener racha', questStreakDesc: 'Iniciar sesión 3 días seguidos',
+        xpReward: '{xp} XP',
+        visitToday: 'Hoy', visitYesterday: 'Ayer', visitDaysAgo: 'hace {n} días',
+        noVisitsYet: 'Aún no tienes historial de visitas. ¡Empieza a explorar lugares en el mapa!',
+        noQuestsToday: 'No hay misiones para hoy. ¡Vuelve mañana!',
+        editUsername: 'Editar nombre de usuario',
+        saveUsername: 'Guardar',
+        cancelEdit: 'Cancelar',
+        usernamePlaceholder: 'Nombre de usuario',
+        usernameTooShort: 'El nombre de usuario debe tener al menos 2 caracteres',
+        usernameTaken: 'Este nombre de usuario ya está en uso',
+        levelUp: '¡Subiste de nivel! Nuevo nivel: {level}',
+        streakLost: '¡Racha perdida! Empieza una nueva.',
+        streakKept: '¡Racha continua! Día {streak}',
       },
       ar: {
         navExplore: 'استكشف', navAi: 'المساعد', navSettings: 'الإعدادات',
@@ -2193,7 +2425,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         cacheStorageLabel: 'التخزين المحلي',
       },
       it: {
-        navExplore: 'Esplora', navAi: 'Assistente', navSettings: 'Impostazioni',
+        navExplore: 'Esplora', navAi: 'Assistente', navProfile: 'Profilo', navSettings: 'Impostazioni',
         nearbyTitle: 'Nelle vicinanze', placesFound: '{n} luoghi',
         emptyNearby: 'Nessun luogo storico trovato in questo raggio. Aumenta il raggio nelle Impostazioni o sposta la mappa.',
         settingsTitle: 'Impostazioni', settingsSub: 'Personalizza raggio di scoperta, tema e risparmio batteria.',
@@ -2232,9 +2464,41 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         lblFocusMap: 'Focus su Mappa', lblAskAi: 'Parlami di questo',
         aiChatInputPlaceholder: 'Chiedi su un monumento, epoca o architettura...',
         cacheStorageLabel: 'Archiviazione locale',
+        // Profile
+        profileTitle: 'Profilo', profileSub: 'Le tue statistiche di esplorazione, badge e serie giornaliera.',
+        lblBadges: 'Badge', descBadges: 'I tuoi badge guadagnati e progressi.',
+        lblQuests: 'Missioni', descQuests: 'Completa missioni giornaliere e settimanali per guadagnare XP.',
+        lblVisits: 'Cronologia visite', descVisits: 'Luoghi storici che hai scoperto.',
+        badgeExplorer: 'Esploratore', badgeExplorerDesc: 'Scopri 10 luoghi diversi',
+        badgeHistorian: 'Storico', badgeHistorianDesc: 'Scopri 50 luoghi diversi',
+        badgeCollector: 'Collezionista', badgeCollectorDesc: 'Scopri almeno 1 luogo da tutte le categorie',
+        badgeStreakMaster: 'Maestro della serie', badgeStreakMasterDesc: 'Accedi 7 giorni di fila',
+        badgeListener: 'Ascoltatore', badgeListenerDesc: 'Ascolta 10 guide audio',
+        badgePhotographer: 'Fotografo', badgePhotographerDesc: 'Visualizza foto per 5 luoghi',
+        badgeNightOwl: 'Notturno', badgeNightOwlDesc: 'Scopri un luogo tra 00:00-06:00',
+        badgeEarlyBird: 'Mattiniero', badgeEarlyBirdDesc: 'Scopri un luogo tra 06:00-09:00',
+        badgeCenturion: 'Centurione', badgeCenturionDesc: 'Scopri 100 luoghi',
+        questDailyVisit: 'Visita giornaliera', questDailyVisitDesc: 'Visita 1 luogo storico oggi',
+        questDailyListen: 'Ascolto giornaliero', questDailyListenDesc: 'Ascolta 1 guida audio oggi',
+        questWeeklyExplore: 'Esplorazione settimanale', questWeeklyExploreDesc: 'Scopri 5 luoghi diversi questa settimana',
+        questWeeklyCategories: 'Varietà categorie', questWeeklyCategoriesDesc: 'Scopri luoghi da 3 categorie diverse questa settimana',
+        questStreak: 'Mantieni serie', questStreakDesc: 'Accedi 3 giorni di fila',
+        xpReward: '{xp} XP',
+        visitToday: 'Oggi', visitYesterday: 'Ieri', visitDaysAgo: '{n} giorni fa',
+        noVisitsYet: 'Nessuna cronologia visite ancora. Inizia a esplorare luoghi sulla mappa!',
+        noQuestsToday: 'Nessuna missione per oggi. Controlla domani!',
+        editUsername: 'Modifica nome utente',
+        saveUsername: 'Salva',
+        cancelEdit: 'Annulla',
+        usernamePlaceholder: 'Nome utente',
+        usernameTooShort: 'Il nome utente deve essere di almeno 2 caratteri',
+        usernameTaken: 'Questo nome utente è già in uso',
+        levelUp: 'Livello superiore! Nuovo livello: {level}',
+        streakLost: 'Serie persa! Inizia una nuova.',
+        streakKept: 'Serie continua! Giorno {streak}',
       },
       pt: {
-        navExplore: 'Explorar', navAi: 'Assistente', navSettings: 'Configurações',
+        navExplore: 'Explorar', navAi: 'Assistente', navProfile: 'Perfil', navSettings: 'Configurações',
         nearbyTitle: 'Perto de mim', placesFound: '{n} lugares',
         emptyNearby: 'Nenhum marco histórico encontrado neste raio. Aumente o raio nas Configurações ou mova o mapa.',
         settingsTitle: 'Configurações', settingsSub: 'Personalize raio de descoberta, tema e economia de bateria.',
@@ -2273,9 +2537,41 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         lblFocusMap: 'Focar no Mapa', lblAskAi: 'Fale sobre este',
         aiChatInputPlaceholder: 'Pergunte sobre um marco, época ou arquitetura...',
         cacheStorageLabel: 'Armazenamento local',
+        // Profile
+        profileTitle: 'Perfil', profileSub: 'Suas estatísticas de exploração, conquistas e sequência diária.',
+        lblBadges: 'Conquistas', descBadges: 'Suas conquistas ganhas e progresso.',
+        lblQuests: 'Missões', descQuests: 'Complete missões diárias e semanais para ganhar XP.',
+        lblVisits: 'Histórico de visitas', descVisits: 'Marcos históricos que você descobriu.',
+        badgeExplorer: 'Explorador', badgeExplorerDesc: 'Descubra 10 lugares diferentes',
+        badgeHistorian: 'Historiador', badgeHistorianDesc: 'Descubra 50 lugares diferentes',
+        badgeCollector: 'Colecionador', badgeCollectorDesc: 'Descubra pelo menos 1 lugar de todas as categorias',
+        badgeStreakMaster: 'Mestre da sequência', badgeStreakMasterDesc: 'Faça login 7 dias seguidos',
+        badgeListener: 'Ouvinte', badgeListenerDesc: 'Ouça 10 guias de áudio',
+        badgePhotographer: 'Fotógrafo', badgePhotographerDesc: 'Veja fotos de 5 lugares',
+        badgeNightOwl: 'Coruja noturna', badgeNightOwlDesc: 'Descubra um lugar entre 00:00-06:00',
+        badgeEarlyBird: 'Madrugador', badgeEarlyBirdDesc: 'Descubra um lugar entre 06:00-09:00',
+        badgeCenturion: 'Centurião', badgeCenturionDesc: 'Descubra 100 lugares',
+        questDailyVisit: 'Visita diária', questDailyVisitDesc: 'Visite 1 marco histórico hoje',
+        questDailyListen: 'Escuta diária', questDailyListenDesc: 'Ouça 1 guia de áudio hoje',
+        questWeeklyExplore: 'Exploração semanal', questWeeklyExploreDesc: 'Descubra 5 lugares diferentes esta semana',
+        questWeeklyCategories: 'Variedade de categorias', questWeeklyCategoriesDesc: 'Descubra lugares de 3 categorias diferentes esta semana',
+        questStreak: 'Manter sequência', questStreakDesc: 'Faça login 3 dias seguidos',
+        xpReward: '{xp} XP',
+        visitToday: 'Hoje', visitYesterday: 'Ontem', visitDaysAgo: '{n} dias atrás',
+        noVisitsYet: 'Nenhum histórico de visitas ainda. Comece a explorar lugares no mapa!',
+        noQuestsToday: 'Nenhuma missão para hoje. Volte amanhã!',
+        editUsername: 'Editar nome de usuário',
+        saveUsername: 'Salvar',
+        cancelEdit: 'Cancelar',
+        usernamePlaceholder: 'Nome de usuário',
+        usernameTooShort: 'O nome de usuário deve ter pelo menos 2 caracteres',
+        usernameTaken: 'Este nome de usuário já está em uso',
+        levelUp: 'Subiu de nível! Novo nível: {level}',
+        streakLost: 'Sequência perdida! Comece uma nova.',
+        streakKept: 'Sequência continua! Dia {streak}',
       },
       ru: {
-        navExplore: 'Исследовать', navAi: 'Ассистент', navSettings: 'Настройки',
+        navExplore: 'Исследовать', navAi: 'Ассистент', navProfile: 'Профиль', navSettings: 'Настройки',
         nearbyTitle: 'Рядом', placesFound: '{n} мест',
         emptyNearby: 'Исторические места в этом радиусе не найдены. Увеличьте радиус в Настройках или переместите карту.',
         settingsTitle: 'Настройки', settingsSub: 'Настройте радиус поиска, тему и экономию батареи.',
@@ -2314,9 +2610,41 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         lblFocusMap: 'Сфокусировать на карте', lblAskAi: 'Расскажи об этом',
         aiChatInputPlaceholder: 'Спросите о памятнике, эпохе или архитектуре...',
         cacheStorageLabel: 'Локальное хранилище',
+        // Profile
+        profileTitle: 'Профиль', profileSub: 'Ваша статистика исследования, значки и ежедневная серия.',
+        lblBadges: 'Значки', descBadges: 'Ваши заработанные значки и прогресс.',
+        lblQuests: 'Задания', descQuests: 'Выполняйте ежедневные и еженедельные задания, чтобы зарабатывать XP.',
+        lblVisits: 'История посещений', descVisits: 'Исторические места, которые вы открыли.',
+        badgeExplorer: 'Исследователь', badgeExplorerDesc: 'Откройте 10 разных мест',
+        badgeHistorian: 'Историк', badgeHistorianDesc: 'Откройте 50 разных мест',
+        badgeCollector: 'Коллекционер', badgeCollectorDesc: 'Откройте хотя бы 1 место из всех категорий',
+        badgeStreakMaster: 'Мастер серии', badgeStreakMasterDesc: 'Входите 7 дней подряд',
+        badgeListener: 'Слушатель', badgeListenerDesc: 'Прослушайте 10 аудиогидов',
+        badgePhotographer: 'Фотограф', badgePhotographerDesc: 'Просмотрите фото для 5 мест',
+        badgeNightOwl: 'Сова', badgeNightOwlDesc: 'Откройте место между 00:00-06:00',
+        badgeEarlyBird: 'Жаворонок', badgeEarlyBirdDesc: 'Откройте место между 06:00-09:00',
+        badgeCenturion: 'Центурион', badgeCenturionDesc: 'Откройте 100 мест',
+        questDailyVisit: 'Ежедневное посещение', questDailyVisitDesc: 'Посетите 1 историческое место сегодня',
+        questDailyListen: 'Ежедневное прослушивание', questDailyListenDesc: 'Прослушайте 1 аудиогид сегодня',
+        questWeeklyExplore: 'Еженедельное исследование', questWeeklyExploreDesc: 'Откройте 5 разных мест на этой неделе',
+        questWeeklyCategories: 'Разнообразие категорий', questWeeklyCategoriesDesc: 'Откройте места из 3 разных категорий на этой неделе',
+        questStreak: 'Поддерживай серию', questStreakDesc: 'Входите 3 дня подряд',
+        xpReward: '{xp} XP',
+        visitToday: 'Сегодня', visitYesterday: 'Вчера', visitDaysAgo: '{n} дней назад',
+        noVisitsYet: 'История посещений пока пуста. Начните исследовать места на карте!',
+        noQuestsToday: 'Нет заданий на сегодня. Проверьте завтра!',
+        editUsername: 'Изменить имя пользователя',
+        saveUsername: 'Сохранить',
+        cancelEdit: 'Отмена',
+        usernamePlaceholder: 'Имя пользователя',
+        usernameTooShort: 'Имя пользователя должно быть не менее 2 символов',
+        usernameTaken: 'Это имя пользователя уже занято',
+        levelUp: 'Повышение уровня! Новый уровень: {level}',
+        streakLost: 'Серия потеряна! Начните новую.',
+        streakKept: 'Серия продолжается! День {streak}',
       },
       ja: {
-        navExplore: '探索', navAi: 'アシスタント', navSettings: '設定',
+        navExplore: '探索', navAi: 'アシスタント', navProfile: 'プロフィール', navSettings: '設定',
         nearbyTitle: '近くの場所', placesFound: '{n} 件',
         emptyNearby: 'この半径内に史跡が見つかりません。設定で半径を広げるか、地図を動かしてください。',
         settingsTitle: '設定', settingsSub: '検索半径、テーマ、バッテリー節約をカスタマイズ。',
@@ -2354,10 +2682,42 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           mosque: '歴史的モスク', castle: '城 / 要塞', monument: '記念碑', memorial: '慰霊碑',
           ruins: '古代遺跡', museum: '博物館', fountain: '歴史的噴水', palace: '宮殿',
           church: '歴史的教会', archaeological_site: '考古遺跡', tower: '歴史的塔', default: '史跡'
-        }
+        },
+        // Profile
+        profileTitle: 'プロフィール', profileSub: 'あなたの探索統計、バッジ、デイリーストリーク。',
+        lblBadges: 'バッジ', descBadges: '獲得したバッジと進捗。',
+        lblQuests: 'クエスト', descQuests: 'デイリーとウィークリークエストを完了してXPを獲得。',
+        lblVisits: '訪問履歴', descVisits: 'あなたが発見した史跡。',
+        badgeExplorer: '探検家', badgeExplorerDesc: '10の異なる場所を発見',
+        badgeHistorian: '歴史家', badgeHistorianDesc: '50の異なる場所を発見',
+        badgeCollector: 'コレクター', badgeCollectorDesc: 'すべてのカテゴリから少なくとも1つの場所を発見',
+        badgeStreakMaster: 'ストリークマスター', badgeStreakMasterDesc: '7日連続でログイン',
+        badgeListener: 'リスナー', badgeListenerDesc: '10の音声ガイドを聴く',
+        badgePhotographer: '写真家', badgePhotographerDesc: '5つの場所の写真を見る',
+        badgeNightOwl: '夜型', badgeNightOwlDesc: '00:00-06:00の間に場所を発見',
+        badgeEarlyBird: '早起き', badgeEarlyBirdDesc: '06:00-09:00の間に場所を発見',
+        badgeCenturion: '百人隊長', badgeCenturionDesc: '100の場所を発見',
+        questDailyVisit: '毎日の訪問', questDailyVisitDesc: '今日1つの史跡を訪問',
+        questDailyListen: '毎日の聴取', questDailyListenDesc: '今日1つの音声ガイドを聴く',
+        questWeeklyExplore: '週間探索', questWeeklyExploreDesc: '今週5つの異なる場所を発見',
+        questWeeklyCategories: 'カテゴリの多様性', questWeeklyCategoriesDesc: '今週3つの異なるカテゴリから場所を発見',
+        questStreak: 'ストリーク維持', questStreakDesc: '3日連続でログイン',
+        xpReward: '{xp} XP',
+        visitToday: '今日', visitYesterday: '昨日', visitDaysAgo: '{n}日前',
+        noVisitsYet: '訪問履歴はまだありません。マップで場所を探索し始めましょう！',
+        noQuestsToday: '今日のクエストはありません。明日また確認してください！',
+        editUsername: 'ユーザー名を編集',
+        saveUsername: '保存',
+        cancelEdit: 'キャンセル',
+        usernamePlaceholder: 'ユーザー名',
+        usernameTooShort: 'ユーザー名は2文字以上必要です',
+        usernameTaken: 'このユーザー名は既に使用されています',
+        levelUp: 'レベルアップ！新しいレベル: {level}',
+        streakLost: 'ストリークが途切れました！新しく始めましょう。',
+        streakKept: 'ストリーク継続中！{streak}日目',
       },
       zh: {
-        navExplore: '探索', navAi: '助手', navSettings: '设置',
+        navExplore: '探索', navAi: '助手', navProfile: '个人资料', navSettings: '设置',
         nearbyTitle: '附近', placesFound: '{n} 处',
         emptyNearby: '此半径内未找到历史地标。可在设置中扩大半径或移动地图。',
         settingsTitle: '设置', settingsSub: '自定义发现半径、主题和省电模式。',
@@ -2395,10 +2755,42 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           mosque: '历史清真寺', castle: '城堡 / 要塞', monument: '纪念碑', memorial: '纪念馆',
           ruins: '古代遗址', museum: '博物馆', fountain: '历史喷泉', palace: '宫殿',
           church: '历史教堂', archaeological_site: '考古遗址', tower: '历史塔楼', default: '历史遗迹'
-        }
+        },
+        // Profile
+        profileTitle: '个人资料', profileSub: '您的探索统计、徽章和每日连续登录。',
+        lblBadges: '徽章', descBadges: '您获得的徽章和进度。',
+        lblQuests: '任务', descQuests: '完成每日和每周任务以获得 XP。',
+        lblVisits: '访问历史', descVisits: '您发现的历史地标。',
+        badgeExplorer: '探险家', badgeExplorerDesc: '发现 10 个不同地点',
+        badgeHistorian: '历史学家', badgeHistorianDesc: '发现 50 个不同地点',
+        badgeCollector: '收藏家', badgeCollectorDesc: '从所有类别中至少发现 1 个地点',
+        badgeStreakMaster: '连续大师', badgeStreakMasterDesc: '连续登录 7 天',
+        badgeListener: '聆听者', badgeListenerDesc: '收听 10 个语音向导',
+        badgePhotographer: '摄影师', badgePhotographerDesc: '查看 5 个地点的照片',
+        badgeNightOwl: '夜猫子', badgeNightOwlDesc: '在 00:00-06:00 之间发现地点',
+        badgeEarlyBird: '早起鸟', badgeEarlyBirdDesc: '在 06:00-09:00 之间发现地点',
+        badgeCenturion: '百夫长', badgeCenturionDesc: '发现 100 个地点',
+        questDailyVisit: '每日访问', questDailyVisitDesc: '今天访问 1 个历史地标',
+        questDailyListen: '每日收听', questDailyListenDesc: '今天收听 1 个语音向导',
+        questWeeklyExplore: '每周探索', questWeeklyExploreDesc: '本周发现 5 个不同地点',
+        questWeeklyCategories: '类别多样性', questWeeklyCategoriesDesc: '本周从 3 个不同类别发现地点',
+        questStreak: '保持连续', questStreakDesc: '连续登录 3 天',
+        xpReward: '{xp} XP',
+        visitToday: '今天', visitYesterday: '昨天', visitDaysAgo: '{n} 天前',
+        noVisitsYet: '暂无访问历史。开始在地图上探索地标吧！',
+        noQuestsToday: '今天没有任务。明天再来看看！',
+        editUsername: '编辑用户名',
+        saveUsername: '保存',
+        cancelEdit: '取消',
+        usernamePlaceholder: '用户名',
+        usernameTooShort: '用户名至少需要 2 个字符',
+        usernameTaken: '此用户名已被使用',
+        levelUp: '升级！新等级: {level}',
+        streakLost: '连续中断！重新开始。',
+        streakKept: '连续进行中！第 {streak} 天',
       },
       ko: {
-        navExplore: '탐색', navAi: '어시스턴트', navSettings: '설정',
+        navExplore: '탐색', navAi: '어시스턴트', navProfile: '프로필', navSettings: '설정',
         nearbyTitle: '주변 장소', placesFound: '{n} 개',
         emptyNearby: '이 반경 내에 역사적 장소가 없습니다. 설정에서 반경을 늘리거나 지도를 이동하세요.',
         settingsTitle: '설정', settingsSub: '탐색 반경, 테마, 배터리 절약을 커스터마이즈.',
@@ -2437,6 +2829,38 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         lblFocusMap: '지도에서 포커스', lblAskAi: '이곳에 대해 말해줘',
         aiChatInputPlaceholder: '기념물, 시대 또는 건축에 대해 질문하세요...',
         cacheStorageLabel: '로컬 스토리지',
+        // Profile
+        profileTitle: '프로필', profileSub: '탐험 통계, 배지, 일일 연속 기록.',
+        lblBadges: '배지', descBadges: '획득한 배지와 진행 상황.',
+        lblQuests: '퀘스트', descQuests: '일일 및 주간 퀘스트를 완료하여 XP 획득.',
+        lblVisits: '방문 기록', descVisits: '발견한 역사적 장소.',
+        badgeExplorer: '탐험가', badgeExplorerDesc: '10개의 다른 장소 발견',
+        badgeHistorian: '역사가', badgeHistorianDesc: '50개의 다른 장소 발견',
+        badgeCollector: '수집가', badgeCollectorDesc: '모든 카테고리에서 최소 1개 장소 발견',
+        badgeStreakMaster: '연속 마스터', badgeStreakMasterDesc: '7일 연속 로그인',
+        badgeListener: '청취자', badgeListenerDesc: '오디오 가이드 10개 듣기',
+        badgePhotographer: '사진가', badgePhotographerDesc: '5개 장소의 사진 보기',
+        badgeNightOwl: '올빼미', badgeNightOwlDesc: '00:00-06:00 사이에 장소 발견',
+        badgeEarlyBird: '새벽형', badgeEarlyBirdDesc: '06:00-09:00 사이에 장소 발견',
+        badgeCenturion: '백인대장', badgeCenturionDesc: '100개 장소 발견',
+        questDailyVisit: '일일 방문', questDailyVisitDesc: '오늘 역사적 장소 1곳 방문',
+        questDailyListen: '일일 청취', questDailyListenDesc: '오늘 오디오 가이드 1개 듣기',
+        questWeeklyExplore: '주간 탐험', questWeeklyExploreDesc: '이번 주 5개 다른 장소 발견',
+        questWeeklyCategories: '카테고리 다양성', questWeeklyCategoriesDesc: '이번 주 3개 다른 카테고리에서 장소 발견',
+        questStreak: '연속 유지', questStreakDesc: '3일 연속 로그인',
+        xpReward: '{xp} XP',
+        visitToday: '오늘', visitYesterday: '어제', visitDaysAgo: '{n}일 전',
+        noVisitsYet: '아직 방문 기록이 없습니다. 지도에서 장소를 탐험해보세요!',
+        noQuestsToday: '오늘 퀘스트가 없습니다. 내일 다시 확인하세요!',
+        editUsername: '사용자명 편집',
+        saveUsername: '저장',
+        cancelEdit: '취소',
+        usernamePlaceholder: '사용자명',
+        usernameTooShort: '사용자명은 최소 2자 이상이어야 합니다',
+        usernameTaken: '이 사용자명은 이미 사용 중입니다',
+        levelUp: '레벨 업! 새 레벨: {level}',
+        streakLost: '연속이 끊어졌습니다! 새로 시작하세요.',
+        streakKept: '연속 진행 중! {streak}일차',
       }
     };
 
@@ -2457,6 +2881,220 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     const VISIT_DWELL_TIME = 20000; // 20 seconds in ms
     const VISIT_COOLDOWN = 300000; // 5 minutes cooldown per place
     const XP_PER_VISIT = 10;
+
+    // ============================================================
+    // PROFILE SYSTEM (localStorage: navre_profile_v1)
+    // ============================================================
+    const PROFILE_KEY = 'navre_profile_v1';
+    const XP_PER_LEVEL = 100; // Base XP per level, scales with level
+
+    // Badge definitions
+    const BADGES = [
+      { id: 'explorer', nameKey: 'badgeExplorer', descKey: 'badgeExplorerDesc', icon: '🧭', condition: (p) => p.visitedCount >= 10, target: 10 },
+      { id: 'historian', nameKey: 'badgeHistorian', descKey: 'badgeHistorianDesc', icon: '📜', condition: (p) => p.visitedCount >= 50, target: 50 },
+      { id: 'collector', nameKey: 'badgeCollector', descKey: 'badgeCollectorDesc', icon: '🏺', condition: (p) => p.categoriesVisited.size >= Object.keys(p.categoriesVisited).length && p.categoriesVisited.size >= 8, target: 8 },
+      { id: 'streakMaster', nameKey: 'badgeStreakMaster', descKey: 'badgeStreakMasterDesc', icon: '🔥', condition: (p) => p.maxStreak >= 7, target: 7 },
+      { id: 'listener', nameKey: 'badgeListener', descKey: 'badgeListenerDesc', icon: '🎧', condition: (p) => p.audioGuidesListened >= 10, target: 10 },
+      { id: 'photographer', nameKey: 'badgePhotographer', descKey: 'badgePhotographerDesc', icon: '📸', condition: (p) => p.photosViewed >= 5, target: 5 },
+      { id: 'nightOwl', nameKey: 'badgeNightOwl', descKey: 'badgeNightOwlDesc', icon: '🦉', condition: (p) => p.nightDiscoveries >= 1, target: 1 },
+      { id: 'earlyBird', nameKey: 'badgeEarlyBird', descKey: 'badgeEarlyBirdDesc', icon: '🐦', condition: (p) => p.morningDiscoveries >= 1, target: 1 },
+      { id: 'centurion', nameKey: 'badgeCenturion', descKey: 'badgeCenturionDesc', icon: '💯', condition: (p) => p.visitedCount >= 100, target: 100 },
+    ];
+
+    // Quest definitions
+    const QUESTS = [
+      { id: 'dailyVisit', nameKey: 'questDailyVisit', descKey: 'questDailyVisitDesc', type: 'daily', xp: 10, condition: (p) => p.todayVisits >= 1, target: 1, progressKey: 'todayVisits' },
+      { id: 'dailyListen', nameKey: 'questDailyListen', descKey: 'questDailyListenDesc', type: 'daily', xp: 15, condition: (p) => p.todayAudioListened >= 1, target: 1, progressKey: 'todayAudioListened' },
+      { id: 'weeklyExplore', nameKey: 'questWeeklyExplore', descKey: 'questWeeklyExploreDesc', type: 'weekly', xp: 50, condition: (p) => p.weeklyVisitedCount >= 5, target: 5, progressKey: 'weeklyVisitedCount' },
+      { id: 'weeklyCategories', nameKey: 'questWeeklyCategories', descKey: 'questWeeklyCategoriesDesc', type: 'weekly', xp: 40, condition: (p) => p.weeklyCategoriesCount >= 3, target: 3, progressKey: 'weeklyCategoriesCount' },
+      { id: 'streak', nameKey: 'questStreak', descKey: 'questStreakDesc', type: 'daily', xp: 20, condition: (p) => p.currentStreak >= 3, target: 3, progressKey: 'currentStreak' },
+    ];
+
+    function getDefaultProfile() {
+      return {
+        username: 'Explorer',
+        xp: 0,
+        level: 1,
+        currentStreak: 0,
+        maxStreak: 0,
+        lastVisitDate: null, // YYYY-MM-DD
+        lastLoginDate: null, // YYYY-MM-DD
+        visitedPlaces: {}, // placeId -> { timestamp, count }
+        visitedCount: 0,
+        categoriesVisited: {}, // category -> count
+        audioGuidesListened: 0,
+        photosViewed: 0,
+        nightDiscoveries: 0,
+        morningDiscoveries: 0,
+        todayVisits: 0,
+        todayAudioListened: 0,
+        weeklyVisitedCount: 0,
+        weeklyCategoriesCount: 0,
+        weeklyStartDate: null, // YYYY-MM-DD (Monday)
+        completedQuests: {}, // questId -> date completed
+        earnedBadges: {}, // badgeId -> timestamp
+      };
+    }
+
+    function loadProfile() {
+      try {
+        const stored = localStorage.getItem(PROFILE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          // Merge with defaults to handle new fields
+          return { ...getDefaultProfile(), ...parsed };
+        }
+      } catch (e) {
+        console.warn('Failed to load profile:', e);
+      }
+      return getDefaultProfile();
+    }
+
+    function saveProfile(profile) {
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      } catch (e) {
+        console.warn('Failed to save profile:', e);
+      }
+    }
+
+    function getXPForLevel(level) {
+      return XP_PER_LEVEL * level * (level + 1) / 2; // Triangular scaling
+    }
+
+    function calculateLevel(xp) {
+      let level = 1;
+      while (getXPForLevel(level) <= xp) level++;
+      return level - 1;
+    }
+
+    function getTodayString() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function getWeekStartString() {
+      const d = new Date();
+      const day = d.getDay(); // 0 = Sunday
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1); // Monday
+      const monday = new Date(d.setDate(diff));
+      return monday.toISOString().split('T')[0];
+    }
+
+    function checkAndUpdateStreak(profile) {
+      const today = getTodayString();
+      const lastLogin = profile.lastLoginDate;
+      
+      if (!lastLogin) {
+        profile.currentStreak = 1;
+        profile.maxStreak = 1;
+      } else if (lastLogin !== today) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = yesterday.toISOString().split('T')[0];
+        
+        if (lastLogin === yesterdayStr) {
+          profile.currentStreak += 1;
+        } else {
+          profile.currentStreak = 1;
+        }
+        profile.maxStreak = Math.max(profile.maxStreak, profile.currentStreak);
+      }
+      profile.lastLoginDate = today;
+    }
+
+    function resetDailyCounters(profile) {
+      const today = getTodayString();
+      if (profile.lastVisitDate !== today) {
+        profile.todayVisits = 0;
+        profile.todayAudioListened = 0;
+        profile.lastVisitDate = today;
+      }
+    }
+
+    function resetWeeklyCounters(profile) {
+      const weekStart = getWeekStartString();
+      if (profile.weeklyStartDate !== weekStart) {
+        profile.weeklyVisitedCount = 0;
+        profile.weeklyCategoriesCount = 0;
+        profile.weeklyStartDate = weekStart;
+      }
+    }
+
+    function checkBadgeProgress(profile) {
+      const newlyEarned = [];
+      BADGES.forEach(badge => {
+        if (!profile.earnedBadges[badge.id] && badge.condition(profile)) {
+          profile.earnedBadges[badge.id] = Date.now();
+          newlyEarned.push(badge.id);
+        }
+      });
+      return newlyEarned;
+    }
+
+    function checkQuestProgress(profile) {
+      const today = getTodayString();
+      const weekStart = getWeekStartString();
+      const newlyCompleted = [];
+      
+      QUESTS.forEach(quest => {
+        const key = `${quest.id}_${quest.type === 'weekly' ? weekStart : today}`;
+        if (!profile.completedQuests[key] && quest.condition(profile)) {
+          profile.completedQuests[key] = Date.now();
+          profile.xp += quest.xp;
+          newlyCompleted.push({ quest, xp: quest.xp });
+        }
+      });
+      return newlyCompleted;
+    }
+
+    function recordVisit(profile, place) {
+      const pid = String(place.id);
+      const now = Date.now();
+      const today = getTodayString();
+      const hour = new Date().getHours();
+      
+      // Update visit record
+      if (!profile.visitedPlaces[pid]) {
+        profile.visitedPlaces[pid] = { timestamp: now, count: 1 };
+        profile.visitedCount += 1;
+      } else {
+        profile.visitedPlaces[pid].count += 1;
+        profile.visitedPlaces[pid].timestamp = now;
+      }
+      
+      // Category tracking
+      const cat = place.category || 'default';
+      profile.categoriesVisited[cat] = (profile.categoriesVisited[cat] || 0) + 1;
+      
+      // Time-based badges
+      if (hour >= 0 && hour < 6) profile.nightDiscoveries += 1;
+      if (hour >= 6 && hour < 9) profile.morningDiscoveries += 1;
+      
+      // Daily/weekly counters
+      profile.todayVisits += 1;
+      profile.weeklyVisitedCount += 1;
+      
+      // Weekly categories (unique categories this week)
+      // We'll track this separately
+    }
+
+    function recordAudioListen(profile) {
+      profile.audioGuidesListened += 1;
+      profile.todayAudioListened += 1;
+    }
+
+    function recordPhotoView(profile) {
+      profile.photosViewed += 1;
+    }
+
+    // Initialize profile state
+    const profileState = loadProfile();
+    checkAndUpdateStreak(profileState);
+    resetDailyCounters(profileState);
+    resetWeeklyCounters(profileState);
+    checkBadgeProgress(profileState);
+    checkQuestProgress(profileState);
+    saveProfile(profileState);
 
     const state = {
       // UI Language (Settings only) - defaults to 'en'
@@ -2483,7 +3121,9 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       xp: 0,
       detailOpenTime: null,
       dwellTimer: null,
-      visitCheckInterval: null
+      visitCheckInterval: null,
+      // Profile
+      profile: profileState
     };
 
     function haversineMeters(lat1, lon1, lat2, lon2) {
@@ -2955,7 +3595,15 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       if (wikiData) {
         document.getElementById('detail-summary').textContent = wikiData.extract;
         if (wikiData.thumb) {
-          imgEl.onload = () => imgEl.classList.add('loaded');
+          imgEl.onload = () => {
+            imgEl.classList.add('loaded');
+            // Record photo view for profile (only once per place per session)
+            if (!imgEl.dataset.photoRecorded) {
+              recordPhotoView(state.profile);
+              saveProfile(state.profile);
+              imgEl.dataset.photoRecorded = 'true';
+            }
+          };
           imgEl.onerror = () => imgEl.classList.remove('loaded');
           imgEl.src = wikiData.thumb;
         }
@@ -3067,6 +3715,14 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       // Register visit on audio guide start
       if (state.selectedPlace) {
         registerVisit(state.selectedPlace.id, 'audio');
+        // Also record in profile
+        recordAudioListen(state.profile);
+        saveProfile(state.profile);
+        checkQuestProgress(state.profile);
+        // Refresh profile if visible
+        if (document.getElementById('screen-profile').classList.contains('active')) {
+          renderProfile();
+        }
       }
       
       const ttsConfig = getTTSConfig();
@@ -3210,6 +3866,11 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       state.selectedPlaceId = null;
       state.selectedPlace = null;
       renderVisiblePins();
+      
+      // Refresh profile if visible (in case of new badges/quests)
+      if (document.getElementById('screen-profile').classList.contains('active')) {
+        renderProfile();
+      }
     }
 
     document.getElementById('btn-close-detail').addEventListener('click', closePlaceDetail);
@@ -3367,6 +4028,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     function applyTranslations() {
       document.getElementById('nav-explore').textContent = t('navExplore');
       document.getElementById('nav-ai').textContent = t('navAi');
+      document.getElementById('nav-profile').textContent = t('navProfile');
       document.getElementById('nav-settings').textContent = t('navSettings');
       document.getElementById('drawer-title-text').textContent = t('nearbyTitle');
       document.getElementById('settings-page-title').textContent = t('settingsTitle');
@@ -3383,6 +4045,15 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       document.getElementById('desc-lang').textContent = t('descLang');
       document.getElementById('ai-page-title').textContent = t('aiTitle');
       document.getElementById('ai-page-sub').textContent = t('aiSub');
+      // Profile
+      document.getElementById('profile-page-title').textContent = t('profileTitle');
+      document.getElementById('profile-page-sub').textContent = t('profileSub');
+      document.getElementById('lbl-badges').textContent = t('lblBadges');
+      document.getElementById('desc-badges').textContent = t('descBadges');
+      document.getElementById('lbl-quests').textContent = t('lblQuests');
+      document.getElementById('desc-quests').textContent = t('descQuests');
+      document.getElementById('lbl-visits').textContent = t('lblVisits');
+      document.getElementById('desc-visits').textContent = t('descVisits');
       // AI Config
       document.getElementById('lbl-ai-config').textContent = t('lblAiConfig');
       document.getElementById('desc-ai-config').textContent = t('descAiConfig');
@@ -3443,6 +4114,146 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       });
     }
 
+    function renderProfile() {
+      const p = state.profile;
+      const level = calculateLevel(p.xp);
+      const currentLevelXP = getXPForLevel(level);
+      const nextLevelXP = getXPForLevel(level + 1);
+      const progress = nextLevelXP > currentLevelXP ? ((p.xp - currentLevelXP) / (nextLevelXP - currentLevelXP)) * 100 : 100;
+
+      // Username & Avatar
+      const usernameEl = document.getElementById('profile-username');
+      const avatarEl = document.getElementById('profile-avatar');
+      if (usernameEl) usernameEl.value = p.username;
+      if (avatarEl) avatarEl.textContent = p.username.charAt(0).toUpperCase();
+
+      // Stats
+      document.getElementById('profile-xp').textContent = p.xp.toLocaleString();
+      document.getElementById('profile-level').textContent = level;
+      document.getElementById('profile-streak').textContent = p.currentStreak;
+      document.getElementById('profile-xp-current').textContent = `${(p.xp - currentLevelXP).toLocaleString()} XP`;
+      document.getElementById('profile-xp-next').textContent = `${(nextLevelXP - currentLevelXP).toLocaleString()} XP`;
+      document.getElementById('profile-xp-bar').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+
+      // Badges
+      const badgesGrid = document.getElementById('badges-grid');
+      if (badgesGrid) {
+        badgesGrid.innerHTML = BADGES.map(badge => {
+          const earned = p.earnedBadges[badge.id];
+          const progress = Math.min(100, (getProgressForBadge(p, badge) / badge.target) * 100);
+          return `
+            <div class="badge-card ${earned ? 'earned' : ''}" style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:14px;padding:12px;text-align:center;transition:all 0.2s var(--ease-luxury);${earned ? 'border-color:var(--accent);background:var(--accent-soft);' : ''}">
+              <div style="font-size:24px;margin-bottom:6px;">${badge.icon}</div>
+              <div style="font-size:12px;font-weight:600;color:${earned ? 'var(--accent)' : 'var(--text-primary)'};margin-bottom:2px;">${t(badge.nameKey)}</div>
+              <div style="font-size:10px;color:var(--text-secondary);margin-bottom:8px;">${t(badge.descKey)}</div>
+              <div style="height:4px;background:var(--border-subtle);border-radius:999px;overflow:hidden;">
+                <div style="width:${progress}%;height:100%;background:${earned ? 'var(--accent)' : 'var(--accent-soft)'};border-radius:999px;transition:width 0.3s;"></div>
+              </div>
+              ${earned ? `<div style="font-size:10px;color:var(--accent);margin-top:4px;font-weight:600;">✓ ${t('xpReward', { xp: 0 })}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Quests
+      const questsList = document.getElementById('quests-list');
+      if (questsList) {
+        const today = getTodayString();
+        const weekStart = getWeekStartString();
+        questsList.innerHTML = QUESTS.map(quest => {
+          const key = `${quest.id}_${quest.type === 'weekly' ? weekStart : today}`;
+          const completed = p.completedQuests[key];
+          const progress = Math.min(100, (p[quest.progressKey] || 0) / quest.target * 100);
+          return `
+            <div class="quest-card" style="background:var(--bg-card);border:1px solid ${completed ? 'var(--border-accent)' : 'var(--border-subtle)'};border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;transition:all 0.2s var(--ease-luxury);${completed ? 'background:var(--accent-soft);' : ''}">
+              <div style="width:40px;height:40px;border-radius:12px;background:${completed ? 'var(--accent)' : 'var(--accent-soft)'};color:${completed ? 'var(--accent-contrast)' : 'var(--accent)'};display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">
+                ${completed ? '✓' : '⏳'}
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;color:${completed ? 'var(--accent)' : 'var(--text-primary)'};">${t(quest.nameKey)}</div>
+                <div style="font-size:11px;color:var(--text-secondary);">${t(quest.descKey)}</div>
+                <div style="height:4px;background:var(--border-subtle);border-radius:999px;overflow:hidden;margin-top:6px;">
+                  <div style="width:${progress}%;height:100%;background:${completed ? 'var(--accent)' : 'var(--accent-soft)'};border-radius:999px;transition:width 0.3s;"></div>
+                </div>
+              </div>
+              <div style="font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;white-space:nowrap;">${t('xpReward', { xp: quest.xp })}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Visits History
+      const visitsList = document.getElementById('visits-list');
+      if (visitsList) {
+        const visitedEntries = Object.entries(p.visitedPlaces)
+          .map(([id, data]) => ({ id, ...data }))
+          .sort((a, b) => b.timestamp - a.timestamp)
+          .slice(0, 20);
+        
+        if (visitedEntries.length === 0) {
+          visitsList.innerHTML = `<div style="text-align:center;padding:16px;color:var(--text-secondary);font-size:13px;">${t('noVisitsYet')}</div>`;
+        } else {
+          visitsList.innerHTML = visitedEntries.map(entry => {
+            const place = state.places.find(pl => String(pl.id) === String(entry.id));
+            if (!place) return '';
+            const date = new Date(entry.timestamp);
+            const today = getTodayString();
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toISOString().split('T')[0];
+            const dateStr = date.toISOString().split('T')[0];
+            let timeLabel = '';
+            if (dateStr === today) timeLabel = t('visitToday');
+            else if (dateStr === yesterdayStr) timeLabel = t('visitYesterday');
+            else {
+              const diffDays = Math.floor((Date.now() - entry.timestamp) / (1000 * 60 * 60 * 24));
+              timeLabel = t('visitDaysAgo', { n: diffDays });
+            }
+            return `
+              <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;cursor:pointer;" data-visit-id="${entry.id}">
+                <div class="place-cat-icon" style="width:36px;height:36px;border-radius:10px;">${getCategorySvg(place.category, 14)}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${place.name}</div>
+                  <div style="font-size:11px;color:var(--text-secondary);">${getCategoryLabel(place.category)} • ${timeLabel}</div>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);flex-shrink:0;">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                </svg>
+              </div>
+            `;
+          }).join('');
+
+          visitsList.querySelectorAll('[data-visit-id]').forEach(item => {
+            item.addEventListener('click', () => {
+              const id = item.getAttribute('data-visit-id');
+              const place = state.places.find(pl => String(pl.id) === String(id));
+              if (place) {
+                // Switch to explore tab and open detail
+                const exploreNav = document.querySelector('.nav-item[data-screen="screen-explore"]');
+                if (exploreNav) exploreNav.click();
+                setTimeout(() => openPlaceDetail(place), 100);
+              }
+            });
+          });
+        }
+      }
+    }
+
+    function getProgressForBadge(profile, badge) {
+      switch (badge.id) {
+        case 'explorer': return profile.visitedCount;
+        case 'historian': return profile.visitedCount;
+        case 'collector': return Object.keys(profile.categoriesVisited).length;
+        case 'streakMaster': return profile.maxStreak;
+        case 'listener': return profile.audioGuidesListened;
+        case 'photographer': return profile.photosViewed;
+        case 'nightOwl': return profile.nightDiscoveries;
+        case 'earlyBird': return profile.morningDiscoveries;
+        case 'centurion': return profile.visitedCount;
+        default: return 0;
+      }
+    }
+
     // ============================================================
     // USER PREFERENCES (localStorage) - UI Language, TTS, Radius, Theme, Battery, Demo
     // ============================================================
@@ -3495,6 +4306,44 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       state.xp += XP_PER_VISIT;
       saveVisits();
       showVisitNotification(reason);
+
+      // Also update profile
+      const place = state.places.find(p => String(p.id) === String(pid));
+      if (place) {
+        recordVisit(state.profile, place);
+        checkAndUpdateStreak(state.profile);
+        resetDailyCounters(state.profile);
+        resetWeeklyCounters(state.profile);
+        const newBadges = checkBadgeProgress(state.profile);
+        const newQuests = checkQuestProgress(state.profile);
+        saveProfile(state.profile);
+        
+        // Show notifications for new badges/quests
+        if (newBadges.length > 0) {
+          newBadges.forEach(badgeId => {
+            const badge = BADGES.find(b => b.id === badgeId);
+            if (badge) showBadgeNotification(badge);
+          });
+        }
+        if (newQuests.length > 0) {
+          newQuests.forEach(({ quest, xp }) => {
+            showQuestNotification(quest, xp);
+          });
+        }
+        
+        // Check for level up
+        const newLevel = calculateLevel(state.profile.xp);
+        if (newLevel > (state.profile.level || 1)) {
+          state.profile.level = newLevel;
+          saveProfile(state.profile);
+          showLevelUpNotification(newLevel);
+        }
+        
+        // Refresh profile screen if visible
+        if (document.getElementById('screen-profile').classList.contains('active')) {
+          renderProfile();
+        }
+      }
       return true;
     }
 
@@ -3533,10 +4382,10 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       }
 
       const reasonText = {
-        proximity: 'Yakınlık ziyareti',
-        dwell: 'Detay inceleme',
-        audio: 'Sesli rehber',
-        demo: 'Demo modu'
+        proximity: t('visitProximity') || 'Yakınlık ziyareti',
+        dwell: t('visitDwell') || 'Detay inceleme',
+        audio: t('visitAudio') || 'Sesli rehber',
+        demo: t('visitDemo') || 'Demo modu'
       }[reason] || 'Ziyaret kaydedildi';
 
       document.getElementById('visit-notif-text').textContent = reasonText;
@@ -3553,6 +4402,146 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         notif.style.opacity = '0';
         notif.style.transform = 'translateX(-50%) translateY(100px)';
       }, 3000);
+    }
+
+    function showBadgeNotification(badge) {
+      let notif = document.getElementById('badge-notification');
+      if (!notif) {
+        notif = document.createElement('div');
+        notif.id = 'badge-notification';
+        notif.style.cssText = `
+          position: fixed;
+          bottom: 100px;
+          left: 50%;
+          transform: translateX(-50%) translateY(100px);
+          background: var(--bg-surface);
+          border: 1px solid var(--accent);
+          border-radius: 14px;
+          padding: 14px 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          box-shadow: var(--shadow-elevated);
+          z-index: 2000;
+          opacity: 0;
+          transition: transform 0.3s var(--ease-luxury), opacity 0.3s var(--ease-luxury);
+          pointer-events: none;
+        `;
+        notif.innerHTML = `
+          <div style="font-size:28px;"></div>
+          <div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Yeni Rozet!</div>
+            <div id="badge-notif-name" style="font-weight:600;color:var(--text-primary);"></div>
+          </div>
+        `;
+        document.getElementById('app-shell').appendChild(notif);
+      }
+
+      notif.querySelector('div:first-child').textContent = badge.icon;
+      document.getElementById('badge-notif-name').textContent = t(badge.nameKey);
+
+      requestAnimationFrame(() => {
+        notif.style.opacity = '1';
+        notif.style.transform = 'translateX(-50%) translateY(0)';
+      });
+
+      setTimeout(() => {
+        notif.style.opacity = '0';
+        notif.style.transform = 'translateX(-50%) translateY(100px)';
+      }, 4000);
+    }
+
+    function showQuestNotification(quest, xp) {
+      let notif = document.getElementById('quest-notification');
+      if (!notif) {
+        notif = document.createElement('div');
+        notif.id = 'quest-notification';
+        notif.style.cssText = `
+          position: fixed;
+          bottom: 100px;
+          left: 50%;
+          transform: translateX(-50%) translateY(100px);
+          background: var(--bg-surface);
+          border: 1px solid var(--accent);
+          border-radius: 14px;
+          padding: 14px 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          box-shadow: var(--shadow-elevated);
+          z-index: 2000;
+          opacity: 0;
+          transition: transform 0.3s var(--ease-luxury), opacity 0.3s var(--ease-luxury);
+          pointer-events: none;
+        `;
+        notif.innerHTML = `
+          <div style="font-size:24px;">🎯</div>
+          <div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Görev Tamamlandı!</div>
+            <div id="quest-notif-name" style="font-weight:600;color:var(--text-primary);"></div>
+          </div>
+          <div id="quest-notif-xp" style="font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;"></div>
+        `;
+        document.getElementById('app-shell').appendChild(notif);
+      }
+
+      document.getElementById('quest-notif-name').textContent = t(quest.nameKey);
+      document.getElementById('quest-notif-xp').textContent = `+${xp} XP`;
+
+      requestAnimationFrame(() => {
+        notif.style.opacity = '1';
+        notif.style.transform = 'translateX(-50%) translateY(0)';
+      });
+
+      setTimeout(() => {
+        notif.style.opacity = '0';
+        notif.style.transform = 'translateX(-50%) translateY(100px)';
+      }, 4000);
+    }
+
+    function showLevelUpNotification(level) {
+      let notif = document.getElementById('levelup-notification');
+      if (!notif) {
+        notif = document.createElement('div');
+        notif.id = 'levelup-notification';
+        notif.style.cssText = `
+          position: fixed;
+          bottom: 100px;
+          left: 50%;
+          transform: translateX(-50%) translateY(100px);
+          background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+          border-radius: 16px;
+          padding: 16px 24px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          box-shadow: 0 10px 40px var(--accent-glow);
+          z-index: 2000;
+          opacity: 0;
+          transition: transform 0.4s var(--ease-luxury), opacity 0.4s var(--ease-luxury);
+          pointer-events: none;
+        `;
+        notif.innerHTML = `
+          <div style="font-size:32px;">⭐</div>
+          <div>
+            <div style="font-size:11px;color:var(--accent-contrast);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;opacity:0.9;">Seviye Atladın!</div>
+            <div id="levelup-notif-level" style="font-size:20px;font-weight:700;color:var(--accent-contrast);"></div>
+          </div>
+        `;
+        document.getElementById('app-shell').appendChild(notif);
+      }
+
+      document.getElementById('levelup-notif-level').textContent = t('levelUp', { level });
+
+      requestAnimationFrame(() => {
+        notif.style.opacity = '1';
+        notif.style.transform = 'translateX(-50%) translateY(0)';
+      });
+
+      setTimeout(() => {
+        notif.style.opacity = '0';
+        notif.style.transform = 'translateX(-50%) translateY(100px)';
+      }, 5000);
     }
 
     function checkProximityVisits() {
@@ -4042,6 +5031,9 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         if (targetScreen === 'screen-explore') {
           setTimeout(() => map.invalidateSize(), 60);
         }
+        if (targetScreen === 'screen-profile') {
+          renderProfile();
+        }
       });
     });
 
@@ -4129,6 +5121,61 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       updateAIContextBar();
     }
 
+    // Username edit functionality
+    let usernameEditing = false;
+    function initUsernameEdit() {
+      const usernameInput = document.getElementById('profile-username');
+      const editBtn = document.getElementById('btn-edit-username');
+      if (!usernameInput || !editBtn) return;
+
+      editBtn.addEventListener('click', () => {
+        if (!usernameEditing) {
+          usernameEditing = true;
+          usernameInput.readOnly = false;
+          usernameInput.focus();
+          usernameInput.style.background = 'var(--bg-surface-solid)';
+          usernameInput.style.border = '1px solid var(--accent)';
+          editBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+          editBtn.title = t('saveUsername');
+          editBtn.setAttribute('aria-label', t('saveUsername'));
+        } else {
+          const newUsername = usernameInput.value.trim();
+          if (newUsername.length < 2) {
+            alert(t('usernameTooShort'));
+            return;
+          }
+          // Check if username is taken (simple local check)
+          // In a real app, this would check against a server
+          state.profile.username = newUsername;
+          saveProfile(state.profile);
+          usernameEditing = false;
+          usernameInput.readOnly = true;
+          usernameInput.style.background = 'transparent';
+          usernameInput.style.border = 'none';
+          editBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`;
+          editBtn.title = t('editUsername');
+          editBtn.setAttribute('aria-label', t('editUsername'));
+          document.getElementById('profile-avatar').textContent = newUsername.charAt(0).toUpperCase();
+        }
+      });
+
+      usernameInput.addEventListener('blur', () => {
+        if (usernameEditing) {
+          editBtn.click();
+        }
+      });
+
+      usernameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && usernameEditing) {
+          editBtn.click();
+        }
+        if (e.key === 'Escape' && usernameEditing) {
+          usernameInput.value = state.profile.username;
+          editBtn.click();
+        }
+      });
+    }
+
     // Load preferences first, then initialize UI
     loadPrefs();
     loadVisits();
@@ -4136,12 +5183,14 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     initAIConfigUI();
     initAIChat();
     initSearchBar();
+    initUsernameEdit();
 
     syncZoomClass();
     renderSettingsChips();
     applyTranslations();
     renderVisiblePins();
     renderNearbyList();
+    renderProfile();
     startLocationTracking();
     startVisitCheckInterval();
   </script>
