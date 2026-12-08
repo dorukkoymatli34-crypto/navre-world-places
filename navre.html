@@ -2691,6 +2691,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           // Re-generate guide for new language (will use cache if available)
           updateAudioScriptDisplay(state.selectedPlace);
         }
+        persistPrefs();
       };
 
       // Populate speech rate selector
@@ -2712,6 +2713,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
             stopSpeech();
             speakText(text);
           }
+          persistPrefs();
         };
       }
     }
@@ -3226,6 +3228,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           radiusCircle.setRadius(state.radiusKm * 1000);
           renderSettingsChips();
           renderNearbyList();
+          persistPrefs();
         });
       });
 
@@ -3244,8 +3247,49 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           renderSettingsChips();
           renderNearbyList();
           refreshOpenDetailLanguage();
+          persistPrefs();
         });
       });
+    }
+
+    // ============================================================
+    // USER PREFERENCES (localStorage) - UI Language, TTS, Radius, Theme, Battery, Demo
+    // ============================================================
+    const PREFS_KEY = 'navre_prefs_v1';
+
+    function persistPrefs() {
+      const prefs = {
+        uiLang: state.uiLang,
+        ttsLang: state.ttsLang,
+        ttsRate: state.ttsRate,
+        radiusKm: state.radiusKm,
+        lightMode: state.lightMode,
+        batterySaver: state.batterySaver,
+        demoSafety: state.demoSafety
+      };
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      } catch (e) {
+        console.warn('Failed to save preferences:', e);
+      }
+    }
+
+    function loadPrefs() {
+      try {
+        const stored = localStorage.getItem(PREFS_KEY);
+        if (stored) {
+          const prefs = JSON.parse(stored);
+          if (prefs.uiLang) state.uiLang = prefs.uiLang;
+          if (prefs.ttsLang) state.ttsLang = prefs.ttsLang;
+          if (typeof prefs.ttsRate === 'number') state.ttsRate = prefs.ttsRate;
+          if (typeof prefs.radiusKm === 'number') state.radiusKm = prefs.radiusKm;
+          if (typeof prefs.lightMode === 'boolean') state.lightMode = prefs.lightMode;
+          if (typeof prefs.batterySaver === 'boolean') state.batterySaver = prefs.batterySaver;
+          if (typeof prefs.demoSafety === 'boolean') state.demoSafety = prefs.demoSafety;
+        }
+      } catch (e) {
+        console.warn('Failed to load preferences:', e);
+      }
     }
 
     // ============================================================
@@ -3597,6 +3641,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       tileLayer.setUrl(state.lightMode ? TILE_LIGHT : TILE_DARK);
       const accentColor = state.lightMode ? '#1E3A5F' : '#E5A93C';
       radiusCircle.setStyle({ color: accentColor, fillColor: accentColor });
+      persistPrefs();
     });
 
     const toggleBattery = document.getElementById('toggle-battery');
@@ -3609,6 +3654,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       quickBatteryBtn.classList.toggle('battery-active', enabled);
       document.body.classList.toggle('battery-saver', enabled);
       startLocationTracking();
+      persistPrefs();
     }
 
     toggleBattery.addEventListener('click', () => setBatterySaver(!state.batterySaver));
@@ -3619,6 +3665,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       state.demoSafety = !state.demoSafety;
       toggleDemo.classList.toggle('on', state.demoSafety);
       toggleDemo.setAttribute('aria-checked', String(state.demoSafety));
+      persistPrefs();
     });
 
     const navPill = document.getElementById('nav-pill');
@@ -3712,7 +3759,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       updateAIContextBar();
     }
 
-    // Load caches and initialize UI
+    // Load preferences first, then initialize UI
+    loadPrefs();
     loadAudioScriptCache();
     initAIConfigUI();
     initAIChat();
