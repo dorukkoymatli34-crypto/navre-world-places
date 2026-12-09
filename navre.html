@@ -10,44 +10,44 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <style>
     :root {
-      --bg-base: #0B0D12;
-      --bg-surface: rgba(18, 22, 31, 0.86);
-      --bg-surface-solid: #131722;
-      --bg-card: rgba(255, 255, 255, 0.045);
-      --bg-card-hover: rgba(255, 255, 255, 0.085);
-      --border-subtle: rgba(255, 255, 255, 0.10);
-      --border-accent: rgba(229, 169, 60, 0.45);
-      --text-primary: #F5F7FA;
-      --text-secondary: #9AA4B5;
-      --accent: #E5A93C;
-      --accent-soft: rgba(229, 169, 60, 0.16);
-      --accent-glow: rgba(229, 169, 60, 0.38);
-      --accent-contrast: #0B0D12;
+      --bg-base: #0A0C10;
+      --bg-surface: rgba(14, 18, 26, 0.92);
+      --bg-surface-solid: #0F131A;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --bg-card-hover: rgba(255, 255, 255, 0.09);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-accent: rgba(229, 169, 60, 0.55);
+      --text-primary: #F8FAFC;
+      --text-secondary: #A0AEC0;
+      --accent: #E8B040;
+      --accent-soft: rgba(232, 176, 64, 0.18);
+      --accent-glow: rgba(232, 176, 64, 0.42);
+      --accent-contrast: #0A0C10;
       --user-dot: #3B82F6;
-      --user-pulse: rgba(59, 130, 246, 0.45);
-      --shadow-elevated: 0 18px 48px rgba(0, 0, 0, 0.55);
-      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --user-pulse: rgba(59, 130, 246, 0.5);
+      --shadow-elevated: 0 20px 56px rgba(0, 0, 0, 0.6);
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
       --safe-top: env(safe-area-inset-top, 16px);
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
 
     body.light-mode {
-      --bg-base: #F6F4EF;
-      --bg-surface: rgba(250, 248, 243, 0.88);
-      --bg-surface-solid: #FAF8F3;
-      --bg-card: rgba(30, 58, 95, 0.045);
-      --bg-card-hover: rgba(30, 58, 95, 0.085);
-      --border-subtle: rgba(30, 58, 95, 0.12);
-      --border-accent: rgba(30, 58, 95, 0.38);
-      --text-primary: #141B29;
-      --text-secondary: #4B566B;
-      --accent: #1E3A5F;
-      --accent-soft: rgba(30, 58, 95, 0.12);
-      --accent-glow: rgba(30, 58, 95, 0.28);
-      --accent-contrast: #FAF8F3;
-      --user-dot: #1E3A5F;
-      --user-pulse: rgba(30, 58, 95, 0.35);
-      --shadow-elevated: 0 18px 44px rgba(20, 27, 41, 0.14);
+      --bg-base: #F8F6F0;
+      --bg-surface: rgba(252, 250, 246, 0.94);
+      --bg-surface-solid: #FDFBF5;
+      --bg-card: rgba(20, 40, 65, 0.055);
+      --bg-card-hover: rgba(20, 40, 65, 0.095);
+      --border-subtle: rgba(20, 40, 65, 0.14);
+      --border-accent: rgba(20, 40, 65, 0.42);
+      --text-primary: #0F172A;
+      --text-secondary: #3D4A5E;
+      --accent: #1A3558;
+      --accent-soft: rgba(26, 53, 88, 0.14);
+      --accent-glow: rgba(26, 53, 88, 0.32);
+      --accent-contrast: #FDFBF5;
+      --user-dot: #1A3558;
+      --user-pulse: rgba(26, 53, 88, 0.4);
+      --shadow-elevated: 0 20px 52px rgba(15, 23, 42, 0.16);
     }
 
     * {
@@ -93,8 +93,8 @@
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(6px);
-      transition: opacity 0.26s var(--ease-luxury), transform 0.26s var(--ease-luxury);
+      transform: translateY(8px);
+      transition: opacity 0.28s var(--ease-luxury), transform 0.28s var(--ease-luxury);
     }
 
     .screen.active {
@@ -179,11 +179,18 @@
       justify-content: center;
       color: var(--text-primary);
       cursor: pointer;
-      transition: transform 0.2s var(--ease-luxury), background-color 0.25s var(--ease-luxury);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s var(--ease-luxury), background-color 0.25s var(--ease-luxury), border-color 0.25s var(--ease-luxury), color 0.25s var(--ease-luxury);
     }
 
     .icon-btn:active {
       transform: scale(0.92);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
     }
 
     .icon-btn.battery-active {
@@ -287,7 +294,7 @@
       flex-direction: column;
       padding-bottom: calc(82px + var(--safe-bottom));
       transform: translateY(58%);
-      transition: transform 0.36s var(--ease-luxury), background-color 0.3s var(--ease-luxury);
+      transition: transform 0.38s var(--ease-luxury), background-color 0.3s var(--ease-luxury);
       will-change: transform;
     }
 
@@ -353,17 +360,21 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
-      animation: fadeSlideUp 0.24s var(--ease-luxury) both;
-      transition: transform 0.18s var(--ease-luxury), background-color 0.2s var(--ease-luxury);
+      animation: fadeSlideUp 0.26s var(--ease-luxury) both;
+      transition: transform 0.18s var(--ease-luxury), background-color 0.2s var(--ease-luxury), border-color 0.2s var(--ease-luxury);
     }
 
     .place-row:active {
-      transform: scale(0.982);
+      transform: scale(0.98);
       background: var(--bg-card-hover);
     }
 
+    .place-row:hover {
+      border-color: var(--border-accent);
+    }
+
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -443,9 +454,9 @@
       border-radius: 28px 28px 0 0;
       background: var(--bg-surface-solid);
       border-top: 1px solid var(--border-subtle);
-      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 -24px 64px rgba(0, 0, 0, 0.58);
       transform: translateY(105%);
-      transition: transform 0.34s var(--ease-luxury), background-color 0.3s var(--ease-luxury);
+      transition: transform 0.36s var(--ease-luxury), background-color 0.3s var(--ease-luxury);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -471,11 +482,13 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(90deg, 
-        rgba(255,255,255,0.03) 25%, 
-        rgba(255,255,255,0.08) 50%, 
-        rgba(255,255,255,0.03) 75%);
+        transparent 0%, 
+        rgba(255,255,255,0.06) 40%, 
+        rgba(255,255,255,0.12) 50%, 
+        rgba(255,255,255,0.06) 60%, 
+        transparent 100%);
       background-size: 200% 100%;
-      animation: shimmer 1.5s infinite;
+      animation: shimmer 1.8s ease-in-out infinite;
       z-index: 1;
       pointer-events: none;
     }
@@ -487,28 +500,30 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 0.45s var(--ease-luxury);
+      transition: opacity 0.5s var(--ease-luxury);
     }
 
     .detail-hero img.loaded {
       opacity: 1;
     }
 
-    .detail-hero img.loaded + .detail-hero::before,
     .detail-hero:has(img.loaded)::before {
       display: none;
     }
 
     @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+      0% { background-position: 200% 0; opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { background-position: -200% 0; opacity: 0.6; }
     }
 
     body.light-mode .detail-hero::before {
       background: linear-gradient(90deg, 
-        rgba(0,0,0,0.02) 25%, 
-        rgba(0,0,0,0.06) 50%, 
-        rgba(0,0,0,0.02) 75%);
+        transparent 0%, 
+        rgba(0,0,0,0.03) 40%, 
+        rgba(0,0,0,0.07) 50%, 
+        rgba(0,0,0,0.03) 60%, 
+        transparent 100%);
       background-size: 200% 100%;
     }
 
@@ -637,7 +652,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      transition: all 0.2s var(--ease-luxury);
+      transition: all 0.22s var(--ease-luxury);
       flex-shrink: 0;
     }
 
@@ -645,11 +660,12 @@
     .audio-btn:focus-visible {
       background: var(--bg-card-hover);
       border-color: var(--accent);
+      color: var(--accent);
       outline: none;
     }
 
     .audio-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .audio-btn:disabled {
@@ -822,12 +838,28 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s var(--ease-luxury);
+    }
+
+    .guide-retry-btn:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .guide-retry-btn:active {
+      transform: scale(0.97);
     }
 
     .guide-retry-btn.secondary {
       border-color: var(--border-subtle);
       background: var(--bg-surface-solid);
       color: var(--text-primary);
+    }
+
+    .guide-retry-btn.secondary:hover {
+      background: var(--bg-card);
+      border-color: var(--border-accent);
+      color: var(--accent);
     }
 
     .page-container {
@@ -887,7 +919,12 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s var(--ease-luxury);
+      transition: all 0.22s var(--ease-luxury);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
     }
 
     .chip-btn.active {
@@ -911,7 +948,7 @@
       background: var(--border-subtle);
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.25s var(--ease-luxury);
+      transition: background-color 0.28s var(--ease-luxury);
     }
 
     .switch.on {
@@ -926,8 +963,8 @@
       height: 22px;
       border-radius: 50%;
       background: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      transition: transform 0.25s var(--ease-luxury);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      transition: transform 0.28s var(--ease-luxury);
     }
 
     .switch.on .switch-knob {
@@ -976,11 +1013,15 @@
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: color 0.22s var(--ease-luxury);
+      transition: color 0.24s var(--ease-luxury);
     }
 
     .nav-item.active {
       color: var(--accent);
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
     }
 
     .ai-shell {
@@ -1135,12 +1176,13 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s var(--ease-luxury);
+      transition: all 0.22s var(--ease-luxury);
     }
 
     .ai-chip:hover {
       border-color: var(--accent);
       color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .ai-composer {
@@ -1183,7 +1225,15 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.18s var(--ease-luxury), opacity 0.18s;
+      transition: transform 0.2s var(--ease-luxury), opacity 0.2s var(--ease-luxury), background-color 0.2s var(--ease-luxury);
+    }
+
+    .ai-send-btn:hover:not(:disabled) {
+      transform: scale(1.05);
+    }
+
+    .ai-send-btn:active:not(:disabled) {
+      transform: scale(0.95);
     }
 
     .ai-send-btn:disabled {
@@ -1642,10 +1692,11 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     // ============================================================
-    // SEARCH BAR FUNCTIONALITY
+    // SEARCH BAR FUNCTIONALITY (Optimized with Debounce)
     // ============================================================
     let searchDebounceTimer = null;
     let searchResultsVisible = false;
+    let searchAbortController = null;
 
     function initSearchBar() {
       const searchInput = document.getElementById('search-input');
@@ -1730,11 +1781,12 @@
         searchResultsVisible = false;
       }
 
+      // Debounced search with 150ms delay
       searchInput.addEventListener('input', (e) => {
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = setTimeout(() => {
           renderResults(e.target.value);
-        }, 120);
+        }, 150);
       });
 
       searchInput.addEventListener('focus', () => {
@@ -1750,12 +1802,12 @@
         searchInput.focus();
       });
 
-      // Close on click outside
+      // Close on click outside (single delegated listener)
       document.addEventListener('pointerdown', (e) => {
         if (searchResultsVisible && !searchWrap.contains(e.target)) {
           closeSearchResults();
         }
-      });
+      }, { passive: true });
 
       // Close on Escape
       document.addEventListener('keydown', (e) => {
@@ -3206,43 +3258,108 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       document.body.classList.toggle('zoom-far', map.getZoom() <= 13);
     }
 
+    // Pin rendering with object pooling for performance
+    const pinMarkerPool = new Map(); // placeId -> marker
+
     function renderVisiblePins() {
-      markersLayer.clearLayers();
       const bounds = map.getBounds().pad(0.15);
-      const visible = state.places
+      const visiblePlaces = state.places
         .filter(p => bounds.contains([p.lat, p.lon]))
         .slice(0, MAX_VISIBLE_PINS);
 
-      visible.forEach(place => {
-        const isSelected = place.id === state.selectedPlaceId;
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="historic-pin ${isSelected ? 'selected' : ''}" data-pin-id="${place.id}">${getCategorySvg(place.category, 14)}</div>`,
-          iconSize: [32, 32],
-          iconAnchor: [16, 32]
-        });
+      const visibleIds = new Set(visiblePlaces.map(p => p.id));
 
-        const marker = L.marker([place.lat, place.lon], { icon }).addTo(markersLayer);
-        marker.on('click', () => openPlaceDetail(place));
+      // Remove markers no longer visible
+      for (const [id, marker] of pinMarkerPool.entries()) {
+        if (!visibleIds.has(id)) {
+          markersLayer.removeLayer(marker);
+          pinMarkerPool.delete(id);
+        }
+      }
+
+      // Add or update visible markers
+      visiblePlaces.forEach(place => {
+        const isSelected = place.id === state.selectedPlaceId;
+        let marker = pinMarkerPool.get(place.id);
+
+        if (marker) {
+          // Update existing marker
+          const pinEl = marker.getElement();
+          if (pinEl) {
+            pinEl.className = `historic-pin ${isSelected ? 'selected' : ''}`;
+            pinEl.dataset.pinId = place.id;
+            pinEl.innerHTML = getCategorySvg(place.category, 14);
+          }
+          // Update position if needed
+          marker.setLatLng([place.lat, place.lon]);
+        } else {
+          // Create new marker
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="historic-pin ${isSelected ? 'selected' : ''}" data-pin-id="${place.id}">${getCategorySvg(place.category, 14)}</div>`,
+            iconSize: [32, 32],
+            iconAnchor: [16, 32]
+          });
+
+          marker = L.marker([place.lat, place.lon], { icon }).addTo(markersLayer);
+          marker.on('click', () => openPlaceDetail(place));
+          pinMarkerPool.set(place.id, marker);
+        }
+
+        // Ensure selected pin is on top
+        if (isSelected) {
+          marker.setZIndexOffset(1000);
+        } else {
+          marker.setZIndexOffset(0);
+        }
       });
     }
 
-    map.on('moveend zoomend', () => {
-      syncZoomClass();
-      renderVisiblePins();
-    });
+    // Debounced map event handler
+    let mapRenderTimer = null;
+    function scheduleMapRender() {
+      if (mapRenderTimer) return;
+      mapRenderTimer = requestAnimationFrame(() => {
+        syncZoomClass();
+        renderVisiblePins();
+        mapRenderTimer = null;
+      });
+    }
 
-    function renderNearbyList() {
-      const listEl = document.getElementById('nearby-list');
+    map.on('moveend zoomend', scheduleMapRender);
+
+    // Cached nearby places computation
+    let nearbyCache = { places: [], radius: 0, userLoc: null, timestamp: 0 };
+    const NEARBY_CACHE_TTL = 2000; // 2 seconds
+
+    function computeNearbyPlaces() {
+      const now = Date.now();
       const maxMeters = state.radiusKm * 1000;
+      const userLoc = state.userLocation;
+
+      // Check cache validity
+      if (nearbyCache.timestamp + NEARBY_CACHE_TTL > now &&
+          nearbyCache.radius === state.radiusKm &&
+          nearbyCache.userLoc &&
+          haversineMeters(userLoc.lat, userLoc.lon, nearbyCache.userLoc.lat, nearbyCache.userLoc.lon) < 50) {
+        return nearbyCache.places;
+      }
 
       const nearby = state.places
         .map(p => ({
           ...p,
-          distance: haversineMeters(state.userLocation.lat, state.userLocation.lon, p.lat, p.lon)
+          distance: haversineMeters(userLoc.lat, userLoc.lon, p.lat, p.lon)
         }))
         .filter(p => p.distance <= maxMeters)
         .sort((a, b) => a.distance - b.distance);
+
+      nearbyCache = { places: nearby, radius: state.radiusKm, userLoc: { ...userLoc }, timestamp: now };
+      return nearby;
+    }
+
+    function renderNearbyList() {
+      const listEl = document.getElementById('nearby-list');
+      const nearby = computeNearbyPlaces();
 
       document.getElementById('drawer-count-badge').textContent = t('placesFound', { n: nearby.length });
 
@@ -3251,24 +3368,39 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         return;
       }
 
-      listEl.innerHTML = nearby.slice(0, 150).map((place, index) => `
-        <div class="place-row" style="animation-delay:${state.batterySaver ? 0 : Math.min(index * 18, 220)}ms" data-place-id="${place.id}">
+      // Use DocumentFragment for better performance
+      const fragment = document.createDocumentFragment();
+      const maxItems = Math.min(nearby.length, 150);
+
+      for (let i = 0; i < maxItems; i++) {
+        const place = nearby[i];
+        const row = document.createElement('div');
+        row.className = 'place-row';
+        row.dataset.placeId = place.id;
+        row.style.animationDelay = `${state.batterySaver ? 0 : Math.min(i * 18, 220)}ms`;
+        row.innerHTML = `
           <div class="place-cat-icon">${getCategorySvg(place.category, 18)}</div>
           <div class="place-info">
             <div class="place-name">${place.name}</div>
             <div class="place-sub">${getCategoryLabel(place.category)}</div>
           </div>
           <div class="place-distance">${formatDistance(place.distance)}</div>
-        </div>
-      `).join('');
+        `;
+        fragment.appendChild(row);
+      }
 
-      listEl.querySelectorAll('.place-row').forEach(row => {
-        row.addEventListener('click', () => {
-          const id = row.getAttribute('data-place-id');
+      listEl.innerHTML = '';
+      listEl.appendChild(fragment);
+
+      // Single delegated click handler
+      listEl.onclick = (e) => {
+        const row = e.target.closest('.place-row');
+        if (row) {
+          const id = row.dataset.placeId;
           const found = nearby.find(p => String(p.id) === String(id));
           if (found) openPlaceDetail(found);
-        });
-      });
+        }
+      };
     }
 
     const detailSheet = document.getElementById('place-detail-sheet');
@@ -3309,18 +3441,25 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       const dist = haversineMeters(state.userLocation.lat, state.userLocation.lon, place.lat, place.lon);
       const voiceMeta = VOICE_CONFIG[state.ttsLang] || VOICE_CONFIG.en;
 
-      document.getElementById('detail-cat-badge').textContent = catLabel;
-      document.getElementById('detail-dist-badge').textContent = formatDistance(dist);
-      document.getElementById('detail-voice-badge').textContent = voiceMeta.shortVoice;
-      document.getElementById('detail-fallback-label').textContent = catLabel;
-      document.getElementById('detail-title').textContent = place.name;
+      // Batch DOM updates
+      const updates = [
+        { id: 'detail-cat-badge', text: catLabel },
+        { id: 'detail-dist-badge', text: formatDistance(dist) },
+        { id: 'detail-voice-badge', text: voiceMeta.shortVoice },
+        { id: 'detail-fallback-label', text: catLabel },
+        { id: 'detail-title', text: place.name }
+      ];
+      updates.forEach(u => {
+        const el = document.getElementById(u.id);
+        if (el) el.textContent = u.text;
+      });
 
       const wikiData = await fetchWikiOnDemand(place);
       if (state.selectedPlaceId !== place.id) return;
-      if (wikiData) {
-        document.getElementById('detail-summary').textContent = wikiData.extract;
-      } else {
-        document.getElementById('detail-summary').textContent = t('noWikiFallback', { type: catLabel });
+
+      const summaryEl = document.getElementById('detail-summary');
+      if (summaryEl) {
+        summaryEl.textContent = wikiData?.extract || t('noWikiFallback', { type: catLabel });
       }
 
       // Update audio script display (handles on-demand generation)
@@ -3541,7 +3680,6 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       
       state.selectedPlaceId = place.id;
       state.selectedPlace = place;
-      // Set AI context to this place (no location requirement)
       state.aiContextPlace = place;
       renderVisiblePins();
 
@@ -3554,26 +3692,36 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       const catLabel = getCategoryLabel(place.category);
       const voiceMeta = VOICE_CONFIG[state.ttsLang] || VOICE_CONFIG.en;
 
-      document.getElementById('detail-cat-badge').textContent = catLabel;
-      document.getElementById('detail-dist-badge').textContent = formatDistance(dist);
-      document.getElementById('detail-voice-badge').textContent = voiceMeta.shortVoice;
-      document.getElementById('detail-title').textContent = place.name;
-      document.getElementById('detail-summary').textContent = t('loadingWiki');
+      // Batch initial DOM updates
+      const initialUpdates = [
+        { id: 'detail-cat-badge', text: catLabel },
+        { id: 'detail-dist-badge', text: formatDistance(dist) },
+        { id: 'detail-voice-badge', text: voiceMeta.shortVoice },
+        { id: 'detail-title', text: place.name },
+        { id: 'detail-summary', text: t('loadingWiki') },
+        { id: 'detail-fallback-label', text: catLabel }
+      ];
+      initialUpdates.forEach(u => {
+        const el = document.getElementById(u.id);
+        if (el) el.textContent = u.text;
+      });
 
       document.getElementById('detail-fallback-icon').innerHTML = getCategorySvg(place.category, 32);
-      document.getElementById('detail-fallback-label').textContent = catLabel;
 
       const imgEl = document.getElementById('detail-img');
       imgEl.classList.remove('loaded');
       imgEl.removeAttribute('src');
+      delete imgEl.dataset.photoRecorded;
 
       // Reset audio controls
       const playBtn = document.getElementById('audio-play');
       const pauseBtn = document.getElementById('audio-pause');
-      playBtn.style.display = 'flex';
-      pauseBtn.style.display = 'none';
-      playBtn.classList.remove('playing');
-      pauseBtn.classList.remove('playing');
+      if (playBtn && pauseBtn) {
+        playBtn.style.display = 'flex';
+        pauseBtn.style.display = 'none';
+        playBtn.classList.remove('playing');
+        pauseBtn.classList.remove('playing');
+      }
 
       detailBackdrop.classList.add('open');
       detailSheet.classList.add('open');
@@ -3593,11 +3741,12 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       if (state.selectedPlaceId !== place.id) return;
 
       if (wikiData) {
-        document.getElementById('detail-summary').textContent = wikiData.extract;
+        const summaryEl = document.getElementById('detail-summary');
+        if (summaryEl) summaryEl.textContent = wikiData.extract;
+        
         if (wikiData.thumb) {
           imgEl.onload = () => {
             imgEl.classList.add('loaded');
-            // Record photo view for profile (only once per place per session)
             if (!imgEl.dataset.photoRecorded) {
               recordPhotoView(state.profile);
               saveProfile(state.profile);
@@ -3608,7 +3757,8 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           imgEl.src = wikiData.thumb;
         }
       } else {
-        document.getElementById('detail-summary').textContent = t('noWikiFallback', { type: catLabel });
+        const summaryEl = document.getElementById('detail-summary');
+        if (summaryEl) summaryEl.textContent = t('noWikiFallback', { type: catLabel });
       }
 
       // Update audio script display
@@ -3981,6 +4131,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
 
     let geoWatchId = null;
 
+    let positionUpdateTimer = null;
     function updateUserPosition(lat, lon, centerMap = false) {
       state.userLocation = { lat, lon };
       userMarker.setLatLng([lat, lon]);
@@ -3988,7 +4139,10 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       if (centerMap) {
         map.flyTo([lat, lon], 14, { duration: 0.55 });
       }
-      renderNearbyList();
+      
+      // Debounce nearby list render
+      if (positionUpdateTimer) clearTimeout(positionUpdateTimer);
+      positionUpdateTimer = setTimeout(renderNearbyList, 50);
     }
 
     function startLocationTracking() {
@@ -4623,11 +4777,24 @@ Keep responses concise, engaging, and informative. Use the language the user wri
     // VISIT VERIFICATION & XP SYSTEM (continued - I18N additions)
     // ============================================================
     // Add visit notification translations to I18N
+    const visitTranslations = {
+      tr: { visitProximity: 'Yakınlık ziyareti', visitDwell: 'Detay inceleme', visitAudio: 'Sesli rehber', visitDemo: 'Demo modu' },
+      en: { visitProximity: 'Proximity visit', visitDwell: 'Detail view', visitAudio: 'Audio guide', visitDemo: 'Demo mode' },
+      de: { visitProximity: 'Nähe-Besuch', visitDwell: 'Detailansicht', visitAudio: 'Audio-Guide', visitDemo: 'Demo-Modus' },
+      fr: { visitProximity: 'Visite de proximité', visitDwell: 'Vue détaillée', visitAudio: 'Guide audio', visitDemo: 'Mode démo' },
+      es: { visitProximity: 'Visita por proximidad', visitDwell: 'Vista detallada', visitAudio: 'Guía de audio', visitDemo: 'Modo demo' },
+      ar: { visitProximity: 'زيارة القرب', visitDwell: 'عرض تفصيلي', visitAudio: 'دليل صوتي', visitDemo: 'وضع العرض' },
+      it: { visitProximity: 'Visita per vicinanza', visitDwell: 'Visualizzazione dettagliata', visitAudio: 'Guida audio', visitDemo: 'Modalità demo' },
+      pt: { visitProximity: 'Visita por proximidade', visitDwell: 'Visualização detalhada', visitAudio: 'Guia de áudio', visitDemo: 'Modo demo' },
+      ru: { visitProximity: 'Посещение по близости', visitDwell: 'Подробный просмотр', visitAudio: 'Аудиогид', visitDemo: 'Демо-режим' },
+      ja: { visitProximity: '近接訪問', visitDwell: '詳細表示', visitAudio: '音声ガイド', visitDemo: 'デモモード' },
+      zh: { visitProximity: '邻近访问', visitDwell: '详细查看', visitAudio: '语音向导', visitDemo: '演示模式' },
+      ko: { visitProximity: '근접 방문', visitDwell: '상세 보기', visitAudio: '오디오 가이드', visitDemo: '데모 모드' }
+    };
+
     Object.keys(I18N).forEach(lang => {
-      if (!I18N[lang].visitProximity) I18N[lang].visitProximity = 'Yakınlık ziyareti';
-      if (!I18N[lang].visitDwell) I18N[lang].visitDwell = 'Detay inceleme';
-      if (!I18N[lang].visitAudio) I18N[lang].visitAudio = 'Sesli rehber';
-      if (!I18N[lang].visitDemo) I18N[lang].visitDemo = 'Demo modu';
+      const trans = visitTranslations[lang] || visitTranslations.en;
+      Object.assign(I18N[lang], trans);
     });
 
     // ============================================================
@@ -4772,6 +4939,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
         clearCacheBtn.addEventListener('click', () => {
           clearAudioScriptCache();
         });
+        clearCacheBtn.textContent = t('btnClearCache');
       }
 
       const providerSelect = document.getElementById('ai-provider-select');
@@ -4808,7 +4976,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
           apiKey: apiKeyInput.value.trim()
         };
         saveAIConfig(config);
-        statusEl.textContent = 'Saved!';
+        statusEl.textContent = t('btnSaveAiConfig') + ' ✓';
         setTimeout(() => statusEl.textContent = '', 2000);
       });
 
@@ -4842,7 +5010,7 @@ Keep responses concise, engaging, and informative. Use the language the user wri
             apiKey: ttsApiKeyInput.value.trim()
           };
           saveTTSConfig(config);
-          ttsStatusEl.textContent = 'Saved!';
+          ttsStatusEl.textContent = t('btnSaveTtsConfig') + ' ✓';
           setTimeout(() => ttsStatusEl.textContent = '', 2000);
         });
       }
@@ -5176,23 +5344,47 @@ Keep responses concise, engaging, and informative. Use the language the user wri
       });
     }
 
-    // Load preferences first, then initialize UI
-    loadPrefs();
-    loadVisits();
-    loadAudioScriptCache();
-    initAIConfigUI();
-    initAIChat();
-    initSearchBar();
-    initUsernameEdit();
+    // Initialize all systems in order
+    function initializeApp() {
+      // Load persisted data
+      loadPrefs();
+      loadVisits();
+      loadAudioScriptCache();
+      
+      // Apply theme immediately
+      document.body.classList.toggle('light-mode', state.lightMode);
+      document.documentElement.lang = state.uiLang;
+      document.documentElement.dir = state.uiLang === 'ar' ? 'rtl' : 'ltr';
+      tileLayer.setUrl(state.lightMode ? TILE_LIGHT : TILE_DARK);
+      const accentColor = state.lightMode ? '#1A3558' : '#E8B040';
+      radiusCircle.setStyle({ color: accentColor, fillColor: accentColor });
+      document.getElementById('toggle-theme').classList.toggle('on', state.lightMode);
+      document.getElementById('toggle-battery').classList.toggle('on', state.batterySaver);
+      document.getElementById('btn-battery-quick').classList.toggle('battery-active', state.batterySaver);
+      document.getElementById('toggle-demo').classList.toggle('on', state.demoSafety);
+      document.body.classList.toggle('battery-saver', state.batterySaver);
 
-    syncZoomClass();
-    renderSettingsChips();
-    applyTranslations();
-    renderVisiblePins();
-    renderNearbyList();
-    renderProfile();
-    startLocationTracking();
-    startVisitCheckInterval();
+      // Initialize UI components
+      initAIConfigUI();
+      initAIChat();
+      initSearchBar();
+      initUsernameEdit();
+
+      // Render initial state
+      syncZoomClass();
+      renderSettingsChips();
+      applyTranslations();
+      renderVisiblePins();
+      renderNearbyList();
+      renderProfile();
+
+      // Start background systems
+      startLocationTracking();
+      startVisitCheckInterval();
+    }
+
+    // Run initialization
+    initializeApp();
   </script>
 </body>
 </html>
